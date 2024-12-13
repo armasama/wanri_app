@@ -1,91 +1,424 @@
 import 'package:flutter/material.dart';
-import 'package:introduction_screen/introduction_screen.dart';
+import 'package:get/get.dart';
+import 'package:wanriteyo/controllers/HomeController.dart';
+import 'package:wanriteyo/screens/constants.dart';
 
-void main() {
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class HomePage extends StatelessWidget {
+  final HomeController _homeController = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: const OnboardingScreen(),
-    );
-  }
-}
-
-class OnboardingScreen extends StatelessWidget {
-  const OnboardingScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return IntroductionScreen(
-      pages: [
-        PageViewModel(
-          titleWidget: const SizedBox.shrink(), // Pas de titre au-dessus de l'image
-          bodyWidget: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const Text(
-                "Learn how to cook like a chef",
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+    return Scaffold(
+        body: SafeArea(
+      child: Scrollbar(
+        child: RefreshIndicator(
+          onRefresh: () => _homeController.OnRefresh(),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Stack(
+                  children: [
+                    Positioned.fill(
+                      child: Image.asset(
+                        'assets/az.jpg', // Remplace par le chemin de ton image
+                        fit: BoxFit.fill,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 120,
+                      child: Container(
+                        decoration: const ShapeDecoration(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(20)),
+                          ),
+                        ),
+                        padding: const EdgeInsets.only(
+                            left: 25, bottom: 35, top: 35, right: 25),
+                        child: TextField(
+                          expands: false,
+                          controller: _homeController.textEditingController,
+                          onSubmitted: (value) {
+                            if (value != "") {
+                              Get.toNamed('/searchCategory', arguments: value);
+                            }
+                          },
+                          decoration: InputDecoration(
+                              prefixIcon: const Icon(Icons.search),
+                              //  fillColor: Colors.white,
+                              hintText: 'Rechercher...',
+                              filled:
+                                  true, // Remplir le champ pour une meilleure visibilité
+                              fillColor: Colors.white,
+                              border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(20)),
+                              enabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: _homeController.IsDark.value
+                                          ? Colors.white
+                                          : Colors.white),
+                                  borderRadius: BorderRadius.circular(20))),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              const SizedBox(height: 16),
-              const Text(
-                "A social network where you will find many recipes from the world's top chefs",
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.white70,
-                ),
-              ),
-              const SizedBox(height: 24),
-              ElevatedButton(
-                onPressed: () {},
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30),
+                Container(
+                  margin: const EdgeInsets.only(top: 15, left: 10, right: 10),
+                  width: double.infinity,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Catégories",
+                        style: context.textTheme.displayLarge!.copyWith(
+                          fontSize: 25,
+                          color: _homeController.IsDark.value
+                              ? Colors.white
+                              : primaryColor,
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          Get.toNamed('/allcategories');
+                        },
+                        child: Text(
+                          "Voir plus",
+                          style: context.textTheme.displayLarge!.copyWith(
+                            fontSize: 16,
+                            color: _homeController.IsDark.value
+                                ? Colors.white54
+                                : secondaryColor,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
                 ),
-                child: const Text(
-                  "Get Started",
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                MyCategories(),
+                SizedBox(
+                  height: 10,
                 ),
-              ),
-            ],
-          ),
-          image: Container(
-            height: 400,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              image: const DecorationImage(
-                image: AssetImage('assets/food_image.jpg'), // Remplacez par votre image
-                fit: BoxFit.cover,
-              ),
+                Container(
+                  margin: const EdgeInsets.only(top: 20, left: 10),
+                  child: Text(
+                    'Top recettes',
+                    style: context.textTheme.displayLarge!.copyWith(
+                      fontSize: 25,
+                      color: _homeController.IsDark.value
+                          ? Colors.white
+                          : primaryColor,
+                    ),
+                  ),
+                ),
+                Container(
+                  margin: const EdgeInsets.only(top: 10),
+                  height: 255,
+                  child: MyListView(),
+                ),
+                Container(
+                  margin: const EdgeInsets.only(top: 20, left: 10),
+                  child: Text(
+                    'Recette du jour',
+                    style: context.textTheme.displayLarge!.copyWith(
+                      fontSize: 25,
+                      color: _homeController.IsDark.value
+                          ? Colors.white
+                          : primaryColor,
+                    ),
+                  ),
+                ),
+                Container(
+                  margin: const EdgeInsets.only(top: 10),
+                  height: 255,
+                  child: TodayRecipe(),
+                ),
+              ],
             ),
           ),
-          decoration: PageDecoration(
-            imageAlignment: Alignment.topCenter,
-            pageColor: const Color(0xFF212121), // Couleur de fond
-            imagePadding: const EdgeInsets.only(bottom: 20),
-            bodyAlignment: Alignment.center,
-          ),
         ),
-      ],
-      done: const Text("Done"),
-      onDone: () {},
-      showSkipButton: false,
-      showNextButton: false,
+      ),
+    ));
+  }
+
+  Widget MyCategories() {
+    return Container(
+      margin: const EdgeInsets.only(top: 5),
+      height: 200,
+      child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          itemBuilder: (context, index) {
+            return GestureDetector(
+              onTap: () {
+                Get.toNamed('/searchCategory',
+                    arguments: _homeController.Categories[index]['name']);
+              },
+              child: Container(
+                margin: EdgeInsets.all(5),
+                width: 200,
+                child: Stack(
+                  children: [
+                    Container(
+                      width: 200,
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          image: DecorationImage(
+                              colorFilter: ColorFilter.mode(
+                                  Colors.black38, BlendMode.darken),
+                              fit: BoxFit.cover,
+                              image: NetworkImage(_homeController
+                                  .Categories[index]['image-url']))),
+                    ),
+                    Center(
+                      child: Text(
+                        _homeController.Categories[index]['name'].toString().tr,
+                        style: context.textTheme.displayLarge!.copyWith(
+                          fontSize: 30,
+                          color: thirdColor,
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            );
+          },
+          itemCount: _homeController.Categories.length > 5
+              ? 5
+              : _homeController.Categories.length),
     );
   }
+
+  Widget MyListView() {
+    return Obx(() => ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemBuilder: (context, index) {
+          return _homeController.loading.value
+              ? Container(
+                  decoration: BoxDecoration(
+                      color: Colors.grey.shade300,
+                      borderRadius: BorderRadius.circular(15)),
+                  margin:
+                      const EdgeInsets.symmetric(vertical: 5, horizontal: 5),
+                  width: 200,
+                  height: 250,
+                  child: const Center(
+                    child: CircularProgressIndicator(
+                      color: primaryColor,
+                    ),
+                  ),
+                )
+              : Container(
+                  decoration: BoxDecoration(
+                      color: Colors.grey.shade300,
+                      borderRadius: BorderRadius.circular(15)),
+                  margin:
+                      const EdgeInsets.symmetric(vertical: 5, horizontal: 5),
+                  width: 200,
+                  child: GestureDetector(
+                    onTap: () {
+                      Get.toNamed("/recipepage",
+                          arguments: _homeController.Products['hits'][index]);
+                    },
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Stack(children: [
+                          Container(
+                            width: double.infinity,
+                            height: 150,
+                            decoration: BoxDecoration(
+                                image: DecorationImage(
+                                  colorFilter: const ColorFilter.mode(
+                                      Colors.black26, BlendMode.darken),
+                                  fit: BoxFit.cover,
+                                  image: NetworkImage(
+                                    _homeController.Products['hits'][index]
+                                        ['recipe']['images']['REGULAR']['url'],
+                                  ),
+                                ),
+                                borderRadius: const BorderRadius.only(
+                                    topLeft: Radius.circular(15),
+                                    topRight: Radius.circular(15))),
+                          ),
+                          Positioned(
+                              bottom: 30,
+                              left: 5,
+                              right: 1,
+                              child: Text(
+                                  _homeController.Products['hits'][index]
+                                              ['recipe']['label']
+                                          .toString()
+                                          .contains(":")
+                                      ? _homeController.Products['hits'][index]
+                                              ['recipe']['label']
+                                          .toString()
+                                          .split(": ")[1]
+                                      : _homeController.Products['hits'][index]
+                                          ['recipe']['label'],
+                                  style: context.textTheme.displaySmall!
+                                      .copyWith(color: Colors.white))),
+                        ]),
+                        Container(
+                          margin:
+                              const EdgeInsets.only(top: 5, left: 5, right: 5),
+                          width: double.infinity,
+                          height: 90,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              Center(
+                                child: Text(
+                                  "calories : ${_homeController.Products['hits'][index]['recipe']['calories'].toInt()}",
+                                  style: context.textTheme.displaySmall!
+                                      .copyWith(color: primaryColor),
+                                ),
+                              ),
+                              Container(
+                                alignment: Alignment.center,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 10),
+                                decoration: BoxDecoration(
+                                    color: secondaryColor,
+                                    borderRadius: BorderRadius.circular(15)),
+                                child: Text(
+                                  _homeController.Products['hits'][index]
+                                          ['recipe']['dishType'][0]
+                                      .toString()
+                                      .tr,
+                                  softWrap: false,
+                                  style: context.textTheme.displaySmall!
+                                      .copyWith(
+                                          fontSize: 16, color: Colors.white),
+                                ),
+                              ),
+                            ],
+                          ),
+                        )
+                      ],
+                    ),
+                  ));
+        },
+        itemCount: _homeController.loading.value
+            ? 5
+            : _homeController.Products.length));
+  }
+
+  Widget TodayRecipe() {
+    return Obx(() => ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemBuilder: (context, index) {
+          return _homeController.loading.value
+              ? Container(
+                  decoration: BoxDecoration(
+                      color: Colors.grey.shade300,
+                      borderRadius: BorderRadius.circular(15)),
+                  margin:
+                      const EdgeInsets.symmetric(vertical: 5, horizontal: 5),
+                  width: 200,
+                  height: 250,
+                  child: const Center(
+                    child: CircularProgressIndicator(
+                      color: primaryColor,
+                    ),
+                  ),
+                )
+              : Container(
+                  decoration: BoxDecoration(
+                      color: Colors.grey.shade300,
+                      borderRadius: BorderRadius.circular(15)),
+                  margin:
+                      const EdgeInsets.symmetric(vertical: 5, horizontal: 5),
+                  width: 200,
+                  child: GestureDetector(
+                    onTap: () {
+                      Get.toNamed("/recipepage",
+                          arguments: _homeController.Products['hits'][index]);
+                    },
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Stack(children: [
+                          Container(
+                            width: double.infinity,
+                            height: 150,
+                            decoration: BoxDecoration(
+                                image: DecorationImage(
+                                  colorFilter: const ColorFilter.mode(
+                                      Colors.black26, BlendMode.darken),
+                                  fit: BoxFit.cover,
+                                  image: NetworkImage(
+                                    _homeController.Products['hits'][index]
+                                        ['recipe']['images']['REGULAR']['url'],
+                                  ),
+                                ),
+                                borderRadius: const BorderRadius.only(
+                                    topLeft: Radius.circular(15),
+                                    topRight: Radius.circular(15))),
+                          ),
+                          Positioned(
+                              bottom: 30,
+                              left: 5,
+                              right: 1,
+                              child: Text(
+                                  _homeController.Products['hits'][index]
+                                              ['recipe']['label']
+                                          .toString()
+                                          .contains(":")
+                                      ? _homeController.Products['hits'][index]
+                                              ['recipe']['label']
+                                          .toString()
+                                          .split(": ")[1]
+                                      : _homeController.Products['hits'][index]
+                                          ['recipe']['label'],
+                                  style: context.textTheme.displaySmall!
+                                      .copyWith(color: Colors.white))),
+                        ]),
+                        Container(
+                          margin:
+                              const EdgeInsets.only(top: 5, left: 5, right: 5),
+                          width: double.infinity,
+                          height: 90,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              Center(
+                                child: Text(
+                                  "calories : ${_homeController.Products['hits'][index]['recipe']['calories'].toInt()}",
+                                  style: context.textTheme.displaySmall!
+                                      .copyWith(color: primaryColor),
+                                ),
+                              ),
+                              Container(
+                                alignment: Alignment.center,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 10),
+                                decoration: BoxDecoration(
+                                    color: secondaryColor,
+                                    borderRadius: BorderRadius.circular(15)),
+                                child: Text(
+                                  _homeController.Products['hits'][index]
+                                          ['recipe']['dishType'][0]
+                                      .toString()
+                                      .tr,
+                                  softWrap: false,
+                                  style: context.textTheme.displaySmall!
+                                      .copyWith(
+                                          fontSize: 16, color: Colors.white),
+                                ),
+                              ),
+                            ],
+                          ),
+                        )
+                      ],
+                    ),
+                  ));
+        },
+        itemCount: _homeController.loading.value
+            ? 1
+            : _homeController.Products.length - 4));
+  }
 }
+

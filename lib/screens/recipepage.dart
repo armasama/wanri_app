@@ -5,7 +5,6 @@ import 'package:wanriteyo/controllers/HomeController.dart';
 import 'package:wanriteyo/controllers/RecipeController.dart';
 import 'package:wanriteyo/screens/constants.dart';
 
-
 class RecipePage extends StatelessWidget {
   final RecipeController _recipeController = Get.find();
   final HomeController _homeController = Get.find();
@@ -95,9 +94,7 @@ class RecipePage extends StatelessWidget {
                             size: 32,
                           ),
                           Text(
-                           '${_recipeController.argumentData['recipe']
-                                    ['totalTime']
-                                .toString()} mn' ,
+                            '${_recipeController.argumentData['recipe']['totalTime'].toString()} mn',
                             style: context.textTheme.titleMedium!
                                 .copyWith(color: Colors.white, fontSize: 18),
                           )
@@ -119,7 +116,8 @@ class RecipePage extends StatelessWidget {
                           Text(
                             _recipeController.argumentData['recipe']['mealType']
                                     [0]
-                                .toString().tr,
+                                .toString()
+                                .tr,
                             style: context.textTheme.titleMedium!
                                 .copyWith(color: Colors.white, fontSize: 16),
                           )
@@ -160,7 +158,9 @@ class RecipePage extends StatelessWidget {
                     ),
                     title: Text(
                       _recipeController.argumentData['recipe']
-                          ['ingredientLines'][index].toString().tr,
+                              ['ingredientLines'][index]
+                          .toString()
+                          .tr,
                       style: context.textTheme.displayLarge!.copyWith(
                         fontSize: 16,
                         color: Colors.white,
@@ -201,7 +201,8 @@ class RecipePage extends StatelessWidget {
                                                   ['ingredients']
                                               .indexOf(item) +
                                           1)
-                                      .toString().tr,
+                                      .toString()
+                                      .tr,
                                   style:
                                       context.textTheme.displayLarge!.copyWith(
                                     fontSize: 32,
@@ -223,7 +224,6 @@ class RecipePage extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.all(5),
                           decoration: BoxDecoration(
-                              
                               borderRadius: BorderRadius.circular(10)),
                           margin:
                               const EdgeInsets.only(top: 15, left: 5, right: 5),
@@ -236,7 +236,6 @@ class RecipePage extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.all(5),
                           decoration: BoxDecoration(
-                              
                               borderRadius: BorderRadius.circular(10)),
                           margin:
                               const EdgeInsets.only(top: 15, left: 5, right: 5),
@@ -250,7 +249,6 @@ class RecipePage extends StatelessWidget {
                         Container(
                             padding: const EdgeInsets.all(5),
                             decoration: BoxDecoration(
-                                
                                 borderRadius: BorderRadius.circular(10)),
                             margin: const EdgeInsets.only(
                                 top: 15, left: 5, right: 5),

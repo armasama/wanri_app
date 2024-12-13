@@ -77,6 +77,7 @@ Future<Map<dynamic, dynamic>> GetRecipes(String keyword) async {
       await http.get(url, headers: {'Content-Type': "application/json"});
 
   print(response.body);
+  
 
   return jsonDecode(response.body);
 }
