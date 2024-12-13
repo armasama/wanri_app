@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wanriteyo/controllers/HomeController.dart';
+import 'package:wanriteyo/screens/constants.dart';
 
 class QuickRecipesWidget extends StatelessWidget {
   final HomeController _homeController = Get.find();
@@ -67,7 +68,7 @@ class QuickRecipesWidget extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 8.0),
                       child: Text(
                         'Temps: ${totalTime.toString()} min',
-                        style: TextStyle(color: Colors.grey),
+                        style: TextStyle(color: Colors.black),
                       ),
                     ),
                   ],

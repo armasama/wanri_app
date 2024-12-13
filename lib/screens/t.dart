@@ -133,6 +133,31 @@ class HomePage extends StatelessWidget {
                   height: 255,
                   child: TodayRecipe(),
                 ),
+
+
+
+   Container(
+                                         margin: const EdgeInsets.only(top: 20, left: 10),
+                                        child: GestureDetector(
+                                                                  onTap: () {
+                                                                   Get.toNamed("/recipepage",
+                      arguments: _homeController.Products['hits']);
+                                                                  },
+                                                                  child: Text(
+                                                                    "Voir plus >",
+                                                                    style: TextStyle(
+                                                                      fontSize: 16,
+                                                                      color: _homeController.IsDark.value ? Colors.white54 : secondaryColor,
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                      ),
+
+
+
+
+
+
               ],
             ),
           ),
@@ -420,5 +445,7 @@ class HomePage extends StatelessWidget {
             ? 1
             : _homeController.Products.length - 4));
   }
+
+  
 }
 

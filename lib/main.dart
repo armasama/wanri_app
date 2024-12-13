@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import 'package:get_storage/get_storage.dart';
 import 'package:wanriteyo/controllers/myTrans.dart';
+import 'package:wanriteyo/screens/allRecipes.dart';
 import 'package:wanriteyo/screens/constants.dart';
 import 'package:wanriteyo/screens/homepage.dart';
 import 'package:wanriteyo/screens/intro.dart';
@@ -23,14 +24,22 @@ void main() async {
 final ThemeData myTheme = ThemeData(
   fontFamily: 'Roboto',
   textTheme: const TextTheme(
-    displayLarge: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: primaryColor),
-    displayMedium: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: primaryColor),
-    displaySmall: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: primaryColor),
-    headlineMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: primaryColor),
-    titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.normal, color: primaryColor),
-    bodyLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.normal, color: primaryColor),
-    bodyMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.normal, color: primaryColor),
-    bodySmall: TextStyle(fontSize: 10, fontWeight: FontWeight.normal, color: primaryColor),
+    displayLarge: TextStyle(
+        fontSize: 24, fontWeight: FontWeight.bold, color: primaryColor),
+    displayMedium: TextStyle(
+        fontSize: 22, fontWeight: FontWeight.bold, color: primaryColor),
+    displaySmall: TextStyle(
+        fontSize: 18, fontWeight: FontWeight.bold, color: primaryColor),
+    headlineMedium: TextStyle(
+        fontSize: 18, fontWeight: FontWeight.bold, color: primaryColor),
+    titleMedium: TextStyle(
+        fontSize: 16, fontWeight: FontWeight.normal, color: primaryColor),
+    bodyLarge: TextStyle(
+        fontSize: 14, fontWeight: FontWeight.normal, color: primaryColor),
+    bodyMedium: TextStyle(
+        fontSize: 12, fontWeight: FontWeight.normal, color: primaryColor),
+    bodySmall: TextStyle(
+        fontSize: 10, fontWeight: FontWeight.normal, color: primaryColor),
   ),
   buttonTheme: const ButtonThemeData(
     buttonColor: primaryColor,
@@ -77,7 +86,7 @@ class MyApp extends StatelessWidget {
           name: '/splash',
           page: () => SplashScreen(),
         ),
-         GetPage(
+        GetPage(
           name: '/intro',
           page: () => IntroView(),
         ),
@@ -100,7 +109,11 @@ class MyApp extends StatelessWidget {
         GetPage(
           name: '/searchCategory',
           page: () => TypeMenu(),
-        )
+        ),
+        GetPage(
+          name: "/allrecipes",
+          page: () => AllRecipesPage(),
+        ),
       ],
     );
   }
