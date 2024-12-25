@@ -25,16 +25,6 @@ Recipe Haven is a Flutter-based mobile app that allows users to search and disco
 [PlayList](https://youtube.com/playlist?list=PLWp3_-ABH006Ny2WCEEaptMY62mc_h7F4)
 
 
-## Getting Started
-
-To run the Recipe Haven app on your local machine, make sure you have Flutter and Dart installed. Then, follow these steps:
-
-1. Clone this repository: `git clone https://github.com/strngprogrammer/RecipeHaven.git`
-2. Navigate to the project directory: `cd RecipeHaven`
-3. Install dependencies: `flutter pub get`
-4. Run the app: `flutter run`
-
-Feel free to explore and modify the app code to suit your needs. Contributions to Recipe Haven are welcome! If you have any suggestions, bug reports, or feature requests, feel free to open an issue or submit a pull request. Let's make Recipe Haven even better together!
 
 ## Screenshots
 

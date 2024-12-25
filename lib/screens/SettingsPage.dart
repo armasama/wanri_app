@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:wanriteyo/controllers/HomeController.dart';
 import 'package:wanriteyo/screens/constants.dart';
 
-
 class SettingsPage extends StatelessWidget {
   HomeController _homeController = Get.find();
 
@@ -11,24 +10,26 @@ class SettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title:  Text(
-                  "Paramètres",
-                  style: context.textTheme.displayLarge!.copyWith(
-                      fontSize: 20,
-                      color: _homeController.IsDark.value
-                          ? Colors.white
-                          : primaryColor),
-                ),
-        leading: IconButton(onPressed: (){
-          Navigator.pop(context);
-        }, icon: Icon(Icons.arrow_back), color: primaryColor,),
+        title: Text(
+          "Paramètres",
+          style: context.textTheme.displayLarge!.copyWith(
+              fontSize: 20,
+              color:
+                  _homeController.IsDark.value ? Colors.white : primaryColor),
+        ),
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: Icon(Icons.arrow_back),
+          color: primaryColor,
+        ),
       ),
       body: SafeArea(
         child: Container(
             child: Obx(
           () => ListView(
             children: [
-             
               Container(
                 margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 padding: const EdgeInsets.all(5),
@@ -39,9 +40,7 @@ class SettingsPage extends StatelessWidget {
                       ? Colors.grey.shade800
                       : Colors.grey.shade300,
                   title: Text(
-                    _homeController.IsDark.value
-                        ? "Mode Clair"
-                        : "Mode Sombre",
+                    _homeController.IsDark.value ? "Mode Clair" : "Mode Sombre",
                     style: context.textTheme.displayMedium!.copyWith(
                         fontSize: 20,
                         color: _homeController.IsDark.value
@@ -52,8 +51,9 @@ class SettingsPage extends StatelessWidget {
                     _homeController.IsDark.value
                         ? Icons.light_mode
                         : Icons.dark_mode,
-                    color:
-                        _homeController.IsDark.value ? Colors.white : primaryColor,
+                    color: _homeController.IsDark.value
+                        ? Colors.white
+                        : primaryColor,
                   ),
                   trailing: Switch(
                     value: _homeController.IsDark.value,
@@ -91,8 +91,8 @@ class SettingsPage extends StatelessWidget {
                       children: [
                         Text(
                           "Equilibré",
-                          style:
-                              context.textTheme.bodyLarge!.copyWith(fontSize: 18),
+                          style: context.textTheme.bodyLarge!
+                              .copyWith(fontSize: 18),
                         ),
                         Checkbox(
                           value: _homeController.dietBalanced.value,
@@ -107,8 +107,8 @@ class SettingsPage extends StatelessWidget {
                       children: [
                         Text(
                           "Riche en fibres",
-                          style:
-                              context.textTheme.bodyLarge!.copyWith(fontSize: 18),
+                          style: context.textTheme.bodyLarge!
+                              .copyWith(fontSize: 18),
                         ),
                         Checkbox(
                           value: _homeController.dietHighFiber.value,
@@ -123,8 +123,8 @@ class SettingsPage extends StatelessWidget {
                       children: [
                         Text(
                           "Riche en protéines",
-                          style:
-                              context.textTheme.bodyLarge!.copyWith(fontSize: 18),
+                          style: context.textTheme.bodyLarge!
+                              .copyWith(fontSize: 18),
                         ),
                         Checkbox(
                           value: _homeController.dietHighProtein.value,
@@ -139,8 +139,8 @@ class SettingsPage extends StatelessWidget {
                       children: [
                         Text(
                           "Faible teneur en glucides",
-                          style:
-                              context.textTheme.bodyLarge!.copyWith(fontSize: 18),
+                          style: context.textTheme.bodyLarge!
+                              .copyWith(fontSize: 18),
                         ),
                         Checkbox(
                           value: _homeController.dietLowCarb.value,
@@ -155,8 +155,8 @@ class SettingsPage extends StatelessWidget {
                       children: [
                         Text(
                           "Faible en gras",
-                          style:
-                              context.textTheme.bodyLarge!.copyWith(fontSize: 18),
+                          style: context.textTheme.bodyLarge!
+                              .copyWith(fontSize: 18),
                         ),
                         Checkbox(
                           value: _homeController.dietLowFat.value,
@@ -171,8 +171,8 @@ class SettingsPage extends StatelessWidget {
                       children: [
                         Text(
                           "Faible teneur en sodium",
-                          style:
-                              context.textTheme.bodyLarge!.copyWith(fontSize: 18),
+                          style: context.textTheme.bodyLarge!
+                              .copyWith(fontSize: 18),
                         ),
                         Checkbox(
                           value: _homeController.dietLowSodium.value,
@@ -213,8 +213,8 @@ class SettingsPage extends StatelessWidget {
                         children: [
                           Text(
                             "Sans alcool",
-                            style:
-                                context.textTheme.bodyLarge!.copyWith(fontSize: 18),
+                            style: context.textTheme.bodyLarge!
+                                .copyWith(fontSize: 18),
                           ),
                           Checkbox(
                             value: _homeController.healthFreeAlcohol.value,
@@ -229,8 +229,8 @@ class SettingsPage extends StatelessWidget {
                         children: [
                           Text(
                             "Sans œufs",
-                            style:
-                                context.textTheme.bodyLarge!.copyWith(fontSize: 18),
+                            style: context.textTheme.bodyLarge!
+                                .copyWith(fontSize: 18),
                           ),
                           Checkbox(
                             value: _homeController.healthEggFree.value,
@@ -245,8 +245,8 @@ class SettingsPage extends StatelessWidget {
                         children: [
                           Text(
                             "Sans Poissons",
-                            style:
-                                context.textTheme.bodyLarge!.copyWith(fontSize: 18),
+                            style: context.textTheme.bodyLarge!
+                                .copyWith(fontSize: 18),
                           ),
                           Checkbox(
                             value: _homeController.healthFishFree.value,
@@ -261,8 +261,8 @@ class SettingsPage extends StatelessWidget {
                         children: [
                           Text(
                             "Sans gluten",
-                            style:
-                                context.textTheme.bodyLarge!.copyWith(fontSize: 18),
+                            style: context.textTheme.bodyLarge!
+                                .copyWith(fontSize: 18),
                           ),
                           Checkbox(
                             value: _homeController.healthGlutenFree.value,
@@ -277,8 +277,8 @@ class SettingsPage extends StatelessWidget {
                         children: [
                           Text(
                             "Sans huile",
-                            style:
-                                context.textTheme.bodyLarge!.copyWith(fontSize: 18),
+                            style: context.textTheme.bodyLarge!
+                                .copyWith(fontSize: 18),
                           ),
                           Checkbox(
                             value: _homeController.healthNoOil.value,
@@ -293,8 +293,8 @@ class SettingsPage extends StatelessWidget {
                         children: [
                           Text(
                             "Végétarien",
-                            style:
-                                context.textTheme.bodyLarge!.copyWith(fontSize: 18),
+                            style: context.textTheme.bodyLarge!
+                                .copyWith(fontSize: 18),
                           ),
                           Checkbox(
                             value: _homeController.healthVegetarian.value,

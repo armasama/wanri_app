@@ -863,14 +863,13 @@ class HomePage extends StatelessWidget {
                       children: [
                         Text(
                           "Catégories",
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: _homeController.IsDark.value
-                                ? Colors.white
-                                : Colors.black,
-                          ),
+                          style:context.textTheme.displayLarge!.copyWith(
+                              fontSize: 20,
+                              color: _homeController.IsDark.value
+                                  ? Colors.white
+                                  : primaryColor,)
                         ),
+                       
                         GestureDetector(
                           onTap: () {
                             Get.toNamed('/allcategories');
@@ -891,64 +890,67 @@ class HomePage extends StatelessWidget {
                   const SizedBox(height: 10),
                   MyCategories(),
                   const SizedBox(height: 20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(
-                        margin: const EdgeInsets.only(top: 20, left: 10),
-                        child: Text(
-                          'Top recettes',
-                          style: context.textTheme.displayLarge!.copyWith(
-                            fontSize: 25,
-                            color: _homeController.IsDark.value
-                                ? Colors.white
-                                : primaryColor,
-                          ),
-                        ),
-                      ),
-                      Container(
-                        margin: const EdgeInsets.only(top: 20, left: 10),
-                        child: GestureDetector(
-                          onTap: () {
-                            print(1);
-                            try {
-                              print(1);
-                              if (_homeController.Products != null &&
-                                  _homeController.Products.containsKey(
-                                      'hits') &&
-                                  _homeController.Products['hits'] != null) {
-                                print(2);
-                                print(
-                                    "Navigation vers la page AllRecipes avec les données :");
-                                print(_homeController.Products['hits']);
-                                Get.toNamed("/allrecipes",
-                                    arguments:
-                                        _homeController.Products['hits']);
-                                print(22);
-                              } else {
-                                print(3);
-                                Get.snackbar(
-                                  "Erreur",
-                                  "Les données des recettes ne sont pas disponibles.",
-                                  snackPosition: SnackPosition.BOTTOM,
-                                );
-                              }
-                            } catch (e) {
-                              print("Erreur lors de la navigation: $e");
-                            }
-                          },
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                         
                           child: Text(
-                            "Voir plus >",
-                            style: TextStyle(
-                              fontSize: 16,
+                            'Top recettes',
+                            style: context.textTheme.displayLarge!.copyWith(
+                              fontSize: 20,
                               color: _homeController.IsDark.value
-                                  ? Colors.white54
-                                  : secondaryColor,
+                                  ? Colors.white
+                                  : primaryColor,
                             ),
                           ),
                         ),
-                      )
-                    ],
+                        Container(
+                         
+                          child: GestureDetector(
+                            onTap: () {
+                              print(1);
+                              try {
+                                print(1);
+                                if (_homeController.Products != null &&
+                                    _homeController.Products.containsKey(
+                                        'hits') &&
+                                    _homeController.Products['hits'] != null) {
+                                  print(2);
+                                  print(
+                                      "Navigation vers la page AllRecipes avec les données :");
+                                  print(_homeController.Products['hits']);
+                                  Get.toNamed("/allrecipes",
+                                      arguments:
+                                          _homeController.Products['hits']);
+                                  print(22);
+                                } else {
+                                  print(3);
+                                  Get.snackbar(
+                                    "Erreur",
+                                    "Les données des recettes ne sont pas disponibles.",
+                                    snackPosition: SnackPosition.BOTTOM,
+                                  );
+                                }
+                              } catch (e) {
+                                print("Erreur lors de la navigation: $e");
+                              }
+                            },
+                            child: Text(
+                              "Voir plus >",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: _homeController.IsDark.value
+                                    ? Colors.white54
+                                    : secondaryColor,
+                              ),
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
                   ),
                   Container(
                     margin: const EdgeInsets.only(top: 10),
@@ -960,7 +962,7 @@ class HomePage extends StatelessWidget {
                     child: Text(
                       'Recette rapide',
                       style: context.textTheme.displayLarge!.copyWith(
-                        fontSize: 25,
+                        fontSize: 20,
                         color: _homeController.IsDark.value
                             ? Colors.white
                             : primaryColor,
