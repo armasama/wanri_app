@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import 'package:get_storage/get_storage.dart';
+import 'package:provider/provider.dart';
+import 'package:wanriteyo/config/theme_provider.dart';
 import 'package:wanriteyo/controllers/myTrans.dart';
 import 'package:wanriteyo/screens/allRecipes.dart';
 import 'package:wanriteyo/screens/constants.dart';
@@ -17,8 +18,11 @@ import 'package:wanriteyo/services/bindings.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
-  final bool isdark = GetStorage().read('isdark') ?? false;
-  runApp(MyApp(isdark: isdark));
+  
+  runApp( ChangeNotifierProvider(
+      create: (_) => ThemeProvider(),
+      child: const MyApp(),
+    ),);
 }
 
 final ThemeData myTheme = ThemeData(
@@ -67,15 +71,18 @@ final ThemeData myThemeDark = ThemeData(
 );
 
 class MyApp extends StatelessWidget {
-  final bool isdark;
-  const MyApp({super.key, required this.isdark});
+ 
+  const MyApp({super.key});
 
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
+    final themeProvider = Provider.of<ThemeProvider>(context);
     return GetMaterialApp(
-      title: 'WÂNRITÊYO',
-      theme: isdark ? myThemeDark : myTheme,
+      title: 'WÂNRITÊYO FOOD APP',
+      theme: lightTheme(),
+        darkTheme: darkTheme(),
+        themeMode: themeProvider.themeMode,
       debugShowCheckedModeBanner: false,
       initialRoute: '/splash',
       initialBinding: myBindings(),
@@ -108,7 +115,7 @@ class MyApp extends StatelessWidget {
         ),
         GetPage(
           name: '/searchCategory',
-          page: () => TypeMenu(),
+          page: () => RecettesParCategorie(),
         ),
         GetPage(
           name: "/allrecipes",
@@ -117,6 +124,24 @@ class MyApp extends StatelessWidget {
       ],
     );
   }
+
+  ThemeData lightTheme() {
+  return ThemeData(
+    scaffoldBackgroundColor: Colors.white,
+    colorScheme: ColorScheme.fromSeed(
+        seedColor: Colors.green, brightness: Brightness.light),
+    useMaterial3: true,
+  );
+}
+
+ThemeData darkTheme() {
+  return ThemeData(
+    scaffoldBackgroundColor: Colors.black,
+    colorScheme: ColorScheme.fromSeed(
+        seedColor: Colors.green, brightness: Brightness.dark),
+    useMaterial3: true,
+  );
+}
 }
 
 

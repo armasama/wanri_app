@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:wanriteyo/main.dart';
+import 'package:wanriteyo/recipeModel.dart';
 import 'package:wanriteyo/services/RecipeApi.dart';
 
 
@@ -178,47 +179,7 @@ class HomeController extends GetxController {
     if (f != null) {
       MyFavorites.value = f;
     }
-
-    var dietsettings = GetStorage().read("DietSettings");
-
-    if (dietsettings == null) {
-      GetStorage().write("DietSettings", {
-        "balanced": false,
-        "HighFiber": false,
-        "HighProtein": false,
-        "LowCarb": false,
-        "LowFat": false,
-        "LowSodium": false
-      });
-    } else {
-      dietBalanced.value = dietsettings['balanced'];
-      dietHighFiber.value = dietsettings['HighFiber'];
-      dietHighProtein.value = dietsettings['HighProtein'];
-      dietLowCarb.value = dietsettings['LowCarb'];
-      dietLowFat.value = dietsettings['LowFat'];
-      dietLowSodium.value = dietsettings['LowSodium'];
-    }
-
-    var healthSettings =
-        GetStorage().read("healthSettings"); // { "balanced":true,"" }
-
-    if (healthSettings == null) {
-      GetStorage().write("healthSettings", {
-        "alcoholFree": false,
-        "eggFree": false,
-        "fishFre": false,
-        "glutenFree": false,
-        "noOil": false,
-        "vegetarian": false
-      });
-    } else {
-      healthFreeAlcohol.value = healthSettings['alcoholFree'];
-      healthEggFree.value = healthSettings['eggFree'];
-      healthFishFree.value = healthSettings['fishFre'];
-      healthGlutenFree.value = healthSettings['glutenFree'];
-      healthNoOil.value = healthSettings['noOil'];
-      healthVegetarian.value = healthSettings['vegetarian'];
-    }
+ 
     GetStorage().save();
 
     GetRandomRecipes().then((value) {
@@ -228,17 +189,46 @@ class HomeController extends GetxController {
     loading.value = false;
   }
 
-  void RemoveFromStorage(Map<dynamic, dynamic> recipe) {
-    MyFavorites.remove(recipe);
-    GetStorage().write("favorites", MyFavorites);
-    GetStorage().save();
+  // void RemoveFromStorage(Map<dynamic, dynamic> recipe) {
+  //   MyFavorites.remove(recipe);
+  //   GetStorage().write("favorites", MyFavorites);
+  //   GetStorage().save();
+  // }
+
+  // // ignore: non_constant_identifier_names
+  // void AddToStorage(Map<dynamic, dynamic> recipe) {
+  //   MyFavorites.add(recipe);
+  //   GetStorage().write("favorites", MyFavorites);
+  //   GetStorage().save();
+  // }
+
+
+  final RxList<Recette> MyFavoritesr = <Recette>[].obs;
+  final storage = GetStorage();
+
+  void AddToStorage(Recette recette) {
+    MyFavoritesr.add(recette);
+    saveFavorites();
   }
 
-  // ignore: non_constant_identifier_names
-  void AddToStorage(Map<dynamic, dynamic> recipe) {
-    MyFavorites.add(recipe);
-    GetStorage().write("favorites", MyFavorites);
-    GetStorage().save();
+  void RemoveFromStorage(Recette recette) {
+    MyFavoritesr.remove(recette);
+    saveFavorites();
+  }
+
+  void saveFavorites() {
+    final List<Map<String, dynamic>> recetteMaps =
+        MyFavoritesr.map((r) => r.toJson()).toList();
+    storage.write("favorites", recetteMaps);
+  }
+
+  void loadFavorites() {
+    final data = storage.read("favorites");
+    if (data != null) {
+      MyFavoritesr.value = List<Map<String, dynamic>>.from(data)
+          .map((map) => Recette.fromJson(map))
+          .toList();
+    }
   }
 
   void ToggleTheme(bool value) {
@@ -252,33 +242,6 @@ class HomeController extends GetxController {
     refresh();
   }
 
-  void SaveSettings() {
-    GetStorage().write("DietSettings", {
-      "balanced": dietBalanced.value,
-      "HighFiber": dietHighFiber.value,
-      "HighProtein": dietHighProtein.value,
-      "LowCarb": dietLowCarb.value,
-      "LowFat": dietLowFat.value,
-      "LowSodium": dietLowSodium.value
-    });
-    GetStorage().write("healthSettings", {
-      "alcoholFree": healthFreeAlcohol.value,
-      "eggFree": healthEggFree.value,
-      "fishFre": healthFishFree.value,
-      "glutenFree": healthGlutenFree.value,
-      "noOil": healthNoOil.value,
-      "vegetarian": healthVegetarian.value
-    });
-    GetStorage().save();
-    Get.showSnackbar(const GetSnackBar(
-      duration: Duration(seconds: 2),
-      snackPosition: SnackPosition.TOP,
-      message: "Saved Settings",
-    ));
-
-    update();
-    refresh();
-  }
 
   Future<void> OnRefresh() {
     loading.value = true;
@@ -291,47 +254,6 @@ class HomeController extends GetxController {
 
     if (f != null) {
       MyFavorites.value = f;
-    }
-
-    var dietsettings = GetStorage().read("DietSettings");
-
-    if (dietsettings == null) {
-      GetStorage().write("DietSettings", {
-        "balanced": false,
-        "HighFiber": false,
-        "HighProtein": false,
-        "LowCarb": false,
-        "LowFat": false,
-        "LowSodium": false
-      });
-    } else {
-      dietBalanced.value = dietsettings['balanced'];
-      dietHighFiber.value = dietsettings['HighFiber'];
-      dietHighProtein.value = dietsettings['HighProtein'];
-      dietLowCarb.value = dietsettings['LowCarb'];
-      dietLowFat.value = dietsettings['LowFat'];
-      dietLowSodium.value = dietsettings['LowSodium'];
-    }
-
-    var healthSettings =
-        GetStorage().read("healthSettings"); // { "balanced":true,"" }
-
-    if (healthSettings == null) {
-      GetStorage().write("healthSettings", {
-        "alcoholFree": false,
-        "eggFree": false,
-        "fishFre": false,
-        "glutenFree": false,
-        "noOil": false,
-        "vegetarian": false
-      });
-    } else {
-      healthFreeAlcohol.value = healthSettings['alcoholFree'];
-      healthEggFree.value = healthSettings['eggFree'];
-      healthFishFree.value = healthSettings['fishFre'];
-      healthGlutenFree.value = healthSettings['glutenFree'];
-      healthNoOil.value = healthSettings['noOil'];
-      healthVegetarian.value = healthSettings['vegetarian'];
     }
     GetStorage().save();
 

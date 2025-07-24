@@ -26,6 +26,11 @@ class SplashController extends GetxController with SingleGetTickerProviderMixin 
     await Future.delayed(Duration(seconds: 4));
     Get.off(() => IntroView(), transition: Transition.fadeIn, duration: Duration(seconds: 1));
   }
+  //  void _navigateToHome() async {
+  //   await Future.delayed(Duration(seconds: 4));
+  //   Get.off(() => HomePage(), transition: Transition.fadeIn, duration: Duration(seconds: 1));
+  // }
+  
 
   @override
   void onClose() {

@@ -1,7 +1,6 @@
 import 'package:get/get.dart';
 import 'package:wanriteyo/services/RecipeApi.dart';
 
-
 class CategorySearchController extends GetxController {
   dynamic argumentData = Get.arguments; // pizza
 

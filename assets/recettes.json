@@ -1,0 +1,247 @@
+[
+  {
+    "id": 1,
+    "titre": "Akassa avec sauce de poisson",
+    "categorie": "Plat principal",
+    "ingredients": [
+      { "nom": "Farine de maïs", "quantite": "250 g" },
+      { "nom": "Poisson", "quantite": "2 morceaux" },
+      { "nom": "Tomates", "quantite": "3 moyennes" },
+      { "nom": "Oignons", "quantite": "1 gros" },
+      { "nom": "Piment", "quantite": "1 petit" },
+      { "nom": "Sel", "quantite": "1 cuillère à café" },
+      { "nom": "Huile", "quantite": "3 cuillères à soupe" }
+    ],
+    "etapes": [
+      "Faire bouillir l'eau",
+      "Ajouter la farine",
+      "Remuer jusqu'à consistance",
+      "Préparer la sauce avec le poisson"
+    ],
+    "temps_preparation": "45 min",
+    "image": "assets/akassa.png"
+  },
+  {
+    "id": 2,
+    "titre": "Amiwo et poulet frit",
+    "categorie": "Plat principal",
+    "ingredients": [
+      { "nom": "Farine de maïs rouge", "quantite": "200 g" },
+      { "nom": "Poulet", "quantite": "2 cuisses" },
+      { "nom": "Tomates", "quantite": "3 moyennes" },
+      { "nom": "Oignons", "quantite": "1 gros" },
+      { "nom": "Piment", "quantite": "1 petit" },
+      { "nom": "Huile rouge", "quantite": "4 cuillères à soupe" }
+    ],
+    "etapes": [
+      "Préparer l'amiwo",
+      "Assaisonner et frire le poulet",
+      "Servir avec sauce"
+    ],
+    "temps_preparation": "60 min",
+    "image": "assets/amiwo.jpg"
+  },
+  {
+    "id": 3,
+    "titre": "Ablo (gâteau de riz)",
+    "categorie": "Accompagnement",
+    "ingredients": [
+      { "nom": "Farine de riz", "quantite": "250 g" },
+      { "nom": "Sucre", "quantite": "3 cuillères à soupe" },
+      { "nom": "Levure", "quantite": "1 sachet (7 g)" },
+      { "nom": "Eau", "quantite": "200 ml" }
+    ],
+    "etapes": [
+      "Mélanger les ingrédients",
+      "Laisser lever",
+      "Cuire à la vapeur"
+    ],
+    "temps_preparation": "2h",
+    "image": "assets/ablo.jpg"
+  },
+  {
+    "id": 4,
+    "titre": "Gboman dessi",
+    "categorie": "Sauce",
+    "ingredients": [
+      { "nom": "Feuilles de gboman", "quantite": "200 g" },
+      { "nom": "Viande", "quantite": "300 g" },
+      { "nom": "Tomates", "quantite": "3 moyennes" },
+      { "nom": "Oignons", "quantite": "1 gros" },
+      { "nom": "Crevettes", "quantite": "50 g" },
+      { "nom": "Huile rouge", "quantite": "4 cuillères à soupe" }
+    ],
+    "etapes": [
+      "Cuire les feuilles",
+      "Préparer la sauce",
+      "Mijoter"
+    ],
+    "temps_preparation": "1h15",
+    "image": "assets/gboman.jpg"
+  },
+  {
+    "id": 5,
+    "titre": "Yovo doko",
+    "categorie": "Dessert",
+    "ingredients": [
+      { "nom": "Farine", "quantite": "300 g" },
+      { "nom": "Sucre", "quantite": "100 g" },
+      { "nom": "Levure", "quantite": "1 sachet (7 g)" },
+      { "nom": "Lait", "quantite": "150 ml" },
+      { "nom": "Huile pour friture", "quantite": "500 ml" }
+    ],
+    "etapes": [
+      "Préparer la pâte",
+      "Faire lever",
+      "Frire jusqu’à dorure"
+    ],
+    "temps_preparation": "1h30",
+    "image": "assets/yovo_doko.jpg"
+  },
+  {
+    "id": 6,
+    "titre": "Déguè béninois rapide",
+    "categorie": "Dessert",
+    "ingredients": [
+      { "nom": "Couscous de mil", "quantite": "150 g" },
+      { "nom": "Yaourt nature sucré", "quantite": "1 pot (125 g)" },
+      { "nom": "Sucre", "quantite": "2 cuillères à soupe" },
+      { "nom": "Lait concentré", "quantite": "3 cuillères à soupe" },
+      { "nom": "Eau", "quantite": "100 ml" }
+    ],
+    "etapes": [
+      "Mettre le couscous de mil dans un bol",
+      "Ajouter un peu d’eau tiède, couvrir et laisser gonfler 5 min",
+      "Ajouter le yaourt, le lait concentré et le sucre",
+      "Bien mélanger et servir frais"
+    ],
+    "temps_preparation": "10 min",
+    "image": "assets/amiwo.jpg"
+  },
+  {
+    "id": 7,
+    "titre": "Tapioca au sucre",
+    "categorie": "Dessert",
+    "ingredients": [
+      { "nom": "Tapioca", "quantite": "100 g" },
+      { "nom": "Sucre", "quantite": "2 cuillères à soupe" },
+      { "nom": "Eau", "quantite": "150 ml" },
+      { "nom": "Lait concentré (optionnel)", "quantite": "2 cuillères à soupe" }
+    ],
+    "etapes": [
+      "Tremper le tapioca 5 minutes dans l’eau tiède",
+      "Égoutter, ajouter le sucre",
+      "Ajouter du lait concentré si souhaité",
+      "Mélanger et servir frais"
+    ],
+    "temps_preparation": "10 min",
+    "image": "assets/tapioca.jpg"
+  },
+  {
+    "id": 8,
+    "titre": "Sauce tomate express au poisson frit",
+    "categorie": "Sauce",
+    "ingredients": [
+      { "nom": "Tomates fraîches", "quantite": "4 moyennes" },
+      { "nom": "Oignon", "quantite": "1 moyen" },
+      { "nom": "Poisson frit", "quantite": "2 morceaux" },
+      { "nom": "Piment", "quantite": "1 petit" },
+      { "nom": "Huile", "quantite": "3 cuillères à soupe" },
+      { "nom": "Sel", "quantite": "1 cuillère à café" }
+    ],
+    "etapes": [
+      "Émincer les tomates et l’oignon",
+      "Chauffer l’huile, faire revenir les oignons",
+      "Ajouter les tomates et le piment",
+      "Laisser cuire 5 min puis ajouter le poisson frit",
+      "Rectifier l’assaisonnement et servir"
+    ],
+    "temps_preparation": "10 min",
+    "image": "assets/amiwo.jpg"
+  },
+  {
+    "id": 9,
+    "titre": "Pâte d’aklui rapide",
+    "categorie": "Accompagnement",
+    "ingredients": [
+      { "nom": "Farine de manioc (gari)", "quantite": "150 g" },
+      { "nom": "Eau tiède", "quantite": "200 ml" },
+      { "nom": "Sel", "quantite": "1 pincée" }
+    ],
+    "etapes": [
+      "Faire chauffer un peu d’eau",
+      "Verser le gari dans un bol",
+      "Ajouter l’eau tiède progressivement en remuant",
+      "Saler légèrement",
+      "Servir avec une sauce"
+    ],
+    "temps_preparation": "5 min",
+    "image": "assets/amiwo.jpg"
+  },
+  {
+    "id": 10,
+    "titre": "Salade d’avocat béninoise",
+    "categorie": "Entrée",
+    "ingredients": [
+      { "nom": "Avocat", "quantite": "1 mûr" },
+      { "nom": "Tomate", "quantite": "1 moyenne" },
+      { "nom": "Oignon", "quantite": "1 petit" },
+      { "nom": "Citron", "quantite": "1/2" },
+      { "nom": "Sel", "quantite": "1 pincée" },
+      { "nom": "Piment", "quantite": "1 petit" },
+      { "nom": "Huile d’arachide", "quantite": "1 cuillère à soupe" }
+    ],
+    "etapes": [
+      "Couper l’avocat en dés",
+      "Émincer tomate et oignon",
+      "Mélanger dans un bol",
+      "Assaisonner avec huile, citron, sel et piment",
+      "Servir frais"
+    ],
+    "temps_preparation": "7 min",
+    "image": "assets/salade.png"
+  },
+  {
+    "id": 11,
+    "titre": "Omelette beninoise",
+    "categorie": "Plat principal",
+    "ingredients": [
+      { "nom": "Œufs", "quantite": "3" },
+      { "nom": "Oignon", "quantite": "1 petit" },
+      { "nom": "Tomate", "quantite": "1 petite" },
+      { "nom": "Piment", "quantite": "1 petit" },
+      { "nom": "Sel", "quantite": "1 pincée" },
+      { "nom": "Huile", "quantite": "2 cuillères à soupe" }
+    ],
+    "etapes": [
+      "Battre les œufs avec le sel",
+      "Ajouter tomate, oignon et piment émincés",
+      "Chauffer l’huile dans une poêle",
+      "Verser le mélange et cuire 3-5 minutes",
+      "Servir chaud"
+    ],
+    "temps_preparation": "8 min",
+    "image": "assets/omelette.jpg"
+  },
+  {
+    "id": 12,
+    "titre": "Boisson au gari et arachide (Gari soak)",
+    "categorie": "Dessert",
+    "ingredients": [
+      { "nom": "Gari", "quantite": "100 g" },
+      { "nom": "Sucre", "quantite": "2 cuillères à soupe" },
+      { "nom": "Eau froide", "quantite": "200 ml" },
+      { "nom": "Lait (facultatif)", "quantite": "50 ml" },
+      { "nom": "Arachides grillées", "quantite": "30 g" }
+    ],
+    "etapes": [
+      "Mettre le gari dans un bol",
+      "Ajouter sucre et eau froide",
+      "Bien remuer",
+      "Ajouter arachides (et lait si souhaité)",
+      "Servir frais"
+    ],
+    "temps_preparation": "5 min",
+    "image": "assets/gari.png"
+  }
+]

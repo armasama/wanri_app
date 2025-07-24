@@ -2,17 +2,20 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
-import 'package:wanriteyo/controllers/HomeController.dart';
+import 'package:provider/provider.dart';
+import 'package:wanriteyo/config/theme_provider.dart';
 import 'package:wanriteyo/screens/SettingsPage.dart';
 import 'package:wanriteyo/screens/constants.dart';
 import 'package:wanriteyo/screens/favoritepage.dart';
 import 'package:wanriteyo/screens/homepage.dart';
 
 class TabPages extends StatelessWidget {
-  final HomeController _homeController = Get.find();
+  
 
   @override
   Widget build(BuildContext context) {
+    final themeProvider = Provider.of<ThemeProvider>(context);
+    bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
     PersistentTabController _controller;
 
     _controller = PersistentTabController(initialIndex: 0);
@@ -29,7 +32,29 @@ class TabPages extends StatelessWidget {
             icon: Icon(Icons.settings),
             iconSize: 35,
             color: primaryColor,
-          )
+          ),
+           Padding(
+            padding: const EdgeInsets.only(right: 16.0),
+            child: Row(
+              children: [
+                // Icône de la lune qui change de couleur selon le thème
+                Icon(
+                  Icons.brightness_3, // Lune
+                  color: isDarkMode
+                      ? Colors.yellow
+                      : Colors
+                          .black, // Jaune en mode sombre, noir en mode clair
+                ),
+                Switch(
+                  value: isDarkMode,
+                  onChanged: (bool value) {
+                    themeProvider
+                        .toggleTheme(); // Vous pouvez appeler la fonction qui change le thème ici
+                  },
+                ),
+              ],
+            ),
+          ),
         ],
         leading: IconButton(
           icon: Icon(Icons.menu),
@@ -37,16 +62,15 @@ class TabPages extends StatelessWidget {
           iconSize: 35,
           color: primaryColor,
         ),
-        title: Obx(
-          () => Text(
+        title: Text(
             'WÂNRITÊYO',
             style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color:
-                    _homeController.IsDark.value ? Colors.white : primaryColor,
+                    isDarkMode ? Colors.white : primaryColor,
                 fontSize: 28),
           ),
-        ),
+        
       ),
       body: PersistentTabView(
         context,
@@ -54,7 +78,9 @@ class TabPages extends StatelessWidget {
         screens: _buildScreens(),
         items: _navBarsItems(),
         confineToSafeArea: true,
-        backgroundColor: thirdColor, // Default is Colors.white.
+        backgroundColor: isDarkMode
+                      ? Colors.black
+                      : Colors.white, // Default is Colors.white.
         handleAndroidBackButtonPress: true, // Default is true.
         resizeToAvoidBottomInset:
             true, // This needs to be true if you want to move up the screen when keyboard appears. Default is true.
@@ -63,7 +89,9 @@ class TabPages extends StatelessWidget {
          // Recommended to set 'resizeToAvoidBottomInset' as true while using this argument. Default is true.
         decoration: NavBarDecoration(
           borderRadius: BorderRadius.circular(10.0),
-          colorBehindNavBar: Colors.white,
+          colorBehindNavBar: isDarkMode
+                      ? Colors.black
+                      : Colors.white,
         ),
         popBehaviorOnSelectedNavBarItemPress:PopBehavior.all,
       //  popAllScreensOnTapOfSelectedTab: true,

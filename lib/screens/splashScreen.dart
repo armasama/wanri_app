@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wanriteyo/controllers/splashController.dart';
-import 'package:wanriteyo/screens/constants.dart';
 
 
 class SplashScreen extends StatelessWidget {
@@ -21,7 +20,7 @@ class SplashScreen extends StatelessWidget {
                 end: Alignment.bottomRight,
                 colors: [
                   Color(0xFFF7F7AA), // Première couleur du dégradé
-        Color(0xFFF7F7AA),
+                  Color(0xFFF7F7AA),
                 ],
               ),
             ),
@@ -40,7 +39,6 @@ class SplashScreen extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 20),
-              
               ],
             ),
           ),

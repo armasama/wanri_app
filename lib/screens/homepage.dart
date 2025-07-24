@@ -1,790 +1,71 @@
-// import 'package:flutter/material.dart';
-// import 'package:get/get.dart';
-// import 'package:wanriteyo/controllers/HomeController.dart';
-// import 'package:wanriteyo/screens/constants.dart';
-
-// class HomePage extends StatelessWidget {
-//   final HomeController _homeController = Get.find();
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//         body: SafeArea(
-//       child: Scrollbar(
-//         child: RefreshIndicator(
-//           onRefresh: () => _homeController.OnRefresh(),
-//           child: SingleChildScrollView(
-//             child: Column(
-//               crossAxisAlignment: CrossAxisAlignment.start,
-//               children: [
-//                 Stack(
-//                   children: [
-//                     Positioned.fill(
-//                       child: Image.asset(
-//                         'assets/az.jpg', // Remplace par le chemin de ton image
-//                         fit: BoxFit.fill,
-//                       ),
-//                     ),
-//                     SizedBox(
-//                       height: 120,
-//                       child: Container(
-//                         decoration: const ShapeDecoration(
-//                           shape: RoundedRectangleBorder(
-//                             borderRadius: BorderRadius.all(Radius.circular(20)),
-//                           ),
-//                         ),
-//                         padding: const EdgeInsets.only(
-//                             left: 25, bottom: 35, top: 35, right: 25),
-//                         child: TextField(
-//                           expands: false,
-//                           controller: _homeController.textEditingController,
-//                           onSubmitted: (value) {
-//                             if (value != "") {
-//                               Get.toNamed('/searchCategory', arguments: value);
-//                             }
-//                           },
-//                           decoration: InputDecoration(
-//                               prefixIcon: const Icon(Icons.search),
-//                               //  fillColor: Colors.white,
-//                               hintText: 'Rechercher...',
-//                               filled:
-//                                   true, // Remplir le champ pour une meilleure visibilité
-//                               fillColor: Colors.white,
-//                               border: OutlineInputBorder(
-//                                   borderRadius: BorderRadius.circular(20)),
-//                               enabledBorder: OutlineInputBorder(
-//                                   borderSide: BorderSide(
-//                                       color: _homeController.IsDark.value
-//                                           ? Colors.white
-//                                           : Colors.white),
-//                                   borderRadius: BorderRadius.circular(20))),
-//                         ),
-//                       ),
-//                     ),
-//                   ],
-//                 ),
-//                 Container(
-//                   margin: const EdgeInsets.only(top: 15, left: 10, right: 10),
-//                   width: double.infinity,
-//                   child: Row(
-//                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                     children: [
-//                       Text(
-//                         "Catégories",
-//                         style: context.textTheme.displayLarge!.copyWith(
-//                           fontSize: 25,
-//                           color: _homeController.IsDark.value
-//                               ? Colors.white
-//                               : primaryColor,
-//                         ),
-//                       ),
-//                       GestureDetector(
-//                         onTap: () {
-//                           Get.toNamed('/allcategories');
-//                         },
-//                         child: Text(
-//                           "Voir plus",
-//                           style: context.textTheme.displayLarge!.copyWith(
-//                             fontSize: 16,
-//                             color: _homeController.IsDark.value
-//                                 ? Colors.white54
-//                                 : secondaryColor,
-//                           ),
-//                         ),
-//                       ),
-//                     ],
-//                   ),
-//                 ),
-//                 MyCategories(),
-//                 SizedBox(
-//                   height: 10,
-//                 ),
-//                 Container(
-//                   margin: const EdgeInsets.only(top: 20, left: 10),
-//                   child: Text(
-//                     'Top recettes',
-//                     style: context.textTheme.displayLarge!.copyWith(
-//                       fontSize: 25,
-//                       color: _homeController.IsDark.value
-//                           ? Colors.white
-//                           : primaryColor,
-//                     ),
-//                   ),
-//                 ),
-//                 Container(
-//                   margin: const EdgeInsets.only(top: 10),
-//                   height: 255,
-//                   child: MyListView(),
-//                 ),
-//                 Container(
-//                   margin: const EdgeInsets.only(top: 20, left: 10),
-//                   child: Text(
-//                     'Recette du jour',
-//                     style: context.textTheme.displayLarge!.copyWith(
-//                       fontSize: 25,
-//                       color: _homeController.IsDark.value
-//                           ? Colors.white
-//                           : primaryColor,
-//                     ),
-//                   ),
-//                 ),
-//                 Container(
-//                   margin: const EdgeInsets.only(top: 10),
-//                   height: 255,
-//                   child: TodayRecipe(),
-//                 ),
-//               ],
-//             ),
-//           ),
-//         ),
-//       ),
-//     ));
-//   }
-
-//   Widget MyCategories() {
-//     return Container(
-//       margin: const EdgeInsets.only(top: 5),
-//       height: 200,
-//       child: ListView.builder(
-//           scrollDirection: Axis.horizontal,
-//           itemBuilder: (context, index) {
-//             return GestureDetector(
-//               onTap: () {
-//                 Get.toNamed('/searchCategory',
-//                     arguments: _homeController.Categories[index]['name']);
-//               },
-//               child: Container(
-//                 margin: EdgeInsets.all(5),
-//                 width: 200,
-//                 child: Stack(
-//                   children: [
-//                     Container(
-//                       width: 200,
-//                       decoration: BoxDecoration(
-//                           borderRadius: BorderRadius.circular(10),
-//                           image: DecorationImage(
-//                               colorFilter: ColorFilter.mode(
-//                                   Colors.black38, BlendMode.darken),
-//                               fit: BoxFit.cover,
-//                               image: NetworkImage(_homeController
-//                                   .Categories[index]['image-url']))),
-//                     ),
-//                     Center(
-//                       child: Text(
-//                         _homeController.Categories[index]['name'].toString().tr,
-//                         style: context.textTheme.displayLarge!.copyWith(
-//                           fontSize: 30,
-//                           color: thirdColor,
-//                         ),
-//                       ),
-//                     )
-//                   ],
-//                 ),
-//               ),
-//             );
-//           },
-//           itemCount: _homeController.Categories.length > 5
-//               ? 5
-//               : _homeController.Categories.length),
-//     );
-//   }
-
-//   Widget MyListView() {
-//     return Obx(() => ListView.builder(
-//         scrollDirection: Axis.horizontal,
-//         itemBuilder: (context, index) {
-//           return _homeController.loading.value
-//               ? Container(
-//                   decoration: BoxDecoration(
-//                       color: Colors.grey.shade300,
-//                       borderRadius: BorderRadius.circular(15)),
-//                   margin:
-//                       const EdgeInsets.symmetric(vertical: 5, horizontal: 5),
-//                   width: 200,
-//                   height: 250,
-//                   child: const Center(
-//                     child: CircularProgressIndicator(
-//                       color: primaryColor,
-//                     ),
-//                   ),
-//                 )
-//               : Container(
-//                   decoration: BoxDecoration(
-//                       color: Colors.grey.shade300,
-//                       borderRadius: BorderRadius.circular(15)),
-//                   margin:
-//                       const EdgeInsets.symmetric(vertical: 5, horizontal: 5),
-//                   width: 200,
-//                   child: GestureDetector(
-//                     onTap: () {
-//                       Get.toNamed("/recipepage",
-//                           arguments: _homeController.Products['hits'][index]);
-//                     },
-//                     child: Column(
-//                       crossAxisAlignment: CrossAxisAlignment.start,
-//                       children: [
-//                         Stack(children: [
-//                           Container(
-//                             width: double.infinity,
-//                             height: 150,
-//                             decoration: BoxDecoration(
-//                                 image: DecorationImage(
-//                                   colorFilter: const ColorFilter.mode(
-//                                       Colors.black26, BlendMode.darken),
-//                                   fit: BoxFit.cover,
-//                                   image: NetworkImage(
-//                                     _homeController.Products['hits'][index]
-//                                         ['recipe']['images']['REGULAR']['url'],
-//                                   ),
-//                                 ),
-//                                 borderRadius: const BorderRadius.only(
-//                                     topLeft: Radius.circular(15),
-//                                     topRight: Radius.circular(15))),
-//                           ),
-//                           Positioned(
-//                               bottom: 30,
-//                               left: 5,
-//                               right: 1,
-//                               child: Text(
-//                                   _homeController.Products['hits'][index]
-//                                               ['recipe']['label']
-//                                           .toString()
-//                                           .contains(":")
-//                                       ? _homeController.Products['hits'][index]
-//                                               ['recipe']['label']
-//                                           .toString()
-//                                           .split(": ")[1]
-//                                       : _homeController.Products['hits'][index]
-//                                           ['recipe']['label'],
-//                                   style: context.textTheme.displaySmall!
-//                                       .copyWith(color: Colors.white))),
-//                         ]),
-//                         Container(
-//                           margin:
-//                               const EdgeInsets.only(top: 5, left: 5, right: 5),
-//                           width: double.infinity,
-//                           height: 90,
-//                           child: Column(
-//                             crossAxisAlignment: CrossAxisAlignment.start,
-//                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-//                             children: [
-//                               Center(
-//                                 child: Text(
-//                                   "calories : ${_homeController.Products['hits'][index]['recipe']['calories'].toInt()}",
-//                                   style: context.textTheme.displaySmall!
-//                                       .copyWith(color: primaryColor),
-//                                 ),
-//                               ),
-//                               Container(
-//                                 alignment: Alignment.center,
-//                                 padding: const EdgeInsets.symmetric(
-//                                     horizontal: 10, vertical: 10),
-//                                 decoration: BoxDecoration(
-//                                     color: secondaryColor,
-//                                     borderRadius: BorderRadius.circular(15)),
-//                                 child: Text(
-//                                   _homeController.Products['hits'][index]
-//                                           ['recipe']['dishType'][0]
-//                                       .toString()
-//                                       .tr,
-//                                   softWrap: false,
-//                                   style: context.textTheme.displaySmall!
-//                                       .copyWith(
-//                                           fontSize: 16, color: Colors.white),
-//                                 ),
-//                               ),
-//                             ],
-//                           ),
-//                         )
-//                       ],
-//                     ),
-//                   ));
-//         },
-//         itemCount: _homeController.loading.value
-//             ? 5
-//             : _homeController.Products.length));
-//   }
-
-//   Widget TodayRecipe() {
-//     return Obx(() => ListView.builder(
-//         scrollDirection: Axis.horizontal,
-//         itemBuilder: (context, index) {
-//           return _homeController.loading.value
-//               ? Container(
-//                   decoration: BoxDecoration(
-//                       color: Colors.grey.shade300,
-//                       borderRadius: BorderRadius.circular(15)),
-//                   margin:
-//                       const EdgeInsets.symmetric(vertical: 5, horizontal: 5),
-//                   width: 200,
-//                   height: 250,
-//                   child: const Center(
-//                     child: CircularProgressIndicator(
-//                       color: primaryColor,
-//                     ),
-//                   ),
-//                 )
-//               : Container(
-//                   decoration: BoxDecoration(
-//                       color: Colors.grey.shade300,
-//                       borderRadius: BorderRadius.circular(15)),
-//                   margin:
-//                       const EdgeInsets.symmetric(vertical: 5, horizontal: 5),
-//                   width: 200,
-//                   child: GestureDetector(
-//                     onTap: () {
-//                       Get.toNamed("/recipepage",
-//                           arguments: _homeController.Products['hits'][index]);
-//                     },
-//                     child: Column(
-//                       crossAxisAlignment: CrossAxisAlignment.start,
-//                       children: [
-//                         Stack(children: [
-//                           Container(
-//                             width: double.infinity,
-//                             height: 150,
-//                             decoration: BoxDecoration(
-//                                 image: DecorationImage(
-//                                   colorFilter: const ColorFilter.mode(
-//                                       Colors.black26, BlendMode.darken),
-//                                   fit: BoxFit.cover,
-//                                   image: NetworkImage(
-//                                     _homeController.Products['hits'][index]
-//                                         ['recipe']['images']['REGULAR']['url'],
-//                                   ),
-//                                 ),
-//                                 borderRadius: const BorderRadius.only(
-//                                     topLeft: Radius.circular(15),
-//                                     topRight: Radius.circular(15))),
-//                           ),
-//                           Positioned(
-//                               bottom: 30,
-//                               left: 5,
-//                               right: 1,
-//                               child: Text(
-//                                   _homeController.Products['hits'][index]
-//                                               ['recipe']['label']
-//                                           .toString()
-//                                           .contains(":")
-//                                       ? _homeController.Products['hits'][index]
-//                                               ['recipe']['label']
-//                                           .toString()
-//                                           .split(": ")[1]
-//                                       : _homeController.Products['hits'][index]
-//                                           ['recipe']['label'],
-//                                   style: context.textTheme.displaySmall!
-//                                       .copyWith(color: Colors.white))),
-//                         ]),
-//                         Container(
-//                           margin:
-//                               const EdgeInsets.only(top: 5, left: 5, right: 5),
-//                           width: double.infinity,
-//                           height: 90,
-//                           child: Column(
-//                             crossAxisAlignment: CrossAxisAlignment.start,
-//                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-//                             children: [
-//                               Center(
-//                                 child: Text(
-//                                   "calories : ${_homeController.Products['hits'][index]['recipe']['calories'].toInt()}",
-//                                   style: context.textTheme.displaySmall!
-//                                       .copyWith(color: primaryColor),
-//                                 ),
-//                               ),
-//                               Container(
-//                                 alignment: Alignment.center,
-//                                 padding: const EdgeInsets.symmetric(
-//                                     horizontal: 10, vertical: 10),
-//                                 decoration: BoxDecoration(
-//                                     color: secondaryColor,
-//                                     borderRadius: BorderRadius.circular(15)),
-//                                 child: Text(
-//                                   _homeController.Products['hits'][index]
-//                                           ['recipe']['dishType'][0]
-//                                       .toString()
-//                                       .tr,
-//                                   softWrap: false,
-//                                   style: context.textTheme.displaySmall!
-//                                       .copyWith(
-//                                           fontSize: 16, color: Colors.white),
-//                                 ),
-//                               ),
-//                             ],
-//                           ),
-//                         )
-//                       ],
-//                     ),
-//                   ));
-//         },
-//         itemCount: _homeController.loading.value
-//             ? 1
-//             : _homeController.Products.length - 4));
-//   }
-// }
-
-// import 'package:flutter/material.dart';
-// import 'package:get/get.dart';
-// import 'package:wanriteyo/controllers/HomeController.dart';
-// import 'package:wanriteyo/screens/constants.dart';
-// import 'package:wanriteyo/screens/rapide.dart';
-
-// class HomePage extends StatelessWidget {
-//   final HomeController _homeController = Get.find();
-
-//   @override
-//   Widget build(BuildContext context) {
-
-//     return Scaffold(
-//       backgroundColor:
-//           _homeController.IsDark.value ? Colors.black : Colors.white,
-//       body: SafeArea(
-//         child: Scrollbar(
-//           child: RefreshIndicator(
-//             onRefresh: () => _homeController.OnRefresh(),
-//             child: SingleChildScrollView(
-//               child: Column(
-//                 crossAxisAlignment: CrossAxisAlignment.start,
-//                 children: [
-//                   Padding(
-//                     padding: const EdgeInsets.all(20.0),
-//                     child: Row(
-//                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                       children: [
-//                         Column(
-//                           crossAxisAlignment: CrossAxisAlignment.start,
-//                           children: [
-//                             Text(
-//                               "Hi, user!",
-//                               style: TextStyle(
-//                                 fontSize: 24,
-//                                 fontWeight: FontWeight.bold,
-//                                 color: _homeController.IsDark.value
-//                                     ? Colors.white
-//                                     : Colors.black,
-//                               ),
-//                             ),
-//                             const SizedBox(height: 8),
-//                             Text(
-//                               "Rechrchez les ingredients",
-//                               style: TextStyle(
-//                                 fontSize: 16,
-//                                 color: _homeController.IsDark.value
-//                                     ? Colors.white70
-//                                     : Colors.grey,
-//                               ),
-//                             ),
-//                           ],
-//                         ),
-//                         CircleAvatar(
-//                           backgroundImage: AssetImage('assets/lo.png'),
-//                           radius: 25,
-//                         ),
-//                       ],
-//                     ),
-//                   ),
-//                   Padding(
-//                     padding: const EdgeInsets.symmetric(horizontal: 20.0),
-//                     child: TextField(
-//                       controller: _homeController.textEditingController,
-//                       onSubmitted: (value) {
-//                         if (value.isNotEmpty) {
-//                           Get.toNamed('/searchCategory', arguments: value);
-//                         }
-//                       },
-//                       decoration: InputDecoration(
-//                         prefixIcon: const Icon(Icons.search, color: Colors.grey),
-//                         hintText: 'Rechercher...',
-//                         filled: true,
-//                         fillColor: _homeController.IsDark.value
-//                             ? Colors.grey[850]
-//                             : Colors.grey[200],
-//                         border: OutlineInputBorder(
-//                           borderRadius: BorderRadius.circular(20),
-//                           borderSide: BorderSide.none,
-//                         ),
-//                       ),
-//                     ),
-//                   ),
-//                   const SizedBox(height: 20),
-//                   Padding(
-//                     padding: const EdgeInsets.symmetric(horizontal: 20.0),
-//                     child: Row(
-//                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                       children: [
-//                         Text(
-//                           "Catégories",
-//                           style: TextStyle(
-//                             fontSize: 20,
-//                             fontWeight: FontWeight.bold,
-//                             color: _homeController.IsDark.value
-//                                 ? Colors.white
-//                                 : Colors.black,
-//                           ),
-//                         ),
-//                         GestureDetector(
-//                               onTap: () {
-//                                 Get.toNamed('/allcategories');
-//                               },
-//                               child: Text(
-//                                 "Voir plus >",
-//                                 style: context.textTheme.displayLarge!.copyWith(
-//                                   fontSize: 16,
-//                                   color: _homeController.IsDark.value
-//                                       ? Colors.white54
-//                                       : secondaryColor,
-//                                 ),
-//                               ),
-//                             ),
-//                       ],
-//                     ),
-//                   ),
-//                   const SizedBox(height: 10),
-//                   MyCategories(),
-//                   const SizedBox(height: 20),
-//                   Padding(
-//                     padding: const EdgeInsets.symmetric(horizontal: 20.0),
-//                     child: Row(
-//                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                       children: [
-//                         Text(
-//                           "Top recettes",
-//                           style: TextStyle(
-//                             fontSize: 20,
-//                             fontWeight: FontWeight.bold,
-//                             color: _homeController.IsDark.value
-//                                 ? Colors.white
-//                                 : Colors.black,
-//                           ),
-//                         ),
-//                         GestureDetector(
-//                           onTap: () =>  Get.toNamed("/recipepage",
-//                                 arguments: _homeController.Products['hits']),
-//                           child: Text(
-//                             "Voir plus >",
-//                             style: TextStyle(
-//                               fontSize: 16,
-//                               color: _homeController.IsDark.value
-//                                   ? Colors.white54
-//                                   : secondaryColor,
-//                             ),
-//                           ),
-//                         ),
-//                       ],
-//                     ),
-//                   ),
-//                   const SizedBox(height: 10),
-//                  Expanded(child: MyListView()),
-//               const SizedBox(height: 10),
-//                   Expanded(child: QuickRecipesWidget()),
-//                 ],
-//               ),
-//             ),
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-
-//   Widget MyCategories() {
-//     return Container(
-//       height: 100,
-//       child: ListView.builder(
-//         scrollDirection: Axis.horizontal,
-//         itemCount: _homeController.Categories.length > 5
-//               ? 5
-//               : _homeController.Categories.length,
-//         itemBuilder: (context, index) {
-//           return GestureDetector(
-//             onTap: () {
-//               Get.toNamed('/searchCategory',
-//                   arguments: _homeController.Categories[index]['name']);
-//             },
-//             child: Container(
-//               margin: const EdgeInsets.symmetric(horizontal: 10),
-//               width: 100,
-//               // decoration: BoxDecoration(
-//               //   borderRadius: BorderRadius.circular(15),
-//               //   color: _homeController.IsDark.value ? Colors.grey[800] : Colors.grey[300],
-//               // ),
-//               decoration: BoxDecoration(
-//                   borderRadius: BorderRadius.circular(10),
-//                   image: DecorationImage(
-//                       colorFilter:
-//                           ColorFilter.mode(Colors.black38, BlendMode.darken),
-//                       fit: BoxFit.cover,
-//                       image: NetworkImage(
-//                           _homeController.Categories[index]['image-url']))),
-
-//               child: Center(
-//                 child: Text(
-//                   _homeController.Categories[index]['name'].toString().tr,
-//                   style: TextStyle(
-//                     fontSize: 16,
-//                     color: _homeController.IsDark.value
-//                         ? Colors.black
-//                         : Colors.white,
-//                   ),
-//                   textAlign: TextAlign.center,
-//                 ),
-//               ),
-//             ),
-//           );
-//         },
-//       ),
-//     );
-//   }
-
-//   Widget MyListView() {
-//     return Obx(
-//       () => ListView.builder(
-//         scrollDirection: Axis.horizontal,
-//         itemCount: _homeController.loading.value
-//             ? 5
-//             : _homeController.Products['hits'].length,
-//         itemBuilder: (context, index) {
-//           return _homeController.loading.value
-//               ? Container(
-//                   width: 200,
-//                   margin: const EdgeInsets.symmetric(horizontal: 10),
-//                   decoration: BoxDecoration(
-//                     borderRadius: BorderRadius.circular(15),
-//                     color: Colors.grey.shade300,
-//                   ),
-//                   child: const Center(
-//                     child: CircularProgressIndicator(),
-//                   ),
-//                 )
-//               : Container(
-//                   width: 200,
-//                   margin: const EdgeInsets.symmetric(horizontal: 10),
-//                   decoration: BoxDecoration(
-//                     borderRadius: BorderRadius.circular(15),
-//                     image: DecorationImage(
-//                       fit: BoxFit.cover,
-//                       image: NetworkImage(
-//                         _homeController.Products['hits'][index]['recipe']
-//                             ['images']['REGULAR']['url'],
-//                       ),
-//                     ),
-//                   ),
-//                   child: GestureDetector(
-//                     onTap: () {
-//                       Get.toNamed("/recipepage",
-//                           arguments: _homeController.Products['hits'][index]);
-//                     },
-//                     child: Column(
-//                       crossAxisAlignment: CrossAxisAlignment.start,
-//                       children: [
-//                         Stack(children: [
-//                           Container(
-//                             width: double.infinity,
-//                             height: 190,
-//                             // decoration: BoxDecoration(
-//                             //     image: DecorationImage(
-//                             //       colorFilter: const ColorFilter.mode(
-//                             //           Colors.black26, BlendMode.darken),
-//                             //       fit: BoxFit.cover,
-//                             //       image: NetworkImage(
-//                             //         _homeController.Products['hits'][index]
-//                             //             ['recipe']['images']['REGULAR']['url'],
-//                             //       ),
-//                             //     ),
-//                             //     borderRadius: const BorderRadius.only(
-//                             //         topLeft: Radius.circular(15),
-//                             //         topRight: Radius.circular(15))),
-//                           ),
-//                           // Positioned(
-//                           //     bottom: 0,
-//                           //     left: 5,
-//                           //     right: 1,
-//                           //     child: Text(
-//                           //         _homeController.Products['hits'][index]
-//                           //                     ['recipe']['label']
-//                           //                 .toString()
-//                           //                 .contains(":")
-//                           //             ? _homeController.Products['hits'][index]
-//                           //                     ['recipe']['label']
-//                           //                 .toString()
-//                           //                 .split(": ")[1]
-//                           //             : _homeController.Products['hits'][index]
-//                           //                 ['recipe']['label'],
-//                           //         style: context.textTheme.displaySmall!
-//                           //             .copyWith(color: Colors.white))),
-//                         ]),
-//                         Container(
-//                           margin:
-//                               const EdgeInsets.only(top: 5, left: 5, right: 5),
-//                           width: double.infinity,
-//                           height: 140,
-//                           child: Column(
-//                             crossAxisAlignment: CrossAxisAlignment.start,
-//                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-//                             children: [
-//                               Center(child: Text(
-//                                   _homeController.Products['hits'][index]
-//                                               ['recipe']['label']
-//                                           .toString()
-//                                           .contains(":")
-//                                       ? _homeController.Products['hits'][index]
-//                                               ['recipe']['label']
-//                                           .toString()
-//                                           .split(": ")[1]
-//                                       : _homeController.Products['hits'][index]
-//                                           ['recipe']['label'],
-//                                   style: context.textTheme.displaySmall!
-//                                       .copyWith(color: Colors.white)),),
-//                               Center(
-//                                 child: Text(
-//                                   "Calories : ${_homeController.Products['hits'][index]['recipe']['calories'].toInt()}",
-//                                   style: context.textTheme.displaySmall!
-//                                       .copyWith(color: Colors.black),
-//                                 ),
-//                               ),
-//                               Container(
-//                                 alignment: Alignment.center,
-//                                 padding: const EdgeInsets.symmetric(
-//                                     horizontal: 10, vertical: 10),
-//                                 decoration: BoxDecoration(
-//                                     color: secondaryColor,
-//                                     borderRadius: BorderRadius.circular(15)),
-//                                 child: Text(
-//                                   _homeController.Products['hits'][index]
-//                                           ['recipe']['dishType'][0]
-//                                       .toString()
-//                                       .tr,
-//                                   softWrap: false,
-//                                   style: context.textTheme.displaySmall!
-//                                       .copyWith(
-//                                           fontSize: 16, color: Colors.white),
-//                                 ),
-//                               ),
-//                             ],
-//                           ),
-//                         )
-//                       ],
-//                     ),
-//                   )
-//                 );
-//         },
-//       ),
-//     );
-//   }
-// }
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:provider/provider.dart';
+import 'package:wanriteyo/config/theme_provider.dart';
 import 'package:wanriteyo/controllers/HomeController.dart';
+import 'package:wanriteyo/recette_service.dart';
+import 'package:wanriteyo/recipeModel.dart';
 import 'package:wanriteyo/screens/constants.dart';
-import 'package:wanriteyo/screens/rapide.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+int extractMinutes(String input) {
+  final hExp = RegExp(r'(\d+)\s*h');
+  final mExp = RegExp(r'(\d+)\s*min|\b(\d+)\b');
+
+  int hours = 0;
+  int minutes = 0;
+
+  final hMatch = hExp.firstMatch(input);
+  if (hMatch != null) hours = int.parse(hMatch.group(1)!);
+
+  final mMatch = mExp.firstMatch(input.replaceAll(hExp, ''));
+  if (mMatch != null) {
+    minutes = int.parse(mMatch.group(1) ?? mMatch.group(2)!);
+  }
+
+  return hours * 60 + minutes;
+}
+
+class _HomePageState extends State<HomePage> {
+  @override
+  void initState() {
+    super.initState();
+    _charger();
+  }
+
+  List<String> extraireCategories(List<Recette> recettes) {
+    final categories = recettes.map((r) => r.categorie).toSet().toList();
+    categories.sort(); // (optionnel) trie par ordre alphabétique
+    return categories;
+  }
+
+  void _filtrer(String query) {
+    setState(() {
+      _recherche = query;
+      _filtrees = _service.rechercheGlobale(_recettes, query);
+    });
+  }
+
+  Future<void> _charger() async {
+    final recettes = await _service.chargerRecettes();
+    setState(() {
+      _recettes = recettes;
+      _filtrees = recettes;
+    });
+  }
+
   final HomeController _homeController = Get.find();
 
   @override
   Widget build(BuildContext context) {
+     final themeProvider = Provider.of<ThemeProvider>(context);
+    bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
     return Scaffold(
-      backgroundColor:
-          _homeController.IsDark.value ? Colors.black : Colors.white,
+     backgroundColor: isDarkMode ? Colors.black : Colors.white,
       body: SafeArea(
         child: Scrollbar(
           child: RefreshIndicator(
@@ -807,8 +88,8 @@ class HomePage extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.bold,
-                                color: _homeController.IsDark.value
-                                    ? Colors.white
+                                color: isDarkMode ?
+                                     Colors.white
                                     : Colors.black,
                               ),
                             ),
@@ -817,7 +98,7 @@ class HomePage extends StatelessWidget {
                               "Recherchez les ingrédients",
                               style: TextStyle(
                                 fontSize: 16,
-                                color: _homeController.IsDark.value
+                                color: isDarkMode 
                                     ? Colors.white70
                                     : Colors.grey,
                               ),
@@ -845,7 +126,7 @@ class HomePage extends StatelessWidget {
                             const Icon(Icons.search, color: Colors.grey),
                         hintText: 'Rechercher...',
                         filled: true,
-                        fillColor: _homeController.IsDark.value
+                        fillColor: isDarkMode
                             ? Colors.grey[850]
                             : Colors.grey[200],
                         border: OutlineInputBorder(
@@ -861,15 +142,14 @@ class HomePage extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          "Catégories",
-                          style:context.textTheme.displayLarge!.copyWith(
+                        Text("Catégories",
+                            style: context.textTheme.displayLarge!.copyWith(
                               fontSize: 20,
-                              color: _homeController.IsDark.value
+                              fontWeight: FontWeight.bold,
+                              color: isDarkMode
                                   ? Colors.white
-                                  : primaryColor,)
-                        ),
-                       
+                                  : primaryColor,
+                            )),
                         GestureDetector(
                           onTap: () {
                             Get.toNamed('/allcategories');
@@ -878,7 +158,7 @@ class HomePage extends StatelessWidget {
                             "Voir plus >",
                             style: TextStyle(
                               fontSize: 16,
-                              color: _homeController.IsDark.value
+                              color: isDarkMode
                                   ? Colors.white54
                                   : secondaryColor,
                             ),
@@ -888,7 +168,7 @@ class HomePage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  MyCategories(),
+                  MyCategories(_recettes),
                   const SizedBox(height: 20),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20.0),
@@ -896,53 +176,47 @@ class HomePage extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
-                         
                           child: Text(
                             'Top recettes',
                             style: context.textTheme.displayLarge!.copyWith(
                               fontSize: 20,
-                              color: _homeController.IsDark.value
+                              fontWeight: FontWeight.bold,
+                              color: isDarkMode
                                   ? Colors.white
                                   : primaryColor,
                             ),
                           ),
                         ),
                         Container(
-                         
                           child: GestureDetector(
-                            onTap: () {
-                              print(1);
+                            onTap: () async {
                               try {
-                                print(1);
-                                if (_homeController.Products != null &&
-                                    _homeController.Products.containsKey(
-                                        'hits') &&
-                                    _homeController.Products['hits'] != null) {
-                                  print(2);
-                                  print(
-                                      "Navigation vers la page AllRecipes avec les données :");
-                                  print(_homeController.Products['hits']);
+                                final recettes =
+                                    await RecetteService().chargerRecettes();
+
+                                if (recettes.isNotEmpty) {
                                   Get.toNamed("/allrecipes",
-                                      arguments:
-                                          _homeController.Products['hits']);
-                                  print(22);
+                                      arguments: recettes);
                                 } else {
-                                  print(3);
                                   Get.snackbar(
                                     "Erreur",
-                                    "Les données des recettes ne sont pas disponibles.",
+                                    "Aucune recette trouvée.",
                                     snackPosition: SnackPosition.BOTTOM,
                                   );
                                 }
                               } catch (e) {
-                                print("Erreur lors de la navigation: $e");
+                                Get.snackbar(
+                                  "Erreur",
+                                  "Impossible de charger les recettes.",
+                                  snackPosition: SnackPosition.BOTTOM,
+                                );
                               }
                             },
                             child: Text(
                               "Voir plus >",
                               style: TextStyle(
                                 fontSize: 16,
-                                color: _homeController.IsDark.value
+                                color: isDarkMode
                                     ? Colors.white54
                                     : secondaryColor,
                               ),
@@ -957,22 +231,11 @@ class HomePage extends StatelessWidget {
                     height: 275,
                     child: MyListView(),
                   ),
-                  Container(
-                    margin: const EdgeInsets.only(top: 20, left: 10),
-                    child: Text(
-                      'Recette rapide',
-                      style: context.textTheme.displayLarge!.copyWith(
-                        fontSize: 20,
-                        color: _homeController.IsDark.value
-                            ? Colors.white
-                            : primaryColor,
-                      ),
-                    ),
-                  ),
+                 SizedBox(height: 20,),
                   Container(
                     margin: const EdgeInsets.only(top: 10),
-                    height: 255,
-                    child: QuickRecipesWidget(),
+                    height: 275,
+                    child: QuickRecipesWidget(_recettes),
                   ),
                 ],
               ),
@@ -983,37 +246,61 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  Widget MyCategories() {
+  final RecetteService _service = RecetteService();
+
+  List<Recette> _recettes = [];
+
+  List<Recette> _filtrees = [];
+
+  // ignore: unused_field
+  String _recherche = "";
+
+  Widget MyCategories(List<Recette> recettes) {
+    // Étape 1 : Extraire les catégories uniques
+    final categories = recettes.map((r) => r.categorie).toSet().toList();
+     final themeProvider = Provider.of<ThemeProvider>(context);
+    bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
+
+    // Étape 2 : Associer une image par catégorie (temporaire ou fixe)
+    final Map<String, String> categoryImages = {
+      'Plat principal': 'assets/akassa.jpg',
+      'Accompagnement': 'assets/ablo.jpg',
+      'Sauce': 'assets/gboman.jpg',
+      'Dessert': 'assets/yovo_doko.jpg',
+      'Entrée': 'assets/yovo_doko.jpg',
+    };
+
     return Container(
-      height: 100,
+      height: 80,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        itemCount: _homeController.Categories.length > 5
-            ? 5
-            : _homeController.Categories.length,
+        itemCount: categories.length > 5 ? 5 : categories.length,
         itemBuilder: (context, index) {
+          final category = categories[index];
+          final image = categoryImages[category] ?? 'assets/images/default.jpg';
+
           return GestureDetector(
             onTap: () {
-              Get.toNamed('/searchCategory',
-                  arguments: _homeController.Categories[index]['name']);
+              Get.toNamed('/searchCategory', arguments: category);
             },
             child: Container(
               margin: const EdgeInsets.symmetric(horizontal: 10),
-              width: 100,
+              width: 140,
               decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  image: DecorationImage(
-                      colorFilter:
-                          ColorFilter.mode(Colors.black38, BlendMode.darken),
-                      fit: BoxFit.cover,
-                      image: NetworkImage(
-                          _homeController.Categories[index]['image-url']))),
+                borderRadius: BorderRadius.circular(10),
+                image: DecorationImage(
+                  colorFilter:
+                      ColorFilter.mode(Colors.black38, BlendMode.darken),
+                  fit: BoxFit.cover,
+                  image: AssetImage(image),
+                ),
+              ),
               child: Center(
                 child: Text(
-                  _homeController.Categories[index]['name'].toString().tr,
+                  category,
                   style: TextStyle(
                     fontSize: 16,
-                    color: _homeController.IsDark.value
+                    color: isDarkMode
                         ? Colors.black
                         : Colors.white,
                   ),
@@ -1028,118 +315,182 @@ class HomePage extends StatelessWidget {
   }
 
   Widget MyListView() {
-    return Obx(
-      () => ListView.builder(
-        scrollDirection: Axis.horizontal,
-        itemCount: _homeController.Categories.length > 5
-            ? 5
-            : _homeController.Categories.length,
-        itemBuilder: (context, index) {
-          return _homeController.loading.value
-              ? Container(
+    return ListView.builder(
+      scrollDirection: Axis.horizontal,
+      itemCount: _filtrees.length > 5 ? 5 : _filtrees.length,
+      itemBuilder: (context, index) {
+        final recette = _filtrees[index];
+        return GestureDetector(
+          onTap: () {
+            Get.toNamed("/recipepage", arguments: recette);
+          },
+          child: Container(
+            width: 200,
+            margin: const EdgeInsets.symmetric(horizontal: 10),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(15),
+              image: DecorationImage(
+                fit: BoxFit.cover,
+                image: AssetImage(recette.image),
+                colorFilter: ColorFilter.mode(
+                  Colors.black.withOpacity(0.5),
+                  BlendMode.darken,
+                ),
+              ),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    recette.titre,
+                    style: context.textTheme.titleLarge!.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.access_time,
+                              color: Colors.white, size: 16),
+                          SizedBox(width: 4),
+                          Text("${recette.tempsPreparation}",
+                              style: TextStyle(color: Colors.white)),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 8),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+Widget QuickRecipesWidget(List<Recette> toutesRecettes) {
+  final List<Recette> recettesRapides = toutesRecettes
+      .where((r) => extractMinutes(r.tempsPreparation) <= 10)
+      .toList();
+ final themeProvider = Provider.of<ThemeProvider>(context);
+    bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
+  return Container(
+     height: 350,
+    child: Column(
+     // crossAxisAlignment: CrossAxisAlignment.start,
+     
+      children: [
+        Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "Recettes rapides",
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: isDarkMode
+                                  ? Colors.white
+                                  : primaryColor,
+                ),
+              ),
+              GestureDetector(
+                onTap: () {
+                  Get.toNamed('/quickrecipes', arguments: recettesRapides);
+                },
+                child: Text(
+                  "Voir plus >",
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: isDarkMode
+                                      ? Colors.white54
+                                      : secondaryColor,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        Expanded(
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: recettesRapides.length > 5 ? 5 : recettesRapides.length,
+            itemBuilder: (context, index) {
+              final recette = recettesRapides[index];
+              return GestureDetector(
+                onTap: () {
+                  Get.toNamed("/recipepage", arguments: recette);
+                },
+                child: Container(
                   width: 200,
+               
                   margin: const EdgeInsets.symmetric(horizontal: 10),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(15),
-                    color: Colors.grey.shade300,
-                  ),
-                  child: const Center(
-                    child: CircularProgressIndicator(),
-                  ),
-                )
-              : GestureDetector(
-                  onTap: () {
-                    Get.toNamed("/recipepage",
-                        arguments: _homeController.Products['hits'][index]);
-                  },
-                  child: Container(
-                    width: 200,
-                    margin: const EdgeInsets.symmetric(horizontal: 10),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-                      image: DecorationImage(
-                        fit: BoxFit.cover,
-                        image: _homeController.Products['hits'][index]['recipe']
-                                        ['images'] !=
-                                    null &&
-                                _homeController.Products['hits'][index]
-                                        ['recipe']['images']['REGULAR'] !=
-                                    null
-                            ? NetworkImage(
-                                _homeController.Products['hits'][index]
-                                    ['recipe']['images']['REGULAR']['url'],
-                              )
-                            : AssetImage('assets/images/placeholder.png')
-                                as ImageProvider,
-                        colorFilter: ColorFilter.mode(
-                          Colors.black.withOpacity(0.5),
-                          BlendMode.darken,
-                        ),
+                    image: DecorationImage(
+                      fit: BoxFit.cover,
+                      image: AssetImage(recette.image),
+                      colorFilter: ColorFilter.mode(
+                        Colors.black.withOpacity(0.5),
+                        BlendMode.darken,
                       ),
                     ),
-                    child: Column(
-                      mainAxisAlignment:
-                          MainAxisAlignment.spaceBetween, // Gérer l'espacement
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Spacer(), // Ajoute un espace flexible pour pousser le contenu vers le bas
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                _homeController.Products['hits'][index]
-                                    ['recipe']['label'],
-                                style: context.textTheme.titleLarge!.copyWith(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              const SizedBox(
-                                  height:
-                                      4), // Espace entre la ligne et le label
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Row(
-                                    children: [
-                                      const Icon(Icons.access_time,
-                                          color: Colors.white, size: 16),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        "${_homeController.Products['hits'][index]['recipe']['totalTime']} min",
-                                        style: context.textTheme.bodyMedium!
-                                            .copyWith(color: Colors.white),
-                                      ),
-                                    ],
-                                  ),
-                                  Row(
-                                    children: [
-                                      const Icon(Icons.people,
-                                          color: Colors.white, size: 16),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        "${_homeController.Products['hits'][index]['recipe']['yield']} serv",
-                                        style: context.textTheme.bodyMedium!
-                                            .copyWith(color: Colors.white),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
                   ),
-                );
-        },
-      ),
-    );
-  }
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text(
+                          recette.titre,
+                          style: context.textTheme.titleLarge!.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                        child: Row(
+                          children: [
+                            const Icon(Icons.access_time,
+                                color: Colors.white, size: 16),
+                            const SizedBox(width: 4),
+                            Text(
+                              "${extractMinutes(recette.tempsPreparation)} min",
+                              style: const TextStyle(color: Colors.white),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 }

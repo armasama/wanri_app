@@ -1,52 +1,52 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:wanriteyo/recipeModel.dart'; // Assure-toi que ton modèle est bien importé
+
 
 class AllRecipesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // Récupérer les recettes passées en argument
-    final recipes = Get.arguments;
+    final List<Recette> recettes = Get.arguments;
 
     return Scaffold(
       appBar: AppBar(
         title: const Text("Toutes les recettes"),
       ),
-      body: recipes != null && recipes.isNotEmpty
+      // ignore: unnecessary_null_comparison
+      body: recettes != null && recettes.isNotEmpty
           ? ListView.builder(
-              itemCount: recipes.length,
+              itemCount: recettes.length,
               itemBuilder: (context, index) {
-                final recipe = recipes[index]['recipe'];
+                final recette = recettes[index];
+
                 return GestureDetector(
                   onTap: () {
-                    Get.toNamed("/recipepage", arguments:  {
-                  'recipe': recipe, // Passez l'objet de la recette à RecipePage
-                }, );
+                    Get.toNamed("/recipepage", arguments: recette);
                   },
                   child: Card(
                     margin: const EdgeInsets.all(8.0),
                     child: Row(
                       children: [
-                        // Image de la recette
+                        // Image
                         Container(
                           width: 100,
                           height: 100,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(10),
                             image: DecorationImage(
-                              image: NetworkImage(recipe['images']['REGULAR']
-                                  ['url']),
+                              image: AssetImage(recette.image),
                               fit: BoxFit.cover,
                             ),
                           ),
                         ),
                         const SizedBox(width: 10),
-                        // Détails de la recette
+                        // Infos
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                recipe['label'],
+                                recette.titre,
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
@@ -56,7 +56,7 @@ class AllRecipesPage extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                "${recipe['totalTime']} min | ${recipe['yield']} personnes",
+                                recette.categorie,
                                 style: const TextStyle(
                                   color: Colors.grey,
                                   fontSize: 14,

@@ -1,276 +1,186 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:http/http.dart';
+import 'package:provider/provider.dart';
+import 'package:wanriteyo/config/theme_provider.dart';
+import 'package:wanriteyo/recipeModel.dart';
 import 'package:wanriteyo/controllers/HomeController.dart';
-import 'package:wanriteyo/controllers/RecipeController.dart';
 import 'package:wanriteyo/screens/constants.dart';
 
 class RecipePage extends StatelessWidget {
-  final RecipeController _recipeController = Get.find();
   final HomeController _homeController = Get.find();
+
+
+  
+
   @override
   Widget build(BuildContext context) {
+
+     final themeProvider = Provider.of<ThemeProvider>(context);
+    bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
+    final Recette recette = Get.arguments as Recette;
+
     return Scaffold(
       appBar: AppBar(
         iconTheme: IconThemeData(
-          color: _homeController.IsDark.value ? Colors.white : Colors.black,
+          color: isDarkMode ? Colors.white : Colors.black,
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: Obx(() => Text(
-              _recipeController.argumentData['recipe']['label'].toString().tr,
-              style: TextStyle(
-                  color: _homeController.IsDark.value
-                      ? Colors.white
-                      : primaryColor,
-                  fontSize: 28),
-            )),
+        title: Text(
+          recette.titre.tr,
+          style: TextStyle(
+            color: isDarkMode ? Colors.white : primaryColor,
+            fontSize: 24,
+          ),
+        ),
       ),
       body: SafeArea(
-          child: Scrollbar(
-              child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Stack(
+        child: Scrollbar(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: double.infinity,
-                  height: 300,
-                  decoration: BoxDecoration(
-                      image: DecorationImage(
+                // Image principale
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: // Image principale + bouton favoris
+                      Stack(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: Image.asset(
+                          recette.image,
+                          width: double.infinity,
+                          height: 250,
                           fit: BoxFit.cover,
-                          image: NetworkImage(
-                              _recipeController.argumentData['recipe']['images']
-                                  ['REGULAR']['url']))),
-                ),
-                Obx(() => Positioned(
-                      right: 5,
-                      top: 5,
-                      child: Container(
-                        padding: const EdgeInsets.all(5),
-                        decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(50)),
-                        child: IconButton(
-                          color: _homeController.MyFavorites.contains(
-                                  _recipeController.argumentData)
-                              ? secondaryColor
-                              : Colors.black,
-                          icon: const Icon(
-                            Icons.favorite,
-                            size: 28,
-                          ),
-                          onPressed: () {
-                            _homeController.MyFavorites.contains(
-                                    _recipeController.argumentData)
-                                ? _homeController.RemoveFromStorage(
-                                    _recipeController.argumentData)
-                                : _homeController.AddToStorage(
-                                    _recipeController.argumentData);
-                          },
                         ),
                       ),
-                    ))
-              ],
-            ),
-            Container(
-              margin: const EdgeInsets.only(top: 15),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Container(
-                    width: 130,
-                    padding: const EdgeInsets.all(5),
-                    decoration: BoxDecoration(
-                        color: primaryColor,
-                        borderRadius: BorderRadius.circular(10)),
-                    child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [
-                          const Icon(
-                            Icons.av_timer,
+                      Positioned(
+                        top: 10,
+                        right: 10,
+                        child: Container(
+                          decoration: BoxDecoration(
                             color: Colors.white,
-                            size: 32,
+                            borderRadius: BorderRadius.circular(50),
                           ),
-                          Text(
-                            '${_recipeController.argumentData['recipe']['totalTime'].toString()} mn',
-                            style: context.textTheme.titleMedium!
-                                .copyWith(color: Colors.white, fontSize: 18),
-                          )
-                        ]),
-                  ),
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                        color: primaryColor,
-                        borderRadius: BorderRadius.circular(10)),
-                    child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [
-                          Text(
-                            "Type de repas : ",
-                            style: context.textTheme.titleMedium!
-                                .copyWith(color: Colors.white, fontSize: 16),
+                          child: IconButton(
+                            icon: Icon(
+                              Icons.favorite,
+                              color:
+                                  _homeController.MyFavorites.contains(recette)
+                                      ? secondaryColor
+                                      : Colors.black,
+                              size: 28,
+                            ),
+                            onPressed: () {
+                              if (_homeController.MyFavorites.contains(
+                                  recette)) {
+                                _homeController.RemoveFromStorage(recette);
+                              } else {
+                                _homeController.AddToStorage(recette);
+                              }
+                            },
                           ),
-                          Text(
-                            _recipeController.argumentData['recipe']['mealType']
-                                    [0]
-                                .toString()
-                                .tr,
-                            style: context.textTheme.titleMedium!
-                                .copyWith(color: Colors.white, fontSize: 16),
-                          )
-                        ]),
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              margin: const EdgeInsets.only(top: 15, left: 15),
-              child: Text(
-                "Ingrédients",
-                style: context.textTheme.displayLarge!.copyWith(
-                  fontSize: 30,
-                  color: _homeController.IsDark.value
-                      ? Colors.white
-                      : primaryColor,
-                ),
-              ),
-            ),
-            Container(
-              decoration: BoxDecoration(
-                  color: secondaryColor,
-                  borderRadius: BorderRadius.circular(10)),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-              margin: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
-              height: 200,
-              child: ListView.builder(
-                itemBuilder: (context, index) {
-                  return ListTile(
-                    leading: Container(
-                      width: 30,
-                      height: 30,
-                      child: CircleAvatar(
-                        backgroundColor: Colors.white,
-                        child: Text((index + 1).toString()),
+                        ),
                       ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 10),
+
+                // Temps & Catégorie
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    _infoChip(Icons.timer, recette.tempsPreparation),
+                    _infoChip(Icons.restaurant, recette.categorie),
+                  ],
+                ),
+
+                const SizedBox(height: 20),
+                // Ingrédients
+                Text(
+                  "Ingrédients",
+                  style: context.textTheme.displayLarge!.copyWith(
+                    fontSize: 26,
+                    color: isDarkMode
+                        ? Colors.white
+                        : primaryColor,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                ...recette.ingredients.asMap().entries.map((entry) {
+                  int i = entry.key;
+                  var ingredient = entry.value;
+                  return ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: primaryColor,
+                      child: Text("${i + 1}"),
                     ),
                     title: Text(
-                      _recipeController.argumentData['recipe']
-                              ['ingredientLines'][index]
-                          .toString()
-                          .tr,
-                      style: context.textTheme.displayLarge!.copyWith(
-                        fontSize: 16,
-                        color: Colors.white,
+                      "${ingredient.nom} - ${ingredient.quantite}",
+                      style: TextStyle(
+                        color: isDarkMode
+                            ? Colors.white
+                            : Colors.black,
                       ),
                     ),
                   );
-                },
-                itemCount: _recipeController
-                    .argumentData['recipe']['ingredientLines'].length,
-              ),
+                }),
+
+                const SizedBox(height: 20),
+                // Étapes
+                Text(
+                  "Étapes de préparation",
+                  style: context.textTheme.displayLarge!.copyWith(
+                    fontSize: 26,
+                    color: isDarkMode
+                        ? Colors.white
+                        : primaryColor,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                ...recette.etapes.asMap().entries.map((entry) {
+                  int index = entry.key;
+                  String etape = entry.value;
+                  return ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: secondaryColor,
+                      child: Text("${index + 1}"),
+                    ),
+                    title: Text(
+                      etape,
+                      style: TextStyle(
+                        color: isDarkMode
+                            ? Colors.white
+                            : Colors.black,
+                      ),
+                    ),
+                  );
+                }),
+              ],
             ),
-            for (var item in _recipeController.argumentData['recipe']
-                ['ingredients'])
-              Container(
-                  decoration: BoxDecoration(
-                      color: secondaryColor,
-                      borderRadius: BorderRadius.circular(10)),
-                  height: 300,
-                  margin: const EdgeInsets.all(5),
-                  padding: const EdgeInsets.all(5),
-                  width: double.infinity,
-                  child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children: [
-                            Container(
-                              width: 50,
-                              height: 50,
-                              decoration: BoxDecoration(
-                                color: primaryColor,
-                                borderRadius: BorderRadius.circular(50),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  (_recipeController.argumentData['recipe']
-                                                  ['ingredients']
-                                              .indexOf(item) +
-                                          1)
-                                      .toString()
-                                      .tr,
-                                  style:
-                                      context.textTheme.displayLarge!.copyWith(
-                                    fontSize: 32,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Container(
-                              width: 100,
-                              height: 100,
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(10),
-                                  image: DecorationImage(
-                                      image: NetworkImage(item['image']))),
-                            )
-                          ],
-                        ),
-                        Container(
-                          padding: const EdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10)),
-                          margin:
-                              const EdgeInsets.only(top: 15, left: 5, right: 5),
-                          child: Text(
-                            item['text'].toString().tr,
-                            style: context.textTheme.displaySmall!
-                                .copyWith(color: Colors.white),
-                          ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10)),
-                          margin:
-                              const EdgeInsets.only(top: 15, left: 5, right: 5),
-                          child: Text(
-                            // ignore: prefer_interpolation_to_compose_strings
-                            "Type de Repas : ${item['food'].toString().tr} ",
-                            style: context.textTheme.displaySmall!
-                                .copyWith(color: Colors.white),
-                          ),
-                        ),
-                        Container(
-                            padding: const EdgeInsets.all(5),
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10)),
-                            margin: const EdgeInsets.only(
-                                top: 15, left: 5, right: 5),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              children: [
-                                Text(
-                                  "quantité : ${item['quantity']} ",
-                                  style: context.textTheme.displaySmall!
-                                      .copyWith(color: Colors.white),
-                                ),
-                                Text(
-                                  "poids : ${item['weight'].toStringAsFixed(2)} ",
-                                  style: context.textTheme.displaySmall!
-                                      .copyWith(color: Colors.white),
-                                ),
-                              ],
-                            ))
-                      ]))
-          ],
+          ),
         ),
-      ))),
+      ),
+    );
+  }
+
+  Widget _infoChip(IconData icon, String text) {
+    return Chip(
+      backgroundColor: primaryColor,
+      label: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: Colors.white, size: 20),
+          const SizedBox(width: 5),
+          Text(
+            text,
+            style: const TextStyle(color: Colors.white),
+          ),
+        ],
+      ),
     );
   }
 }
