@@ -71,6 +71,12 @@ class _HomePageState extends State<HomePage> {
           child: RefreshIndicator(
             onRefresh: () => _homeController.OnRefresh(),
             child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(
+    0,
+    80,
+    0,
+    100, // 🔥 IMPORTANT : espace pour la navbar
+  ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min, // Ajouté ici
@@ -84,7 +90,7 @@ class _HomePageState extends State<HomePage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Hi, user!",
+                              "Hi, on mange quoi ?",
                               style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.bold,
@@ -116,11 +122,19 @@ class _HomePageState extends State<HomePage> {
                     padding: const EdgeInsets.symmetric(horizontal: 20.0),
                     child: TextField(
                       controller: _homeController.textEditingController,
-                      onSubmitted: (value) {
-                        if (value.isNotEmpty) {
-                          Get.toNamed('/searchCategory', arguments: value);
-                        }
-                      },
+                     onSubmitted: (value) {
+  final query = value.trim();
+  if (query.isEmpty) return;
+
+  Get.toNamed(
+    '/searchCategory',
+    arguments: {
+      "type": "search",
+      "value": query,
+    },
+  );
+},
+
                       decoration: InputDecoration(
                         prefixIcon:
                             const Icon(Icons.search, color: Colors.grey),
@@ -159,7 +173,7 @@ class _HomePageState extends State<HomePage> {
                             style: TextStyle(
                               fontSize: 16,
                               color: isDarkMode
-                                  ? Colors.white54
+                                  ? Colors.white
                                   : secondaryColor,
                             ),
                           ),
@@ -177,7 +191,7 @@ class _HomePageState extends State<HomePage> {
                       children: [
                         Container(
                           child: Text(
-                            'Top recettes',
+                            'Recettes',
                             style: context.textTheme.displayLarge!.copyWith(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
@@ -217,7 +231,7 @@ class _HomePageState extends State<HomePage> {
                               style: TextStyle(
                                 fontSize: 16,
                                 color: isDarkMode
-                                    ? Colors.white54
+                                    ? Colors.white
                                     : secondaryColor,
                               ),
                             ),
@@ -231,7 +245,7 @@ class _HomePageState extends State<HomePage> {
                     height: 275,
                     child: MyListView(),
                   ),
-                 SizedBox(height: 20,),
+                 SizedBox(height: 10,),
                   Container(
                     margin: const EdgeInsets.only(top: 10),
                     height: 275,
@@ -263,11 +277,11 @@ class _HomePageState extends State<HomePage> {
 
     // Étape 2 : Associer une image par catégorie (temporaire ou fixe)
     final Map<String, String> categoryImages = {
-      'Plat principal': 'assets/akassa.jpg',
-      'Accompagnement': 'assets/ablo.jpg',
-      'Sauce': 'assets/gboman.jpg',
-      'Dessert': 'assets/yovo_doko.jpg',
-      'Entrée': 'assets/yovo_doko.jpg',
+      'Plat principal': 'assets/image/prin.jpg',
+      'Accompagnement': 'assets/image/abloo.png',
+      'Sauce': 'assets/image/sau.jpg',
+      'Dessert': 'assets/image/des.jpg',
+      'Entrée': 'assets/image/entree.jpg',
     };
 
     return Container(
@@ -281,8 +295,15 @@ class _HomePageState extends State<HomePage> {
 
           return GestureDetector(
             onTap: () {
-              Get.toNamed('/searchCategory', arguments: category);
-            },
+  Get.toNamed(
+    '/searchCategory',
+    arguments: {
+      "type": "categorie",
+      "value": category,
+    },
+  );
+},
+
             child: Container(
               margin: const EdgeInsets.symmetric(horizontal: 10),
               width: 140,
@@ -298,13 +319,12 @@ class _HomePageState extends State<HomePage> {
               child: Center(
                 child: Text(
                   category,
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: isDarkMode
-                        ? Colors.black
-                        : Colors.white,
-                  ),
+                  style: context.textTheme.titleLarge!.copyWith(
+                      color:  Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
                   textAlign: TextAlign.center,
+                 // overflow: TextOverflow.ellipsis,
                 ),
               ),
             ),
@@ -409,14 +429,15 @@ Widget QuickRecipesWidget(List<Recette> toutesRecettes) {
               ),
               GestureDetector(
                 onTap: () {
-                  Get.toNamed('/quickrecipes', arguments: recettesRapides);
+                 // Get.toNamed('/quickrecipes', arguments: recettesRapides);
+                  Get.toNamed('/quickrecipes', arguments: toutesRecettes);
                 },
                 child: Text(
                   "Voir plus >",
                   style: TextStyle(
                     fontSize: 16,
                     color: isDarkMode
-                                      ? Colors.white54
+                                      ? Colors.white
                                       : secondaryColor,
                   ),
                 ),

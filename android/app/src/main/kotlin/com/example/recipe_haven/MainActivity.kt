@@ -1,4 +1,4 @@
-package com.example.recipe_haven
+package com.example.wanriteyo
 
 import io.flutter.embedding.android.FlutterActivity
 

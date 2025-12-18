@@ -19,7 +19,7 @@
       "Préparer la sauce avec le poisson"
     ],
     "temps_preparation": "45 min",
-    "image": "assets/akassa.png"
+    "image": "assets/image/akassa.png"
   },
   {
     "id": 2,
@@ -39,7 +39,7 @@
       "Servir avec sauce"
     ],
     "temps_preparation": "60 min",
-    "image": "assets/amiwo.jpg"
+    "image": "assets/image/amiwo.jpg"
   },
   {
     "id": 3,
@@ -57,7 +57,7 @@
       "Cuire à la vapeur"
     ],
     "temps_preparation": "2h",
-    "image": "assets/ablo.jpg"
+    "image": "assets/image/ablo.jpg"
   },
   {
     "id": 4,
@@ -77,7 +77,7 @@
       "Mijoter"
     ],
     "temps_preparation": "1h15",
-    "image": "assets/gboman.jpg"
+    "image": "assets/image/gboman.jpg"
   },
   {
     "id": 5,
@@ -96,7 +96,7 @@
       "Frire jusqu’à dorure"
     ],
     "temps_preparation": "1h30",
-    "image": "assets/yovo_doko.jpg"
+    "image": "assets/image/yovo_doko.jpg"
   },
   {
     "id": 6,
@@ -116,7 +116,7 @@
       "Bien mélanger et servir frais"
     ],
     "temps_preparation": "10 min",
-    "image": "assets/amiwo.jpg"
+    "image": "assets/image/amiwo.jpg"
   },
   {
     "id": 7,
@@ -135,7 +135,7 @@
       "Mélanger et servir frais"
     ],
     "temps_preparation": "10 min",
-    "image": "assets/tapioca.jpg"
+    "image": "assets/image/tapioca.jpg"
   },
   {
     "id": 8,
@@ -157,7 +157,7 @@
       "Rectifier l’assaisonnement et servir"
     ],
     "temps_preparation": "10 min",
-    "image": "assets/amiwo.jpg"
+    "image": "assets/image/amiwo.jpg"
   },
   {
     "id": 9,
@@ -176,7 +176,7 @@
       "Servir avec une sauce"
     ],
     "temps_preparation": "5 min",
-    "image": "assets/amiwo.jpg"
+    "image": "assets/image/amiwo.jpg"
   },
   {
     "id": 10,
@@ -199,7 +199,7 @@
       "Servir frais"
     ],
     "temps_preparation": "7 min",
-    "image": "assets/salade.png"
+    "image": "assets/image/salade.png"
   },
   {
     "id": 11,
@@ -221,7 +221,7 @@
       "Servir chaud"
     ],
     "temps_preparation": "8 min",
-    "image": "assets/omelette.jpg"
+    "image": "assets/image/omelette.jpg"
   },
   {
     "id": 12,
@@ -242,6 +242,6 @@
       "Servir frais"
     ],
     "temps_preparation": "5 min",
-    "image": "assets/gari.png"
+    "image": "assets/image/amiwo.jpg"
   }
 ]

@@ -10,16 +10,16 @@ class AllCategories extends StatelessWidget {
   final RecetteService _service = RecetteService();
 
   final Map<String, String> categoryImages = {
-    'Plat principal': 'assets/akassa.jpg',
-    'Accompagnement': 'assets/ablo.jpg',
-    'Sauce': 'assets/gboman.jpg',
-    'Dessert': 'assets/yovo_doko.jpg',
-    'Entrée': 'assets/yovo_doko.jpg',
+    'Plat principal': 'assets/image/prin.jpg',
+    'Accompagnement': 'assets/image/abloo.png',
+    'Sauce': 'assets/image/sau.jpg',
+    'Dessert': 'assets/image/des.jpg',
+    'Entrée': 'assets/image/entree.jpg',
   };
 
   @override
   Widget build(BuildContext context) {
- final themeProvider = Provider.of<ThemeProvider>(context);
+    final themeProvider = Provider.of<ThemeProvider>(context);
     bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
 
     return FutureBuilder<List<Recette>>(
@@ -45,8 +45,7 @@ class AllCategories extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             iconTheme: IconThemeData(
-              color:
-                  isDarkMode ? Colors.white : Colors.black,
+              color: isDarkMode ? Colors.white : Colors.black,
             ),
             backgroundColor: Colors.transparent,
             elevation: 0,
@@ -61,15 +60,12 @@ class AllCategories extends StatelessWidget {
                     Container(
                       margin:
                           const EdgeInsets.only(top: 10, left: 10, bottom: 10),
-                      child: Obx(
-                        () => Text(
-                          "Catégories",
-                          style: context.textTheme.displayLarge!.copyWith(
-                            fontSize: 30,
-                            color: isDarkMode
-                                ? Colors.white
-                                : primaryColor,
-                          ),
+                      child: Text(
+                        "Catégories",
+                        style: context.textTheme.displayLarge!.copyWith(
+                          fontSize: 30,
+                          color: isDarkMode ? Colors.white : primaryColor,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),
@@ -89,8 +85,13 @@ class AllCategories extends StatelessWidget {
 
                           return GestureDetector(
                             onTap: () {
-                              Get.toNamed('/searchCategory',
-                                  arguments: category);
+                              Get.toNamed(
+                                '/searchCategory',
+                                arguments: {
+                                  "type": "categorie",
+                                  "value": category,
+                                },
+                              );
                             },
                             child: Container(
                               margin: const EdgeInsets.all(5),
@@ -116,6 +117,7 @@ class AllCategories extends StatelessWidget {
                                       style: context.textTheme.displayLarge!
                                           .copyWith(
                                         fontSize: 24,
+                                        fontWeight: FontWeight.bold,
                                         color: thirdColor,
                                       ),
                                     ),

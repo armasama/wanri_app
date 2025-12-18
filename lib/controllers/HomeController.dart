@@ -189,6 +189,12 @@ class HomeController extends GetxController {
     loading.value = false;
   }
 
+  @override
+void onClose() {
+  textEditingController.dispose();
+  super.onClose();
+}
+
   // void RemoveFromStorage(Map<dynamic, dynamic> recipe) {
   //   MyFavorites.remove(recipe);
   //   GetStorage().write("favorites", MyFavorites);
@@ -203,34 +209,35 @@ class HomeController extends GetxController {
   // }
 
 
-  final RxList<Recette> MyFavoritesr = <Recette>[].obs;
+  final RxList<Recette> myFavorites = <Recette>[].obs;
   final storage = GetStorage();
 
-  void AddToStorage(Recette recette) {
-    MyFavoritesr.add(recette);
-    saveFavorites();
+  void addToFavorites(Recette recette) {
+    if (!myFavorites.contains(recette)) {
+      myFavorites.add(recette);
+      saveFavorites();
+    }
   }
 
-  void RemoveFromStorage(Recette recette) {
-    MyFavoritesr.remove(recette);
+  void removeFromFavorites(Recette recette) {
+    myFavorites.remove(recette);
     saveFavorites();
   }
 
   void saveFavorites() {
-    final List<Map<String, dynamic>> recetteMaps =
-        MyFavoritesr.map((r) => r.toJson()).toList();
-    storage.write("favorites", recetteMaps);
+    final data = myFavorites.map((r) => r.toJson()).toList();
+    storage.write("favorites", data);
   }
 
   void loadFavorites() {
     final data = storage.read("favorites");
     if (data != null) {
-      MyFavoritesr.value = List<Map<String, dynamic>>.from(data)
-          .map((map) => Recette.fromJson(map))
+      myFavorites.value = List<Map<String, dynamic>>.from(data)
+          .map((e) => Recette.fromJson(e))
           .toList();
     }
   }
-
+  
   void ToggleTheme(bool value) {
     GetStorage().write("isdark", value);
     GetStorage().save();

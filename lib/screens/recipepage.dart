@@ -9,13 +9,9 @@ import 'package:wanriteyo/screens/constants.dart';
 class RecipePage extends StatelessWidget {
   final HomeController _homeController = Get.find();
 
-
-  
-
   @override
   Widget build(BuildContext context) {
-
-     final themeProvider = Provider.of<ThemeProvider>(context);
+    final themeProvider = Provider.of<ThemeProvider>(context);
     bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
     final Recette recette = Get.arguments as Recette;
 
@@ -57,33 +53,35 @@ class RecipePage extends StatelessWidget {
                         ),
                       ),
                       Positioned(
-                        top: 10,
-                        right: 10,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(50),
-                          ),
-                          child: IconButton(
-                            icon: Icon(
-                              Icons.favorite,
-                              color:
-                                  _homeController.MyFavorites.contains(recette)
-                                      ? secondaryColor
-                                      : Colors.black,
-                              size: 28,
-                            ),
-                            onPressed: () {
-                              if (_homeController.MyFavorites.contains(
-                                  recette)) {
-                                _homeController.RemoveFromStorage(recette);
-                              } else {
-                                _homeController.AddToStorage(recette);
-                              }
-                            },
-                          ),
-                        ),
-                      ),
+  top: 10,
+  right: 10,
+  child: Obx(() {
+    final isFavorite =
+        _homeController.myFavorites.contains(recette);
+
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(50),
+      ),
+      child: IconButton(
+        icon: Icon(
+          isFavorite ? Icons.favorite : Icons.favorite_border,
+          color: isFavorite ? secondaryColor : Colors.black,
+          size: 28,
+        ),
+        onPressed: () {
+          if (isFavorite) {
+            _homeController.removeFromFavorites(recette);
+          } else {
+            _homeController.addToFavorites(recette);
+          }
+        },
+      ),
+    );
+  }),
+),
+
                     ],
                   ),
                 ),
@@ -100,30 +98,85 @@ class RecipePage extends StatelessWidget {
 
                 const SizedBox(height: 20),
                 // Ingrédients
-                Text(
-                  "Ingrédients",
-                  style: context.textTheme.displayLarge!.copyWith(
-                    fontSize: 26,
-                    color: isDarkMode
-                        ? Colors.white
-                        : primaryColor,
+
+                Center(
+                  child: Text(
+                    "Ingrédients",
+                    style: context.textTheme.displayLarge!.copyWith(
+                      fontSize: 26,
+                      color: isDarkMode ? Colors.white : primaryColor,
+                    ),
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
+
                 ...recette.ingredients.asMap().entries.map((entry) {
                   int i = entry.key;
                   var ingredient = entry.value;
-                  return ListTile(
-                    leading: CircleAvatar(
-                      backgroundColor: primaryColor,
-                      child: Text("${i + 1}"),
+
+                  return Card(
+                    elevation: 4,
+                    margin:
+                        const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
                     ),
-                    title: Text(
-                      "${ingredient.nom} - ${ingredient.quantite}",
-                      style: TextStyle(
-                        color: isDarkMode
-                            ? Colors.white
-                            : Colors.black,
+                    color: isDarkMode ? const Color(0xFF1E1E1E) : Colors.white,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 12, horizontal: 14),
+                      child: Row(
+                        children: [
+                          // Numéro
+                          Container(
+                            width: 36,
+                            height: 36,
+                            decoration: BoxDecoration(
+                              color: primaryColor,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Center(
+                              child: Text(
+                                "${i + 1}",
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(width: 14),
+
+                          // Texte ingrédient
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  ingredient.nom,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                    color: isDarkMode
+                                        ? Colors.white
+                                        : Colors.black,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  ingredient.quantite,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: isDarkMode
+                                        ? Colors.grey.shade400
+                                        : Colors.grey.shade700,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   );
@@ -131,30 +184,69 @@ class RecipePage extends StatelessWidget {
 
                 const SizedBox(height: 20),
                 // Étapes
-                Text(
-                  "Étapes de préparation",
-                  style: context.textTheme.displayLarge!.copyWith(
-                    fontSize: 26,
-                    color: isDarkMode
-                        ? Colors.white
-                        : primaryColor,
+
+                Center(
+                  child: Text(
+                    "Étapes de préparation",
+                    style: context.textTheme.displayLarge!.copyWith(
+                      fontSize: 26,
+                      color: isDarkMode ? Colors.white : primaryColor,
+                    ),
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
+
                 ...recette.etapes.asMap().entries.map((entry) {
                   int index = entry.key;
                   String etape = entry.value;
-                  return ListTile(
-                    leading: CircleAvatar(
-                      backgroundColor: secondaryColor,
-                      child: Text("${index + 1}"),
+
+                  return Card(
+                    elevation: 4,
+                    margin:
+                        const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
                     ),
-                    title: Text(
-                      etape,
-                      style: TextStyle(
-                        color: isDarkMode
-                            ? Colors.white
-                            : Colors.black,
+                    color: isDarkMode ? const Color(0xFF1E1E1E) : Colors.white,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 14, horizontal: 14),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Numéro de l'étape
+                          Container(
+                            width: 36,
+                            height: 36,
+                            decoration: BoxDecoration(
+                              color: secondaryColor,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Center(
+                              child: Text(
+                                "${index + 1}",
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(width: 14),
+
+                          // Texte de l'étape
+                          Expanded(
+                            child: Text(
+                              etape,
+                              style: TextStyle(
+                                fontSize: 15.5,
+                                height: 1.5,
+                                color: isDarkMode ? Colors.white : Colors.black,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   );

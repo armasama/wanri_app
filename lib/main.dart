@@ -4,10 +4,12 @@ import 'package:get_storage/get_storage.dart';
 import 'package:provider/provider.dart';
 import 'package:wanriteyo/config/theme_provider.dart';
 import 'package:wanriteyo/controllers/myTrans.dart';
+import 'package:wanriteyo/providers/favorite.dart';
 import 'package:wanriteyo/screens/allRecipes.dart';
 import 'package:wanriteyo/screens/constants.dart';
 import 'package:wanriteyo/screens/homepage.dart';
 import 'package:wanriteyo/screens/intro.dart';
+import 'package:wanriteyo/screens/quickrecipes.dart';
 import 'package:wanriteyo/screens/recipepage.dart';
 import 'package:wanriteyo/screens/showCategories.dart';
 import 'package:wanriteyo/screens/splashScreen.dart';
@@ -19,10 +21,16 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
   
-  runApp( ChangeNotifierProvider(
-      create: (_) => ThemeProvider(),
-      child: const MyApp(),
-    ),);
+  runApp( MultiProvider(
+  providers: [
+    ChangeNotifierProvider(create: (_) => ThemeProvider()),
+    ChangeNotifierProvider(create: (_) => FavoriteProvider()),
+  ],
+  child: MyApp(),
+)
+
+    
+    ,);
 }
 
 final ThemeData myTheme = ThemeData(
@@ -120,6 +128,10 @@ class MyApp extends StatelessWidget {
         GetPage(
           name: "/allrecipes",
           page: () => AllRecipesPage(),
+        ),
+         GetPage(
+          name: "/quickrecipes",
+          page: () => QuickRecipesPage(),
         ),
       ],
     );
