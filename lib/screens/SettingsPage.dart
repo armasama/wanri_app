@@ -5,77 +5,180 @@ import 'package:wanriteyo/config/theme_provider.dart';
 import 'package:wanriteyo/controllers/HomeController.dart';
 import 'package:wanriteyo/screens/constants.dart';
 
-// ignore: must_be_immutable
 class SettingsPage extends StatelessWidget {
-  HomeController _homeController = Get.find();
+  SettingsPage({super.key});
+
+  final HomeController _homeController = Get.find();
 
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
-    bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
+    final bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
+
+    final Color backgroundColor =
+        isDarkMode ? Colors.black : Colors.white;
+    final Color cardColor =
+        isDarkMode ? const Color(0xFF1E1E1E) : Colors.grey.shade100;
+    final Color textColor =
+        isDarkMode ? Colors.white : Colors.black;
 
     return Scaffold(
-      // appBar: AppBar(
-      //   title: Text(
-      //     "Paramètres",
-      //     style: context.textTheme.displayLarge!.copyWith(
-      //         fontSize: 20,
-      //         color:
-      //             isDarkMode ? Colors.white : primaryColor),
-      //   ),
-      //   leading: IconButton(
-      //     onPressed: () {
-      //       Navigator.pop(context);
-      //     },
-      //     icon: Icon(Icons.arrow_back),
-      //     color: primaryColor,
-      //   ),
-      // ),
+      backgroundColor: backgroundColor,
       body: SafeArea(
-        child: Container(
-          child: ListView(
-            children: [
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                padding: const EdgeInsets.fromLTRB(
-                  0,
-                  80,
-                  0,
-                  100, // 🔥 IMPORTANT : espace pour la navbar
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(
+            16,
+            80,
+            16,
+            120, // 🔥 espace pour la bottom navbar
+          ),
+          children: [
+            // 🔹 TITRE
+            Text(
+              "Paramètres",
+              style: context.textTheme.displayLarge!.copyWith(
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
+                color: isDarkMode ? Colors.white : primaryColor,
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // 🔹 SECTION APPARENCE
+            const _SectionTitle(title: "Apparence"),
+            const SizedBox(height: 8),
+
+            Container(
+              decoration: BoxDecoration(
+                color: cardColor,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: SwitchListTile(
+                value: isDarkMode,
+                onChanged: (value) {
+                  _homeController.ToggleTheme(value);
+                },
+                title: Text(
+                  isDarkMode ? "Mode clair" : "Mode sombre",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: textColor,
+                  ),
                 ),
-                child: Column(
-                  children: [
-                    ListTile(
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(15)),
-                      tileColor: isDarkMode
-                          ? Colors.grey.shade800
-                          : Colors.grey.shade300,
-                      title: Text(
-                        isDarkMode ? "Mode Clair" : "Mode Sombre",
-                        style: context.textTheme.displayMedium!.copyWith(
-                            fontSize: 20,
-                            color: isDarkMode ? Colors.white : primaryColor),
-                      ),
-                      leading: Icon(
-                        isDarkMode ? Icons.light_mode : Icons.dark_mode,
-                        color: isDarkMode ? Colors.white : primaryColor,
-                      ),
-                      trailing: Switch(
-                        value: isDarkMode,
-                        onChanged: (value) {
-                          _homeController.ToggleTheme(value);
-                        },
-                      ),
-                    ),
-                    Text("A propos de l'app"),
-                    Text("Donnez un avis whatsapp ou mail"),
-                    Text("Politique de confidentialite"),
-                  ],
+                secondary: Icon(
+                  isDarkMode ? Icons.light_mode : Icons.dark_mode,
+                  color: primaryColor,
                 ),
               ),
-            ],
+            ),
+
+            const SizedBox(height: 30),
+
+            // 🔹 SECTION INFOS
+            const _SectionTitle(title: "Informations"),
+            const SizedBox(height: 8),
+
+            _SettingsTile(
+              icon: Icons.info_outline_rounded,
+              title: "À propos de l'application",
+              isDarkMode: isDarkMode,
+              onTap: () {
+             //   Get.toNamed('/about');
+              },
+            ),
+
+            _SettingsTile(
+              icon: Icons.star_rate_rounded,
+              title: "Donner un avis",
+              isDarkMode: isDarkMode,
+              onTap: () {
+             //   Get.toNamed('/review');
+              },
+            ),
+
+            _SettingsTile(
+              icon: Icons.privacy_tip_outlined,
+              title: "Politique de confidentialité",
+              isDarkMode: isDarkMode,
+              onTap: () {
+              //  Get.toNamed('/privacy');
+              },
+            ),
+
+            const SizedBox(height: 40),
+
+            // 🔹 FOOTER
+            Center(
+              child: Text(
+                "WÂNRITÊYO © 2025",
+                style: TextStyle(
+                  color: isDarkMode
+                      ? Colors.grey.shade500
+                      : Colors.grey.shade700,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+class _SectionTitle extends StatelessWidget {
+  final String title;
+
+  const _SectionTitle({required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      title,
+      style: context.textTheme.titleLarge!.copyWith(
+        fontWeight: FontWeight.bold,
+        color: Colors.grey,
+      ),
+    );
+  }
+}
+class _SettingsTile extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final VoidCallback onTap;
+  final bool isDarkMode;
+
+  const _SettingsTile({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+    required this.isDarkMode,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      decoration: BoxDecoration(
+        color: isDarkMode
+            ? const Color(0xFF1E1E1E)
+            : Colors.grey.shade100,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: ListTile(
+        onTap: onTap,
+        leading: Icon(icon, color: primaryColor),
+        title: Text(
+          title,
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: isDarkMode ? Colors.white : Colors.black,
           ),
+        ),
+        trailing: Icon(
+          Icons.chevron_right_rounded,
+          color: isDarkMode ? Colors.grey : Colors.black54,
         ),
       ),
     );

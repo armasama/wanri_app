@@ -6,6 +6,7 @@ import 'package:wanriteyo/recipeModel.dart';
 import 'package:wanriteyo/controllers/HomeController.dart';
 import 'package:wanriteyo/screens/constants.dart';
 
+
 class RecipePage extends StatelessWidget {
   final HomeController _homeController = Get.find();
 
@@ -53,35 +54,37 @@ class RecipePage extends StatelessWidget {
                         ),
                       ),
                       Positioned(
-  top: 10,
-  right: 10,
-  child: Obx(() {
-    final isFavorite =
-        _homeController.myFavorites.contains(recette);
+                        top: 10,
+                        right: 10,
+                        child: Obx(() {
+                          final isFavorite =
+                              _homeController.myFavorites.contains(recette);
 
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(50),
-      ),
-      child: IconButton(
-        icon: Icon(
-          isFavorite ? Icons.favorite : Icons.favorite_border,
-          color: isFavorite ? secondaryColor : Colors.black,
-          size: 28,
-        ),
-        onPressed: () {
-          if (isFavorite) {
-            _homeController.removeFromFavorites(recette);
-          } else {
-            _homeController.addToFavorites(recette);
-          }
-        },
-      ),
-    );
-  }),
-),
-
+                          return Container(
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(50),
+                            ),
+                            child: IconButton(
+                              icon: Icon(
+                                isFavorite
+                                    ? Icons.favorite
+                                    : Icons.favorite_border,
+                                color:
+                                    isFavorite ? secondaryColor : Colors.black,
+                                size: 28,
+                              ),
+                              onPressed: () {
+                                if (isFavorite) {
+                                  _homeController.removeFromFavorites(recette);
+                                } else {
+                                  _homeController.addToFavorites(recette);
+                                }
+                              },
+                            ),
+                          );
+                        }),
+                      ),
                     ],
                   ),
                 ),
@@ -91,8 +94,26 @@ class RecipePage extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    _infoChip(Icons.timer, recette.tempsPreparation),
+                    Column(
+                      children: [
+                        Text("Temps de preparation: "),
+                        _infoChip(Icons.timer, recette.tempsPreparation),
+                      ],
+                    ),
                     _infoChip(Icons.restaurant, recette.categorie),
+                  ],
+                ),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Column(
+                      children: [
+                        Text("Temps de cuisson: "),
+                        _infoChip(Icons.timer, recette.tempsCuisson),
+                      ],
+                    ),
+                    
                   ],
                 ),
 

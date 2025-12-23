@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:wanriteyo/recipeModel.dart'; // Assure-toi que ton modèle est bien importé
-
+import 'package:wanriteyo/recipeModel.dart';
 
 class AllRecipesPage extends StatelessWidget {
   @override

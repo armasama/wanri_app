@@ -182,9 +182,6 @@ class HomeController extends GetxController {
  
     GetStorage().save();
 
-    GetRandomRecipes().then((value) {
-      Products.value = value;
-    });
 
     loading.value = false;
   }
@@ -250,7 +247,7 @@ void onClose() {
   }
 
 
-  Future<void> OnRefresh() {
+  Future<void> OnRefresh() async {
     loading.value = true;
 
     GetStorage().read("isdark") == null
@@ -266,8 +263,6 @@ void onClose() {
 
     loading.value = false;
 
-    return GetRandomRecipes().then((value) {
-      Products.value = value;
-    });
+    return null;
   }
 }

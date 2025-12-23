@@ -16,18 +16,21 @@ class RecetteService {
   }
 
   List<Recette> filtrerParIngredient(List<Recette> recettes, String motCle) {
-    return recettes.where((r) =>
-        r.ingredients.any((ing) =>
-            ing.nom.toLowerCase().contains(motCle.toLowerCase()))).toList();
+    return recettes
+        .where((r) => r.ingredients
+            .any((ing) => ing.nom.toLowerCase().contains(motCle.toLowerCase())))
+        .toList();
   }
 
   List<Recette> rechercheGlobale(List<Recette> recettes, String query) {
     final q = query.toLowerCase();
-    return recettes.where((r) =>
-        r.titre.toLowerCase().contains(q) ||
-        r.categorie.toLowerCase().contains(q) ||
-        r.ingredients.any((ing) =>
-            ing.nom.toLowerCase().contains(q) ||
-            ing.quantite.toLowerCase().contains(q))).toList();
+    return recettes
+        .where((r) =>
+            r.titre.toLowerCase().contains(q) ||
+            r.categorie.toLowerCase().contains(q) ||
+            r.ingredients.any((ing) =>
+                ing.nom.toLowerCase().contains(q) ||
+                ing.quantite.toLowerCase().contains(q)))
+        .toList();
   }
 }

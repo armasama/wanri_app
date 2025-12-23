@@ -2,8 +2,8 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:wanriteyo/screens/intro.dart';
 
-
-class SplashController extends GetxController with SingleGetTickerProviderMixin {
+class SplashController extends GetxController
+    with SingleGetTickerProviderMixin {
   late AnimationController animationController;
   late Animation<double> animation;
 
@@ -24,13 +24,13 @@ class SplashController extends GetxController with SingleGetTickerProviderMixin 
 
   void _navigateToHome() async {
     await Future.delayed(Duration(seconds: 4));
-    Get.off(() => IntroView(), transition: Transition.fadeIn, duration: Duration(seconds: 1));
+    Get.off(() => IntroView(),
+        transition: Transition.fadeIn, duration: Duration(seconds: 1));
   }
   //  void _navigateToHome() async {
   //   await Future.delayed(Duration(seconds: 4));
   //   Get.off(() => HomePage(), transition: Transition.fadeIn, duration: Duration(seconds: 1));
   // }
-  
 
   @override
   void onClose() {

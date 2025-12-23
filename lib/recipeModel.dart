@@ -29,6 +29,7 @@ class Recette {
   final List<Ingredient> ingredients;
   final List<String> etapes;
   final String tempsPreparation;
+   final String tempsCuisson;
   final String image;
 
   Recette({
@@ -38,6 +39,7 @@ class Recette {
     required this.ingredients,
     required this.etapes,
     required this.tempsPreparation,
+    required this.tempsCuisson,
     required this.image,
   });
 
@@ -51,6 +53,7 @@ class Recette {
           .toList(),
       etapes: List<String>.from(json['etapes']),
       tempsPreparation: json['temps_preparation'],
+      tempsCuisson: json['temps_cuisson'],
       image: json['image'],
     );
   }
@@ -63,6 +66,7 @@ class Recette {
       'ingredients': ingredients.map((e) => e.toJson()).toList(),
       'etapes': etapes,
       'temps_preparation': tempsPreparation,
+      'temps_cuisson': tempsCuisson,
       'image': image,
     };
   }

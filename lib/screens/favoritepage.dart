@@ -1,138 +1,7 @@
- import 'package:flutter/material.dart';
- import 'package:get/get.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
- import 'package:wanriteyo/controllers/HomeController.dart';
- import 'package:wanriteyo/screens/constants.dart';
-
-
-// class FavoritePage extends StatelessWidget {
-//   HomeController _homeController = Get.find();
-
-//   @override
-//   Widget build(BuildContext context) {
-//     var _size = MediaQuery.of(context).size;
-//     // ignore: sized_box_for_whitespace
-//     return Obx(() => SafeArea(
-//       child: SingleChildScrollView(
-//         child: Column(
-         
-//           children: [
-//             Row(
-//              mainAxisAlignment: MainAxisAlignment.center,
-//               children: [
-//                 Text("Mes favoris", style: TextStyle(fontSize: 30,), textAlign: TextAlign.center,),
-//               ],
-//             ),
-//             Container(
-//                   width: _size.width,
-//                 height: _size.height*1.2 ,
-//                   child: ListView.builder(
-//                     itemBuilder: (context, index) {
-//                       return _homeController.MyFavorites.isEmpty
-//                           ? Text("Pas de favoris", style: TextStyle(color: Colors.black),)
-//                           : Container(
-//                               decoration: BoxDecoration(
-//                                   color: Colors.grey.shade300,
-//                                   borderRadius: BorderRadius.circular(15)),
-//                               margin: const EdgeInsets.symmetric(
-//                                   vertical: 5, horizontal: 5),
-//                               width: 200,
-//                               child: GestureDetector(
-//                                 onTap: () {
-//                                   Get.toNamed("/recipepage",
-//                                       arguments: _homeController.MyFavorites[index]);
-//                                 },
-//                                 child: Column(
-//                                   crossAxisAlignment: CrossAxisAlignment.start,
-//                                   children: [
-//                                     Stack(children: [
-//                                       Container(
-//                                         width: double.infinity ,
-//                                         height: 150,
-//                                         decoration: BoxDecoration(
-//                                             image: DecorationImage(
-//                                               colorFilter: const ColorFilter.mode(
-//                                                   Colors.black26, BlendMode.darken),
-//                                               fit: BoxFit.cover,
-//                                               image: NetworkImage(
-//                                                 _homeController.MyFavorites[index]
-//                                                         ['recipe']['images']['REGULAR']
-//                                                     ['url'],
-//                                               ),
-//                                             ),
-//                                             borderRadius: const BorderRadius.only(
-//                                                 topLeft: Radius.circular(15),
-//                                                 topRight: Radius.circular(15))),
-//                                       ),
-//                                       Positioned(
-//                                           bottom: 30,
-//                                           left: 5,
-//                                           right: 1,
-//                                           child: Text(
-//                                               _homeController.MyFavorites[index]
-//                                                           ['recipe']['label']
-//                                                       .toString()
-//                                                       .contains(":")
-//                                                   ? _homeController.MyFavorites[index]
-//                                                           ['recipe']['label']
-//                                                       .toString()
-//                                                       .split(": ")[1]
-//                                                   : _homeController.MyFavorites[index]
-//                                                       ['recipe']['label'],
-//                                               style: context.textTheme.displaySmall!
-//                                                   .copyWith(color: Colors.white))),
-//                                     ]),
-//                                     Container(
-//                                       margin: const EdgeInsets.only(
-//                                           top: 5, left: 5, right: 5),
-//                                       width: double.infinity,
-//                                       height: 90,
-//                                       child: Column(
-//                                         crossAxisAlignment: CrossAxisAlignment.start,
-//                                         mainAxisAlignment:
-//                                             MainAxisAlignment.spaceEvenly,
-//                                         children: [
-//                                           Text(
-//                                             "calories : ${_homeController.MyFavorites[index]['recipe']['calories'].toInt()}",
-//                                             style: context.textTheme.displaySmall!
-//                                                 .copyWith(color: Colors.grey.shade900),
-//                                           ),
-//                                           Container(
-//                                             alignment: Alignment.center,
-//                                             padding: const EdgeInsets.symmetric(
-//                                                 horizontal: 10, vertical: 10),
-//                                             decoration: BoxDecoration(
-//                                                 color: secondaryColor,
-//                                                 borderRadius:
-//                                                     BorderRadius.circular(15)),
-//                                             child: Text(
-//                                               _homeController.MyFavorites[index]
-//                                                       ['recipe']['dishType'][0]
-//                                                   .toString(),
-//                                               softWrap: false,
-//                                               style: context.textTheme.displaySmall!
-//                                                   .copyWith(
-//                                                       fontSize: 16,
-//                                                       color: Colors.white),
-//                                             ),
-//                                           ),
-//                                         ],
-//                                       ),
-//                                     )
-//                                   ],
-//                                 ),
-//                               ));
-//                     },
-//                     itemCount: _homeController.MyFavorites.length,
-//                   ),
-//                 ),
-//           ],
-//         ),
-//       ),
-//     ));
-//   }
-// }
-
+import 'package:wanriteyo/controllers/HomeController.dart';
 
 class FavoritePage extends StatelessWidget {
   final HomeController controller = Get.find();
@@ -145,13 +14,12 @@ class FavoritePage extends StatelessWidget {
       // ),
       body: Obx(() {
         if (controller.myFavorites.isEmpty) {
-          return  Center(
+          return Center(
             child: Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                
                 Lottie.asset('assets/json/add.json'),
                 Text("Pas de favoris"),
               ],
@@ -160,13 +28,13 @@ class FavoritePage extends StatelessWidget {
         }
 
         return GridView.builder(
-        //  padding: const EdgeInsets.all(10),
-        padding: const EdgeInsets.fromLTRB(
-    10,
-    80,
-    10,
-    100, // 🔥 IMPORTANT : espace pour la navbar
-  ),
+          //  padding: const EdgeInsets.all(10),
+          padding: const EdgeInsets.fromLTRB(
+            10,
+            80,
+            10,
+            100, // 🔥 IMPORTANT : espace pour la navbar
+          ),
           itemCount: controller.myFavorites.length,
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,

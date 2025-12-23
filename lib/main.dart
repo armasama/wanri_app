@@ -20,17 +20,16 @@ import 'package:wanriteyo/services/bindings.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
-  
-  runApp( MultiProvider(
-  providers: [
-    ChangeNotifierProvider(create: (_) => ThemeProvider()),
-    ChangeNotifierProvider(create: (_) => FavoriteProvider()),
-  ],
-  child: MyApp(),
-)
 
-    
-    ,);
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ChangeNotifierProvider(create: (_) => FavoriteProvider()),
+      ],
+      child: MyApp(),
+    ),
+  );
 }
 
 final ThemeData myTheme = ThemeData(
@@ -79,7 +78,6 @@ final ThemeData myThemeDark = ThemeData(
 );
 
 class MyApp extends StatelessWidget {
- 
   const MyApp({super.key});
 
   // This widget is the root of your application.
@@ -89,8 +87,8 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'WÂNRITÊYO FOOD APP',
       theme: lightTheme(),
-        darkTheme: darkTheme(),
-        themeMode: themeProvider.themeMode,
+      darkTheme: darkTheme(),
+      themeMode: themeProvider.themeMode,
       debugShowCheckedModeBanner: false,
       initialRoute: '/splash',
       initialBinding: myBindings(),
@@ -129,7 +127,7 @@ class MyApp extends StatelessWidget {
           name: "/allrecipes",
           page: () => AllRecipesPage(),
         ),
-         GetPage(
+        GetPage(
           name: "/quickrecipes",
           page: () => QuickRecipesPage(),
         ),
@@ -138,28 +136,20 @@ class MyApp extends StatelessWidget {
   }
 
   ThemeData lightTheme() {
-  return ThemeData(
-    scaffoldBackgroundColor: Colors.white,
-    colorScheme: ColorScheme.fromSeed(
-        seedColor: Colors.green, brightness: Brightness.light),
-    useMaterial3: true,
-  );
-}
+    return ThemeData(
+      scaffoldBackgroundColor: Colors.white,
+      colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.green, brightness: Brightness.light),
+      useMaterial3: true,
+    );
+  }
 
-ThemeData darkTheme() {
-  return ThemeData(
-    scaffoldBackgroundColor: Colors.black,
-    colorScheme: ColorScheme.fromSeed(
-        seedColor: Colors.green, brightness: Brightness.dark),
-    useMaterial3: true,
-  );
+  ThemeData darkTheme() {
+    return ThemeData(
+      scaffoldBackgroundColor: Colors.black,
+      colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.green, brightness: Brightness.dark),
+      useMaterial3: true,
+    );
+  }
 }
-}
-
-
-// [
-//  {},
-//  {},
-//  {},
-//  {}
-// ]

@@ -1,113 +1,275 @@
 [
   {
     "id": 1,
-    "titre": "Akassa avec sauce de poisson",
+    "titre": "SAUCE MOYO A L'AKASSA",
     "categorie": "Plat principal",
     "ingredients": [
-      { "nom": "Farine de maïs", "quantite": "250 g" },
-      { "nom": "Poisson", "quantite": "2 morceaux" },
-      { "nom": "Tomates", "quantite": "3 moyennes" },
-      { "nom": "Oignons", "quantite": "1 gros" },
-      { "nom": "Piment", "quantite": "1 petit" },
-      { "nom": "Sel", "quantite": "1 cuillère à café" },
-      { "nom": "Huile", "quantite": "3 cuillères à soupe" }
+      {
+        "nom": "concentré de tomate",
+        "quantite": "250 g"
+      },
+      {
+        "nom": "Poisson frais",
+        "quantite": "2 morceaux"
+      },
+      {
+        "nom": "Tomates fraiche",
+        "quantite": "200 g"
+      },
+      {
+        "nom": "Oignons",
+        "quantite": "2 gros"
+      },
+      {
+        "nom": "Piment vert",
+        "quantite": "3 petit"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "1 cuillère à café"
+      },
+      {
+        "nom": "Huile",
+        "quantite": "50 cl"
+      },
+      {
+        "nom": "Ail",
+        "quantite": "1 petit"
+      },
+      {
+        "nom": "Poivre",
+        "quantite": "1"
+      },
+      {
+        "nom": "Laurie",
+        "quantite": "1e feuille"
+      },
+      {
+        "nom": "Soumara(Afitin)",
+        "quantite": "1"
+      }
     ],
     "etapes": [
-      "Faire bouillir l'eau",
-      "Ajouter la farine",
-      "Remuer jusqu'à consistance",
-      "Préparer la sauce avec le poisson"
+      "Coupez le poisson en portions. Assaisonnez-les avec de l’ail écrasé, du sel et un peu de poivre. Mélangez bien puis laissez mariner quelques minutes pour que les saveurs pénètrent. Faites ensuite dorer les morceaux dans une poêle contenant de l’huile chaude jusqu’à obtenir une belle coloration. Réservez.",
+      "Dans une casserole, versez l’huile puis ajoutez le concentré de tomate. Incorporez ensuite la tomate fraîche et l’oignon préalablement mixés.",
+      "Assaisonnez avec du sel, du poivre et du piment selon votre goût. Ajoutez les feuilles de laurier ainsi que le Soumara, puis laissez mijoter à feu moyen jusqu’à ce que la sauce épaississe et soit bien parfumée.",
+      "Émincez finement l’oignon et faites-le revenir avec du piment dans une petite quantité d’huile. Une fois bien fondus, mixez le tout. ",
+      "Transférez le mélange dans une casserole et laissez cuire quelques minutes pour intensifier les arômes.",
+      "Servez les morceaux de poisson frits nappés de sauce tomate moyo, accompagnés de la sauce pimentée. Ce plat se déguste idéalement avec de l’akassa.Bon appétit ! 🍽️"
     ],
-    "temps_preparation": "45 min",
-    "image": "assets/image/akassa.png"
+    "temps_preparation": "40 min",
+    "temps_cuisson": "20 min",
+    "image": "assets/image/moyo.jpg"
   },
   {
     "id": 2,
-    "titre": "Amiwo et poulet frit",
-    "categorie": "Plat principal",
+    "titre": "Tale tale",
+    "categorie": "Snacks",
     "ingredients": [
-      { "nom": "Farine de maïs rouge", "quantite": "200 g" },
-      { "nom": "Poulet", "quantite": "2 cuisses" },
-      { "nom": "Tomates", "quantite": "3 moyennes" },
-      { "nom": "Oignons", "quantite": "1 gros" },
-      { "nom": "Piment", "quantite": "1 petit" },
-      { "nom": "Huile rouge", "quantite": "4 cuillères à soupe" }
+      {
+        "nom": "Petites bananes bien mûres",
+        "quantite": "6 a 8"
+      },
+      {
+        "nom": "Farine de ble",
+        "quantite": "5 cuillères à soupe"
+      },
+      {
+        "nom": "Levure chimique(facultatif)",
+        "quantite": "1/2 cuillère à café"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "1e bonne pincée"
+      },
+      {
+        "nom": "Huile pour friture",
+        "quantite": "1 petit"
+      }
     ],
     "etapes": [
-      "Préparer l'amiwo",
-      "Assaisonner et frire le poulet",
-      "Servir avec sauce"
+      "Epluchez les bananes et placez-les dans un saladier. Ajoutez la farine, le sel et la levure chimique.",
+      "Malaxez bien pendant quelque minutes ou écrasez-les à la fourchette.",
+      "Faites chauffer l’huile de friture dans une casserole et façonnez de petites boules de pâte à la main ou en vous aidant d’une cuillère à café.",
+      "Une fois que les beignets sont bien dorés retirez-les avec une écumoire et déposez-les sur du papier absorbant pour enlever l’excédent d’huile.",
+      "Servez chaud avec une purée de piments."
     ],
-    "temps_preparation": "60 min",
-    "image": "assets/image/amiwo.jpg"
+    "temps_preparation": "10 min",
+    "temps_cuisson": "20 min",
+    "image": "assets/image/tale.jpg"
   },
   {
     "id": 3,
-    "titre": "Ablo (gâteau de riz)",
-    "categorie": "Accompagnement",
+    "titre": "Amiwo au poulet",
+    "categorie": "Plat principal",
     "ingredients": [
-      { "nom": "Farine de riz", "quantite": "250 g" },
-      { "nom": "Sucre", "quantite": "3 cuillères à soupe" },
-      { "nom": "Levure", "quantite": "1 sachet (7 g)" },
-      { "nom": "Eau", "quantite": "200 ml" }
+      {
+        "nom": "Farine de maïs",
+        "quantite": "500 g"
+      },
+      {
+        "nom": "Poulet découpé",
+        "quantite": "1 poulet moyen"
+      },
+      {
+        "nom": "Concentré de tomate",
+        "quantite": "3 cuillères à soupe"
+      },
+      {
+        "nom": "Tomates fraîches mixées",
+        "quantite": "2 moyennes"
+      },
+      {
+        "nom": "Oignon",
+        "quantite": "1 gros"
+      },
+      {
+        "nom": "Ail",
+        "quantite": "2 gousses"
+      },
+      {
+        "nom": "Huile végétale",
+        "quantite": "5 cuillères à soupe"
+      },
+      {
+        "nom": "Feuilles de laurier",
+        "quantite": "2"
+      },
+      {
+        "nom": "Piment",
+        "quantite": "selon le goût"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "selon le goût"
+      },
+      {
+        "nom": "Poivre",
+        "quantite": "1/2 cuillère à café"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "environ 1 litre"
+      }
     ],
     "etapes": [
-      "Mélanger les ingrédients",
-      "Laisser lever",
-      "Cuire à la vapeur"
+      "Assaisonnez les morceaux de poulet avec le sel, le poivre et l’ail écrasé. Faites-les frire légèrement dans une casserole avec un peu d’huile jusqu’à ce qu’ils soient bien dorés, puis réservez.",
+      "Dans la même casserole, ajoutez l’huile restante puis faites revenir l’oignon mixé. Incorporez le concentré de tomate et les tomates fraîches mixées. Laissez cuire quelques minutes jusqu’à ce que la sauce épaississe.",
+      "Ajoutez les feuilles de laurier, le piment et un peu d’eau. Remettez les morceaux de poulet dans la sauce et laissez mijoter à feu moyen pendant environ 15 minutes. Retirez ensuite le poulet et gardez le bouillon.",
+      "Dans un bol, diluez progressivement la farine de maïs avec de l’eau froide afin d’obtenir une pâte lisse et sans grumeaux.",
+      "Versez le bouillon chaud petit à petit dans la casserole, puis ajoutez la pâte de maïs en remuant constamment à l’aide d’une spatule en bois jusqu’à obtenir une pâte épaisse et homogène.",
+      "Laissez cuire l’amiwo à feu doux pendant quelques minutes en remuant régulièrement pour éviter qu’il n’attache.",
+      "Servez l’amiwo chaud accompagné des morceaux de poulet et d’un peu de sauce."
     ],
-    "temps_preparation": "2h",
-    "image": "assets/image/ablo.jpg"
+    "temps_preparation": "20 min",
+    "temps_cuisson": "30 min",
+    "image": "assets/image/amiwo.jpg"
   },
   {
     "id": 4,
-    "titre": "Gboman dessi",
-    "categorie": "Sauce",
+    "titre": "Watché (Atassi)",
+    "categorie": "Plat principal",
     "ingredients": [
-      { "nom": "Feuilles de gboman", "quantite": "200 g" },
-      { "nom": "Viande", "quantite": "300 g" },
-      { "nom": "Tomates", "quantite": "3 moyennes" },
-      { "nom": "Oignons", "quantite": "1 gros" },
-      { "nom": "Crevettes", "quantite": "50 g" },
-      { "nom": "Huile rouge", "quantite": "4 cuillères à soupe" }
+      {
+        "nom": "Riz",
+        "quantite": "300 g"
+      },
+      {
+        "nom": "Haricots secs (niébé)",
+        "quantite": "200 g"
+      },
+      {
+        "nom": "Oignon",
+        "quantite": "1 moyen"
+      },
+      {
+        "nom": "Huile végétale",
+        "quantite": "4 cuillères à soupe"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "selon le goût"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "environ 1,5 litre"
+      }
     ],
     "etapes": [
-      "Cuire les feuilles",
-      "Préparer la sauce",
-      "Mijoter"
+      "Triez et lavez soigneusement les haricots, puis mettez-les dans une casserole avec une grande quantité d’eau. Faites-les cuire à feu moyen jusqu’à ce qu’ils soient presque tendres.",
+      "Rincez le riz à l’eau claire puis ajoutez-le dans la casserole contenant les haricots. Mélangez délicatement.",
+      "Ajoutez l’oignon entier ou finement émincé, puis salez selon votre goût. Laissez cuire à feu moyen jusqu’à ce que le riz et les haricots soient bien cuits et que l’eau soit presque totalement absorbée.",
+      "Retirez l’oignon si vous l’avez laissé entier. Ajoutez ensuite l’huile végétale et mélangez doucement pour bien enrober le riz et les haricots.",
+      "Laissez cuire encore quelques minutes à feu doux afin que les saveurs se mélangent bien."
     ],
-    "temps_preparation": "1h15",
-    "image": "assets/image/gboman.jpg"
+    "temps_preparation": "10 min",
+    "temps_cuisson": "40 min",
+    "image": "assets/image/watche.jpg"
   },
   {
     "id": 5,
-    "titre": "Yovo doko",
-    "categorie": "Dessert",
+    "titre": "Toubani",
+    "categorie": "Plat principal",
     "ingredients": [
-      { "nom": "Farine", "quantite": "300 g" },
-      { "nom": "Sucre", "quantite": "100 g" },
-      { "nom": "Levure", "quantite": "1 sachet (7 g)" },
-      { "nom": "Lait", "quantite": "150 ml" },
-      { "nom": "Huile pour friture", "quantite": "500 ml" }
+      {
+        "nom": "Haricots secs (niébé)",
+        "quantite": "400 g"
+      },
+      {
+        "nom": "Oignon",
+        "quantite": "1 moyen"
+      },
+      {
+        "nom": "Huile végétale ou huile rouge",
+        "quantite": "2 cuillères à soupe"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "selon le goût"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "quantité suffisante"
+      }
     ],
     "etapes": [
-      "Préparer la pâte",
-      "Faire lever",
-      "Frire jusqu’à dorure"
+      "Triez et lavez soigneusement les haricots, puis faites-les tremper dans de l’eau pendant au moins 4 heures ou toute une nuit afin de faciliter le décorticage.",
+      "Frottez les haricots trempés entre les mains pour retirer la peau, puis rincez plusieurs fois jusqu’à éliminer complètement les enveloppes.",
+      "Mixez les haricots décortiqués avec un peu d’eau jusqu’à obtenir une pâte lisse et homogène.",
+      "Ajoutez le sel et l’oignon finement mixé à la pâte, puis mélangez bien.",
+      "Versez la préparation dans de petits moules, des feuilles propres ou des sachets résistants à la chaleur, puis fermez soigneusement.",
+      "Placez les toubani dans une marmite contenant de l’eau chaude et faites cuire à la vapeur ou au bain-marie pendant environ 45 minutes.",
+      "Vérifiez la cuisson : le toubani doit être ferme et bien cuit à l’intérieur. Retirez du feu et laissez tiédir avant de servir."
     ],
-    "temps_preparation": "1h30",
-    "image": "assets/image/yovo_doko.jpg"
+    "temps_preparation": "20 min",
+    "temps_cuisson": "45 min",
+    "image": "assets/image/toubani.jpg"
   },
   {
     "id": 6,
     "titre": "Déguè béninois rapide",
     "categorie": "Dessert",
     "ingredients": [
-      { "nom": "Couscous de mil", "quantite": "150 g" },
-      { "nom": "Yaourt nature sucré", "quantite": "1 pot (125 g)" },
-      { "nom": "Sucre", "quantite": "2 cuillères à soupe" },
-      { "nom": "Lait concentré", "quantite": "3 cuillères à soupe" },
-      { "nom": "Eau", "quantite": "100 ml" }
+      {
+        "nom": "Couscous de mil",
+        "quantite": "150 g"
+      },
+      {
+        "nom": "Yaourt nature sucré",
+        "quantite": "1 pot (125 g)"
+      },
+      {
+        "nom": "Sucre",
+        "quantite": "2 cuillères à soupe"
+      },
+      {
+        "nom": "Lait concentré",
+        "quantite": "3 cuillères à soupe"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "100 ml"
+      }
     ],
     "etapes": [
       "Mettre le couscous de mil dans un bol",
@@ -116,6 +278,7 @@
       "Bien mélanger et servir frais"
     ],
     "temps_preparation": "10 min",
+    "temps_cuisson": "20 min",
     "image": "assets/image/amiwo.jpg"
   },
   {
@@ -123,10 +286,22 @@
     "titre": "Tapioca au sucre",
     "categorie": "Dessert",
     "ingredients": [
-      { "nom": "Tapioca", "quantite": "100 g" },
-      { "nom": "Sucre", "quantite": "2 cuillères à soupe" },
-      { "nom": "Eau", "quantite": "150 ml" },
-      { "nom": "Lait concentré (optionnel)", "quantite": "2 cuillères à soupe" }
+      {
+        "nom": "Tapioca",
+        "quantite": "100 g"
+      },
+      {
+        "nom": "Sucre",
+        "quantite": "2 cuillères à soupe"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "150 ml"
+      },
+      {
+        "nom": "Lait concentré (optionnel)",
+        "quantite": "2 cuillères à soupe"
+      }
     ],
     "etapes": [
       "Tremper le tapioca 5 minutes dans l’eau tiède",
@@ -135,6 +310,7 @@
       "Mélanger et servir frais"
     ],
     "temps_preparation": "10 min",
+    "temps_cuisson": "20 min",
     "image": "assets/image/tapioca.jpg"
   },
   {
@@ -142,12 +318,30 @@
     "titre": "Sauce tomate express au poisson frit",
     "categorie": "Sauce",
     "ingredients": [
-      { "nom": "Tomates fraîches", "quantite": "4 moyennes" },
-      { "nom": "Oignon", "quantite": "1 moyen" },
-      { "nom": "Poisson frit", "quantite": "2 morceaux" },
-      { "nom": "Piment", "quantite": "1 petit" },
-      { "nom": "Huile", "quantite": "3 cuillères à soupe" },
-      { "nom": "Sel", "quantite": "1 cuillère à café" }
+      {
+        "nom": "Tomates fraîches",
+        "quantite": "4 moyennes"
+      },
+      {
+        "nom": "Oignon",
+        "quantite": "1 moyen"
+      },
+      {
+        "nom": "Poisson frit",
+        "quantite": "2 morceaux"
+      },
+      {
+        "nom": "Piment",
+        "quantite": "1 petit"
+      },
+      {
+        "nom": "Huile",
+        "quantite": "3 cuillères à soupe"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "1 cuillère à café"
+      }
     ],
     "etapes": [
       "Émincer les tomates et l’oignon",
@@ -157,61 +351,112 @@
       "Rectifier l’assaisonnement et servir"
     ],
     "temps_preparation": "10 min",
-    "image": "assets/image/amiwo.jpg"
+    "temps_cuisson": "20 min",
+    "image": "assets/image/ablo.jpg"
   },
   {
     "id": 9,
-    "titre": "Pâte d’aklui rapide",
-    "categorie": "Accompagnement",
+    "titre": "Wassa-wassa",
+    "categorie": "Plat principal",
     "ingredients": [
-      { "nom": "Farine de manioc (gari)", "quantite": "150 g" },
-      { "nom": "Eau tiède", "quantite": "200 ml" },
-      { "nom": "Sel", "quantite": "1 pincée" }
+      {
+        "nom": "Semoule de manioc (gari humide)",
+        "quantite": "500 g"
+      },
+      {
+        "nom": "Oignon",
+        "quantite": "1 moyen"
+      },
+      {
+        "nom": "Huile végétale",
+        "quantite": "3 cuillères à soupe"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "selon le goût"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "environ 250 ml"
+      }
     ],
     "etapes": [
-      "Faire chauffer un peu d’eau",
-      "Verser le gari dans un bol",
-      "Ajouter l’eau tiède progressivement en remuant",
-      "Saler légèrement",
-      "Servir avec une sauce"
+      "Versez la semoule de manioc dans un grand bol. Arrosez-la progressivement avec un peu d’eau tout en mélangeant à la main afin de l’humidifier légèrement sans la détremper.",
+      "Frottez la semoule entre les paumes des mains pour obtenir des grains fins et homogènes.",
+      "Placez la semoule humidifiée dans un couscoussier ou une passoire tapissée de tissu propre. Faites cuire à la vapeur pendant environ 15 minutes.",
+      "Pendant ce temps, émincez l’oignon et faites-le revenir dans une poêle avec l’huile jusqu’à ce qu’il devienne translucide.",
+      "Retirez la semoule du feu, versez-la dans un saladier, ajoutez le sel et l’oignon revenu. Mélangez soigneusement.",
+      "Remettez le wassa-wassa à la vapeur pour une seconde cuisson de 10 minutes afin qu’il soit bien tendre et léger.",
+      "Retirez du feu, mélangez une dernière fois et rectifiez l’assaisonnement si nécessaire."
     ],
-    "temps_preparation": "5 min",
-    "image": "assets/image/amiwo.jpg"
+    "temps_preparation": "15 min",
+    "temps_cuisson": "25 min",
+    "image": "assets/image/wassa.jpg"
   },
   {
     "id": 10,
-    "titre": "Salade d’avocat béninoise",
-    "categorie": "Entrée",
+    "titre": "Yovo doko",
+    "categorie": "Dessert",
     "ingredients": [
-      { "nom": "Avocat", "quantite": "1 mûr" },
-      { "nom": "Tomate", "quantite": "1 moyenne" },
-      { "nom": "Oignon", "quantite": "1 petit" },
-      { "nom": "Citron", "quantite": "1/2" },
-      { "nom": "Sel", "quantite": "1 pincée" },
-      { "nom": "Piment", "quantite": "1 petit" },
-      { "nom": "Huile d’arachide", "quantite": "1 cuillère à soupe" }
+      {
+        "nom": "Farine",
+        "quantite": "300 g"
+      },
+      {
+        "nom": "Sucre",
+        "quantite": "100 g"
+      },
+      {
+        "nom": "Levure",
+        "quantite": "1 sachet (7 g)"
+      },
+      {
+        "nom": "Lait",
+        "quantite": "150 ml"
+      },
+      {
+        "nom": "Huile pour friture",
+        "quantite": "500 ml"
+      }
     ],
     "etapes": [
-      "Couper l’avocat en dés",
-      "Émincer tomate et oignon",
-      "Mélanger dans un bol",
-      "Assaisonner avec huile, citron, sel et piment",
-      "Servir frais"
+      "Préparer la pâte",
+      "Faire lever",
+      "Frire jusqu’à dorure"
     ],
-    "temps_preparation": "7 min",
-    "image": "assets/image/salade.png"
+    "temps_preparation": "1h30",
+    "temps_cuisson": "20 min",
+    "image": "assets/image/yovo_doko.jpg"
   },
   {
     "id": 11,
     "titre": "Omelette beninoise",
     "categorie": "Plat principal",
     "ingredients": [
-      { "nom": "Œufs", "quantite": "3" },
-      { "nom": "Oignon", "quantite": "1 petit" },
-      { "nom": "Tomate", "quantite": "1 petite" },
-      { "nom": "Piment", "quantite": "1 petit" },
-      { "nom": "Sel", "quantite": "1 pincée" },
-      { "nom": "Huile", "quantite": "2 cuillères à soupe" }
+      {
+        "nom": "Œufs",
+        "quantite": "3"
+      },
+      {
+        "nom": "Oignon",
+        "quantite": "1 petit"
+      },
+      {
+        "nom": "Tomate",
+        "quantite": "1 petite"
+      },
+      {
+        "nom": "Piment",
+        "quantite": "1 petit"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "1 pincée"
+      },
+      {
+        "nom": "Huile",
+        "quantite": "2 cuillères à soupe"
+      }
     ],
     "etapes": [
       "Battre les œufs avec le sel",
@@ -221,18 +466,34 @@
       "Servir chaud"
     ],
     "temps_preparation": "8 min",
+    "temps_cuisson": "20 min",
     "image": "assets/image/omelette.jpg"
   },
   {
     "id": 12,
-    "titre": "Boisson au gari et arachide (Gari soak)",
+    "titre": "Boisson au gari et arachide",
     "categorie": "Dessert",
     "ingredients": [
-      { "nom": "Gari", "quantite": "100 g" },
-      { "nom": "Sucre", "quantite": "2 cuillères à soupe" },
-      { "nom": "Eau froide", "quantite": "200 ml" },
-      { "nom": "Lait (facultatif)", "quantite": "50 ml" },
-      { "nom": "Arachides grillées", "quantite": "30 g" }
+      {
+        "nom": "Gari",
+        "quantite": "100 g"
+      },
+      {
+        "nom": "Sucre",
+        "quantite": "2 cuillères à soupe"
+      },
+      {
+        "nom": "Eau froide",
+        "quantite": "200 ml"
+      },
+      {
+        "nom": "Lait (facultatif)",
+        "quantite": "50 ml"
+      },
+      {
+        "nom": "Arachides grillées",
+        "quantite": "30 g"
+      }
     ],
     "etapes": [
       "Mettre le gari dans un bol",
@@ -242,6 +503,31 @@
       "Servir frais"
     ],
     "temps_preparation": "5 min",
-    "image": "assets/image/amiwo.jpg"
-  }
+    "temps_cuisson": "20 min",
+    "image": "assets/image/gari.png"
+  },
+  {
+  "id": 13,
+  "titre": "Sauce piment béninoise",
+  "categorie": "Accompagnement",
+  "ingredients": [
+    { "nom": "Piments frais rouges ou verts", "quantite": "5 à 8" },
+    { "nom": "Oignon", "quantite": "1 moyen" },
+    { "nom": "Tomate fraîche", "quantite": "1 petite (facultatif)" },
+    { "nom": "Huile végétale", "quantite": "3 cuillères à soupe" },
+    { "nom": "Sel", "quantite": "selon le goût" }
+  ],
+  "etapes": [
+    "Lavez soigneusement les piments, l’oignon et la tomate si vous en utilisez.",
+    "Écrasez ou mixez les piments avec l’oignon (et la tomate) jusqu’à obtenir une pâte plus ou moins fine selon votre préférence.",
+    "Faites chauffer l’huile dans une petite casserole ou une poêle à feu moyen.",
+    "Ajoutez le mélange de piment et laissez cuire quelques minutes en remuant régulièrement afin de réduire l’acidité.",
+    "Salez selon votre goût et laissez mijoter encore 5 minutes jusqu’à obtenir une sauce parfumée.",
+    "Retirez du feu et laissez tiédir avant de servir."
+  ],
+  "temps_preparation": "5 min",
+  "temps_cuisson": "10 min",
+  "image": "assets/image/moyo.jpg"
+}
+
 ]

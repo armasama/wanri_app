@@ -1,5 +1,9 @@
+import 'dart:io';
+import 'package:app_settings/app_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:in_app_update/in_app_update.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:wanriteyo/config/theme_provider.dart';
 import 'package:wanriteyo/controllers/HomeController.dart';
@@ -30,12 +34,123 @@ int extractMinutes(String input) {
   return hours * 60 + minutes;
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
     _charger();
+
+    WidgetsBinding.instance.addObserver(this); // Ajout de l'observateur
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkInternetAndPrompt();
+    });
+    _checkInternetConnection();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkInternetAndPrompt();
+    });
+    // _checkFirstTime();
+    //_startInactivityTimer(); // Démarre le timer à l'initialisation
+    // _checkForUpdates();
+    _checkInternetConnection();
   }
+
+  // ignore: unused_field
+  AppUpdateInfo? _updateInfo;
+
+  bool _isConnected = true;
+
+  // Vérifie la connexion Internet et affiche un dialogue si nécessaire
+  Future<void> _checkInternetAndPrompt() async {
+    print("Vérification de la connexion Internet...");
+    _isConnected = await _checkInternetConnection();
+    print("Connexion Internet : $_isConnected");
+    if (!_isConnected) {
+      print(" entre 3");
+      _showInternetDialog();
+      print(" entre 4");
+    } else {
+      print(" entre 5");
+      _checkForUpdates();
+      print(" entre 6");
+    }
+  }
+
+  Future<bool> _checkInternetConnection() async {
+    try {
+      final result = await InternetAddress.lookup('google.com');
+      if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
+        return true;
+      }
+    } catch (e) {
+      return false;
+    }
+    return false;
+  }
+
+// Affiche un dialogue pour demander à l'utilisateur d'activer Internet
+  void _showInternetDialog() {
+    showDialog(
+      context: context,
+      builder: (con) => AlertDialog(
+        title: const Text("Connexion Internet désactivée"),
+        content: const Text(
+          "Pour vérifier les mises à jour, il est recommandé d'activer votre connexion Internet. Voulez-vous l'activer ?",
+        ),
+        actions: [
+          TextButton(
+            child: const Text("Ignorer"),
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+          ),
+          TextButton(
+            child: const Text("Activer"),
+            onPressed: () async {
+              Navigator.of(context).pop();
+              // AppSettings.openAppSettings();
+              AppSettings.openAppSettings(type: AppSettingsType.wifi);
+
+              //  _openWiFiSettings();
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      // Lorsque l'application revient au premier plan
+      _checkInternetAndPrompt(); // Relance la vérification
+    }
+  }
+
+  // Méthode pour vérifier les mises à jour
+  Future<void> _checkForUpdates() async {
+    print("Vérification des mises à jour...");
+    try {
+      final updateInfo = await InAppUpdate.checkForUpdate();
+      setState(() {
+        _updateInfo = updateInfo;
+      });
+
+      if (updateInfo.updateAvailability == UpdateAvailability.updateAvailable) {
+        print("Mise à jour disponible !");
+        InAppUpdate.startFlexibleUpdate().then((_) {
+          InAppUpdate.completeFlexibleUpdate();
+        });
+      } else {
+        print("Aucune mise à jour disponible.");
+      }
+    } catch (e, stackTrace) {
+      print("Erreur lors de la vérification des mises à jour : $e");
+      print("StackTrace : $stackTrace");
+    }
+  }
+
+  bool isConnected = true;
 
   List<String> extraireCategories(List<Recette> recettes) {
     final categories = recettes.map((r) => r.categorie).toSet().toList();
@@ -62,21 +177,21 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-     final themeProvider = Provider.of<ThemeProvider>(context);
+    final themeProvider = Provider.of<ThemeProvider>(context);
     bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
     return Scaffold(
-     backgroundColor: isDarkMode ? Colors.black : Colors.white,
+      backgroundColor: isDarkMode ? Colors.black : Colors.white,
       body: SafeArea(
         child: Scrollbar(
           child: RefreshIndicator(
             onRefresh: () => _homeController.OnRefresh(),
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(
-    0,
-    80,
-    0,
-    100, // 🔥 IMPORTANT : espace pour la navbar
-  ),
+                0,
+                80,
+                0,
+                100, // 🔥 IMPORTANT : espace pour la navbar
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min, // Ajouté ici
@@ -90,13 +205,11 @@ class _HomePageState extends State<HomePage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Hi, on mange quoi ?",
+                              "Nàsúbà 👋🏿!,\non mange quoi ?",
                               style: TextStyle(
-                                fontSize: 24,
+                                fontSize: 20,
                                 fontWeight: FontWeight.bold,
-                                color: isDarkMode ?
-                                     Colors.white
-                                    : Colors.black,
+                                color: isDarkMode ? Colors.white : Colors.black,
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -104,17 +217,14 @@ class _HomePageState extends State<HomePage> {
                               "Recherchez les ingrédients",
                               style: TextStyle(
                                 fontSize: 16,
-                                color: isDarkMode 
-                                    ? Colors.white70
-                                    : Colors.grey,
+                                color:
+                                    isDarkMode ? Colors.white70 : Colors.grey,
                               ),
                             ),
                           ],
                         ),
-                        CircleAvatar(
-                          backgroundImage: AssetImage('assets/lo.png'),
-                          radius: 25,
-                        ),
+                        Lottie.asset('assets/json/wondering_woman.json',
+                            height: 80),
                       ],
                     ),
                   ),
@@ -122,27 +232,25 @@ class _HomePageState extends State<HomePage> {
                     padding: const EdgeInsets.symmetric(horizontal: 20.0),
                     child: TextField(
                       controller: _homeController.textEditingController,
-                     onSubmitted: (value) {
-  final query = value.trim();
-  if (query.isEmpty) return;
+                      onSubmitted: (value) {
+                        final query = value.trim();
+                        if (query.isEmpty) return;
 
-  Get.toNamed(
-    '/searchCategory',
-    arguments: {
-      "type": "search",
-      "value": query,
-    },
-  );
-},
-
+                        Get.toNamed(
+                          '/searchCategory',
+                          arguments: {
+                            "type": "search",
+                            "value": query,
+                          },
+                        );
+                      },
                       decoration: InputDecoration(
                         prefixIcon:
                             const Icon(Icons.search, color: Colors.grey),
                         hintText: 'Rechercher...',
                         filled: true,
-                        fillColor: isDarkMode
-                            ? Colors.grey[850]
-                            : Colors.grey[200],
+                        fillColor:
+                            isDarkMode ? Colors.grey[850] : Colors.grey[200],
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(20),
                           borderSide: BorderSide.none,
@@ -160,21 +268,17 @@ class _HomePageState extends State<HomePage> {
                             style: context.textTheme.displayLarge!.copyWith(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              color: isDarkMode
-                                  ? Colors.white
-                                  : primaryColor,
+                              color: isDarkMode ? Colors.white : primaryColor,
                             )),
                         GestureDetector(
                           onTap: () {
                             Get.toNamed('/allcategories');
                           },
                           child: Text(
-                            "Voir plus >",
+                            "Tout voir >",
                             style: TextStyle(
                               fontSize: 16,
-                              color: isDarkMode
-                                  ? Colors.white
-                                  : secondaryColor,
+                              color: isDarkMode ? Colors.white : secondaryColor,
                             ),
                           ),
                         ),
@@ -195,9 +299,7 @@ class _HomePageState extends State<HomePage> {
                             style: context.textTheme.displayLarge!.copyWith(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              color: isDarkMode
-                                  ? Colors.white
-                                  : primaryColor,
+                              color: isDarkMode ? Colors.white : primaryColor,
                             ),
                           ),
                         ),
@@ -227,12 +329,11 @@ class _HomePageState extends State<HomePage> {
                               }
                             },
                             child: Text(
-                              "Voir plus >",
+                              "Tout voir >",
                               style: TextStyle(
                                 fontSize: 16,
-                                color: isDarkMode
-                                    ? Colors.white
-                                    : secondaryColor,
+                                color:
+                                    isDarkMode ? Colors.white : secondaryColor,
                               ),
                             ),
                           ),
@@ -245,7 +346,9 @@ class _HomePageState extends State<HomePage> {
                     height: 275,
                     child: MyListView(),
                   ),
-                 SizedBox(height: 10,),
+                  SizedBox(
+                    height: 10,
+                  ),
                   Container(
                     margin: const EdgeInsets.only(top: 10),
                     height: 275,
@@ -272,7 +375,7 @@ class _HomePageState extends State<HomePage> {
   Widget MyCategories(List<Recette> recettes) {
     // Étape 1 : Extraire les catégories uniques
     final categories = recettes.map((r) => r.categorie).toSet().toList();
-     final themeProvider = Provider.of<ThemeProvider>(context);
+    final themeProvider = Provider.of<ThemeProvider>(context);
     bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
 
     // Étape 2 : Associer une image par catégorie (temporaire ou fixe)
@@ -282,6 +385,7 @@ class _HomePageState extends State<HomePage> {
       'Sauce': 'assets/image/sau.jpg',
       'Dessert': 'assets/image/des.jpg',
       'Entrée': 'assets/image/entree.jpg',
+      'Snacks': 'assets/image/tale.jpg',
     };
 
     return Container(
@@ -295,15 +399,14 @@ class _HomePageState extends State<HomePage> {
 
           return GestureDetector(
             onTap: () {
-  Get.toNamed(
-    '/searchCategory',
-    arguments: {
-      "type": "categorie",
-      "value": category,
-    },
-  );
-},
-
+              Get.toNamed(
+                '/searchCategory',
+                arguments: {
+                  "type": "categorie",
+                  "value": category,
+                },
+              );
+            },
             child: Container(
               margin: const EdgeInsets.symmetric(horizontal: 10),
               width: 140,
@@ -320,11 +423,11 @@ class _HomePageState extends State<HomePage> {
                 child: Text(
                   category,
                   style: context.textTheme.titleLarge!.copyWith(
-                      color:  Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
                   textAlign: TextAlign.center,
-                 // overflow: TextOverflow.ellipsis,
+                  // overflow: TextOverflow.ellipsis,
                 ),
               ),
             ),
@@ -400,118 +503,118 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-Widget QuickRecipesWidget(List<Recette> toutesRecettes) {
-  final List<Recette> recettesRapides = toutesRecettes
-      .where((r) => extractMinutes(r.tempsPreparation) <= 10)
-      .toList();
- final themeProvider = Provider.of<ThemeProvider>(context);
+  Widget QuickRecipesWidget(List<Recette> toutesRecettes) {
+    int tempsTotal(Recette r) {
+      return extractMinutes(r.tempsPreparation) +
+          extractMinutes(r.tempsCuisson);
+    }
+
+    final List<Recette> recettesRapides =
+        toutesRecettes.where((r) => tempsTotal(r) <= 30).toList();
+
+    final themeProvider = Provider.of<ThemeProvider>(context);
     bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
-  return Container(
-     height: 350,
-    child: Column(
-     // crossAxisAlignment: CrossAxisAlignment.start,
-     
-      children: [
-        Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                "Recettes rapides",
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: isDarkMode
-                                  ? Colors.white
-                                  : primaryColor,
-                ),
-              ),
-              GestureDetector(
-                onTap: () {
-                 // Get.toNamed('/quickrecipes', arguments: recettesRapides);
-                  Get.toNamed('/quickrecipes', arguments: toutesRecettes);
-                },
-                child: Text(
-                  "Voir plus >",
+    return Container(
+      height: 350,
+      child: Column(
+        // crossAxisAlignment: CrossAxisAlignment.start,
+
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "Recettes rapides",
                   style: TextStyle(
-                    fontSize: 16,
-                    color: isDarkMode
-                                      ? Colors.white
-                                      : secondaryColor,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: isDarkMode ? Colors.white : primaryColor,
                   ),
                 ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 10),
-        Expanded(
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            itemCount: recettesRapides.length > 5 ? 5 : recettesRapides.length,
-            itemBuilder: (context, index) {
-              final recette = recettesRapides[index];
-              return GestureDetector(
-                onTap: () {
-                  Get.toNamed("/recipepage", arguments: recette);
-                },
-                child: Container(
-                  width: 200,
-               
-                  margin: const EdgeInsets.symmetric(horizontal: 10),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15),
-                    image: DecorationImage(
-                      fit: BoxFit.cover,
-                      image: AssetImage(recette.image),
-                      colorFilter: ColorFilter.mode(
-                        Colors.black.withOpacity(0.5),
-                        BlendMode.darken,
-                      ),
+                GestureDetector(
+                  onTap: () {
+                    // Get.toNamed('/quickrecipes', arguments: recettesRapides);
+                    Get.toNamed('/quickrecipes', arguments: toutesRecettes);
+                  },
+                  child: Text(
+                    "Tout voir >",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: isDarkMode ? Colors.white : secondaryColor,
                     ),
                   ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          recette.titre,
-                          style: context.textTheme.titleLarge!.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.access_time,
-                                color: Colors.white, size: 16),
-                            const SizedBox(width: 4),
-                            Text(
-                              "${extractMinutes(recette.tempsPreparation)} min",
-                              style: const TextStyle(color: Colors.white),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                    ],
-                  ),
                 ),
-              );
-            },
+              ],
+            ),
           ),
-        ),
-      ],
-    ),
-  );
-}
-
+          const SizedBox(height: 10),
+          Expanded(
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              itemCount:
+                  recettesRapides.length > 5 ? 5 : recettesRapides.length,
+              itemBuilder: (context, index) {
+                final recette = recettesRapides[index];
+                return GestureDetector(
+                  onTap: () {
+                    Get.toNamed("/recipepage", arguments: recette);
+                  },
+                  child: Container(
+                    width: 200,
+                    margin: const EdgeInsets.symmetric(horizontal: 10),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(15),
+                      image: DecorationImage(
+                        fit: BoxFit.cover,
+                        image: AssetImage(recette.image),
+                        colorFilter: ColorFilter.mode(
+                          Colors.black.withOpacity(0.5),
+                          BlendMode.darken,
+                        ),
+                      ),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Text(
+                            recette.titre,
+                            style: context.textTheme.titleLarge!.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.access_time,
+                                  color: Colors.white, size: 16),
+                              const SizedBox(width: 4),
+                              Text(
+                                "${extractMinutes(recette.tempsPreparation)} min",
+                                style: const TextStyle(color: Colors.white),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

@@ -11,53 +11,9 @@ HomeController _homeController = Get.find();
 // api key= 07f50b05cafbd2eb2cd5914dbeef421e
 //app id=ca142943
 
-String GetDiet() {
-  var query = "";
-  var x = GetStorage().read("DietSettings");
-  if (x['balanced']) {
-    query += "&diet=balanced";
-  }
-  if (x['HighFiber']) {
-    query += "&diet=high-fiber";
-  }
-  if (x['HighProtein']) {
-    query += "&diet=high-protein";
-  }
-  if (x['LowCarb']) {
-    query += "&diet=low-carb";
-  }
-  if (x['LowFat']) {
-    query += "&diet=low-fat";
-  }
-  if (x['LowSodium']) {
-    query += "&diet=low-sodium";
-  }
-  return query;
-}
 
-String GetHealth() {
-  var query = "";
-  var x = GetStorage().read("healthSettings");
-  if (x['alcoholFree']) {
-    query += "&health=alcohol-free";
-  }
-  if (x['eggFree']) {
-    query += "&health=egg-free";
-  }
-  if (x['fishFre']) {
-    query += "&health=fish-free";
-  }
-  if (x['glutenFree']) {
-    query += "&health=gluten-free";
-  }
-  if (x['noOil']) {
-    query += "&health=no-oil-added";
-  }
-  if (x['vegetarian']) {
-    query += "&health=vegetarian";
-  }
-  return query;
-}
+
+
 //api de base
 /* Future<Map<dynamic, dynamic>> GetRecipes(String keyword) async {
   var url = Uri.parse(
@@ -70,17 +26,7 @@ String GetHealth() {
   return jsonDecode(response.body);
 } */
 
-Future<Map<dynamic, dynamic>> GetRecipes(String keyword) async {
-  var url = Uri.parse(
-      'https://api.edamam.com/api/recipes/v2?type=public&q=$keyword&app_id=ca142943&app_key=07f50b05cafbd2eb2cd5914dbeef421e&ingr=8${GetDiet()}${GetHealth()}');
-  var response =
-      await http.get(url, headers: {'Content-Type': "application/json"});
 
-  print(response.body);
-  
-
-  return jsonDecode(response.body);
-}
 
 Future<Map<dynamic, dynamic>> GetRecipesByUri(String uri) async {
   var url = Uri.parse(uri);
@@ -104,15 +50,6 @@ Future<Map<dynamic, dynamic>> GetRecipesByUri(String uri) async {
   return jsonDecode(response.body);
 } */
 
-Future<Map<dynamic, dynamic>> GetRandomRecipes() async {
-  var url = Uri.parse(
-      'https://api.edamam.com/api/recipes/v2?random=true&type=public&app_id=ca142943&app_key=07f50b05cafbd2eb2cd5914dbeef421e&ingr=8${GetDiet()}${GetHealth()}');
-  var response =
-      await http.get(url, headers: {'Content-Type': "application/json"});
 
-  print(response.body);
-
-  return jsonDecode(response.body);
-}
 
 
