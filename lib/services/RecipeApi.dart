@@ -1,18 +1,8 @@
 import 'dart:convert';
-
-import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
-import 'package:wanriteyo/controllers/HomeController.dart';
-
-
-HomeController _homeController = Get.find();
 
 // api key= 07f50b05cafbd2eb2cd5914dbeef421e
 //app id=ca142943
-
-
-
 
 //api de base
 /* Future<Map<dynamic, dynamic>> GetRecipes(String keyword) async {

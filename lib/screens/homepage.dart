@@ -53,6 +53,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     //_startInactivityTimer(); // Démarre le timer à l'initialisation
     // _checkForUpdates();
     _checkInternetConnection();
+
+  // Copie + randomisation UNE SEULE FOIS
+  _randomRecettes = List<Recette>.from(_filtrees);
+  _randomRecettes.shuffle();
   }
 
   // ignore: unused_field
@@ -158,22 +162,25 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     return categories;
   }
 
-  void _filtrer(String query) {
-    setState(() {
-      _recherche = query;
-      _filtrees = _service.rechercheGlobale(_recettes, query);
-    });
-  }
+  // void _filtrer(String query) {
+  //   setState(() {
+  //     _recherche = query;
+  //     _filtrees = _service.rechercheGlobale(_recettes, query);
+  //   });
+  // }
 
   Future<void> _charger() async {
     final recettes = await _service.chargerRecettes();
     setState(() {
       _recettes = recettes;
       _filtrees = recettes;
+      _randomRecettes = List<Recette>.from(_filtrees)..shuffle();
     });
   }
 
   final HomeController _homeController = Get.find();
+late List<Recette> _randomRecettes;
+
 
   @override
   Widget build(BuildContext context) {
@@ -182,9 +189,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     return Scaffold(
       backgroundColor: isDarkMode ? Colors.black : Colors.white,
       body: SafeArea(
+        bottom: true,
         child: Scrollbar(
           child: RefreshIndicator(
-            onRefresh: () => _homeController.OnRefresh(),
+            onRefresh: () async => refreshRandom(),
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(
                 0,
@@ -437,12 +445,91 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     );
   }
 
-  Widget MyListView() {
-    return ListView.builder(
+  // Widget MyListView() {
+  //   return ListView.builder(
+  //     scrollDirection: Axis.horizontal,
+  //     itemCount: _filtrees.length > 5 ? 5 : _filtrees.length,
+  //     itemBuilder: (context, index) {
+  //       final recette = _filtrees[index];
+  //       return GestureDetector(
+  //         onTap: () {
+  //           Get.toNamed("/recipepage", arguments: recette);
+  //         },
+  //         child: Container(
+  //           width: 200,
+  //           margin: const EdgeInsets.symmetric(horizontal: 10),
+  //           decoration: BoxDecoration(
+  //             borderRadius: BorderRadius.circular(15),
+  //             image: DecorationImage(
+  //               fit: BoxFit.cover,
+  //               image: AssetImage(recette.image),
+  //               colorFilter: ColorFilter.mode(
+  //                 Colors.black.withOpacity(0.5),
+  //                 BlendMode.darken,
+  //               ),
+  //             ),
+  //           ),
+  //           child: Column(
+  //             mainAxisAlignment: MainAxisAlignment.end,
+  //             crossAxisAlignment: CrossAxisAlignment.start,
+  //             children: [
+  //               Padding(
+  //                 padding: const EdgeInsets.all(8.0),
+  //                 child: Text(
+  //                   recette.titre,
+  //                   style: context.textTheme.titleLarge!.copyWith(
+  //                     color: Colors.white,
+  //                     fontWeight: FontWeight.bold,
+  //                   ),
+  //                   maxLines: 1,
+  //                   overflow: TextOverflow.ellipsis,
+  //                 ),
+  //               ),
+  //               Padding(
+  //                 padding: const EdgeInsets.symmetric(horizontal: 8.0),
+  //                 child: Row(
+  //                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //                   children: [
+  //                     Row(
+  //                       children: [
+  //                         Icon(Icons.access_time,
+  //                             color: Colors.white, size: 16),
+  //                         SizedBox(width: 4),
+  //                         Text("${recette.tempsPreparation}",
+  //                             style: TextStyle(color: Colors.white)),
+  //                       ],
+  //                     ),
+  //                   ],
+  //                 ),
+  //               ),
+  //               SizedBox(height: 8),
+  //             ],
+  //           ),
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
+
+
+Widget MyListView() {
+  if (_randomRecettes.isEmpty) {
+    return const SizedBox(
+      height: 200,
+      child: Center(child: CircularProgressIndicator()),
+    );
+  }
+
+  return SizedBox(
+    height: 240,
+    child: ListView.builder(
       scrollDirection: Axis.horizontal,
-      itemCount: _filtrees.length > 5 ? 5 : _filtrees.length,
+      itemCount: _randomRecettes.length > 5
+          ? 5
+          : _randomRecettes.length,
       itemBuilder: (context, index) {
-        final recette = _filtrees[index];
+        final recette = _randomRecettes[index];
+
         return GestureDetector(
           onTap: () {
             Get.toNamed("/recipepage", arguments: recette);
@@ -469,10 +556,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   padding: const EdgeInsets.all(8.0),
                   child: Text(
                     recette.titre,
-                    style: context.textTheme.titleLarge!.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleLarge!
+                        .copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -480,28 +570,36 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: [
-                          Icon(Icons.access_time,
-                              color: Colors.white, size: 16),
-                          SizedBox(width: 4),
-                          Text("${recette.tempsPreparation}",
-                              style: TextStyle(color: Colors.white)),
-                        ],
+                      const Icon(Icons.access_time,
+                          color: Colors.white, size: 16),
+                      const SizedBox(width: 4),
+                      Text(
+                        recette.tempsPreparation,
+                        style: const TextStyle(color: Colors.white),
                       ),
                     ],
                   ),
                 ),
-                SizedBox(height: 8),
+                const SizedBox(height: 10),
               ],
             ),
           ),
         );
       },
-    );
-  }
+    ),
+  );
+}
+
+void refreshRandom() {
+  setState(() {
+    _randomRecettes.shuffle();
+  });
+}
+
+
+
+
 
   Widget QuickRecipesWidget(List<Recette> toutesRecettes) {
     int tempsTotal(Recette r) {

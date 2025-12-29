@@ -2,25 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:wanriteyo/config/theme_provider.dart';
-import 'package:wanriteyo/controllers/HomeController.dart';
 import 'package:wanriteyo/screens/constants.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:wanriteyo/screens/politique.dart';
+import 'package:wanriteyo/utils/network_utils.dart';
 
 class SettingsPage extends StatelessWidget {
   SettingsPage({super.key});
 
-  final HomeController _homeController = Get.find();
 
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
     final bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
 
-    final Color backgroundColor =
-        isDarkMode ? Colors.black : Colors.white;
-    final Color cardColor =
-        isDarkMode ? const Color(0xFF1E1E1E) : Colors.grey.shade100;
-    final Color textColor =
-        isDarkMode ? Colors.white : Colors.black;
+    final Color backgroundColor = isDarkMode ? Colors.black : Colors.white;
 
     return Scaffold(
       backgroundColor: backgroundColor,
@@ -43,36 +39,34 @@ class SettingsPage extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 24),
+            // // 🔹 SECTION APPARENCE
+            // const _SectionTitle(title: "Apparence"),
+            // const SizedBox(height: 8),
 
-            // 🔹 SECTION APPARENCE
-            const _SectionTitle(title: "Apparence"),
-            const SizedBox(height: 8),
-
-            Container(
-              decoration: BoxDecoration(
-                color: cardColor,
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: SwitchListTile(
-                value: isDarkMode,
-                onChanged: (value) {
-                  _homeController.ToggleTheme(value);
-                },
-                title: Text(
-                  isDarkMode ? "Mode clair" : "Mode sombre",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: textColor,
-                  ),
-                ),
-                secondary: Icon(
-                  isDarkMode ? Icons.light_mode : Icons.dark_mode,
-                  color: primaryColor,
-                ),
-              ),
-            ),
+            // Container(
+            //   decoration: BoxDecoration(
+            //     color: cardColor,
+            //     borderRadius: BorderRadius.circular(18),
+            //   ),
+            //   child: SwitchListTile(
+            //     value: isDarkMode,
+            //     onChanged: (value) {
+            //       _homeController.ToggleTheme(value);
+            //     },
+            //     title: Text(
+            //       isDarkMode ? "Mode clair" : "Mode sombre",
+            //       style: TextStyle(
+            //         fontSize: 16,
+            //         fontWeight: FontWeight.w600,
+            //         color: textColor,
+            //       ),
+            //     ),
+            //     secondary: Icon(
+            //       isDarkMode ? Icons.light_mode : Icons.dark_mode,
+            //       color: primaryColor,
+            //     ),
+            //   ),
+            // ),
 
             const SizedBox(height: 30),
 
@@ -85,7 +79,7 @@ class SettingsPage extends StatelessWidget {
               title: "À propos de l'application",
               isDarkMode: isDarkMode,
               onTap: () {
-             //   Get.toNamed('/about');
+                Get.toNamed('/about');
               },
             ),
 
@@ -94,7 +88,8 @@ class SettingsPage extends StatelessWidget {
               title: "Donner un avis",
               isDarkMode: isDarkMode,
               onTap: () {
-             //   Get.toNamed('/review');
+                //   Get.toNamed('/review');
+              //  openPlayStore();
               },
             ),
 
@@ -102,8 +97,25 @@ class SettingsPage extends StatelessWidget {
               icon: Icons.privacy_tip_outlined,
               title: "Politique de confidentialité",
               isDarkMode: isDarkMode,
-              onTap: () {
-              //  Get.toNamed('/privacy');
+              onTap: () async {
+                final hasInternet = await NetworkUtils.hasInternet();
+
+                if (!hasInternet) {
+                  Get.snackbar(
+                    "Connexion requise",
+                    "Veuillez activer votre connexion internet pour consulter la politique de confidentialité.",
+                    snackPosition: SnackPosition.BOTTOM,
+                    backgroundColor: Colors.red.shade600,
+                    colorText: Colors.white,
+                    margin: const EdgeInsets.all(16),
+                    borderRadius: 12,
+                    icon: const Icon(Icons.wifi_off, color: Colors.white),
+                    duration: const Duration(seconds: 3),
+                  );
+                  return;
+                }
+
+                Get.to(() => const PrivacyPolicyPage());
               },
             ),
 
@@ -114,9 +126,8 @@ class SettingsPage extends StatelessWidget {
               child: Text(
                 "WÂNRITÊYO © 2025",
                 style: TextStyle(
-                  color: isDarkMode
-                      ? Colors.grey.shade500
-                      : Colors.grey.shade700,
+                  color:
+                      isDarkMode ? Colors.grey.shade500 : Colors.grey.shade700,
                 ),
               ),
             ),
@@ -126,6 +137,16 @@ class SettingsPage extends StatelessWidget {
     );
   }
 }
+
+Future<void> openPlayStore() async {
+  final url = Uri.parse(
+    "https://play.google.com/store/apps/details?id=TON_PACKAGE_NAME",
+  );
+  if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+    throw 'Impossible d’ouvrir le Play Store';
+  }
+}
+
 class _SectionTitle extends StatelessWidget {
   final String title;
 
@@ -142,6 +163,7 @@ class _SectionTitle extends StatelessWidget {
     );
   }
 }
+
 class _SettingsTile extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -160,9 +182,7 @@ class _SettingsTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: isDarkMode
-            ? const Color(0xFF1E1E1E)
-            : Colors.grey.shade100,
+        color: isDarkMode ? const Color(0xFF1E1E1E) : Colors.grey.shade100,
         borderRadius: BorderRadius.circular(18),
       ),
       child: ListTile(

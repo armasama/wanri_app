@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:provider/provider.dart';
 import 'package:wanriteyo/config/theme_provider.dart';
 import 'package:wanriteyo/controllers/myTrans.dart';
 import 'package:wanriteyo/providers/favorite.dart';
+import 'package:wanriteyo/screens/about.dart';
 import 'package:wanriteyo/screens/allRecipes.dart';
 import 'package:wanriteyo/screens/constants.dart';
 import 'package:wanriteyo/screens/homepage.dart';
@@ -19,7 +21,9 @@ import 'package:wanriteyo/services/bindings.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+   await MobileAds.instance.initialize();
   await GetStorage.init();
+
 
   runApp(
     MultiProvider(
@@ -131,6 +135,12 @@ class MyApp extends StatelessWidget {
           name: "/quickrecipes",
           page: () => QuickRecipesPage(),
         ),
+
+ GetPage(
+          name: "/about",
+          page: () => AboutPage(),
+        ),
+        
       ],
     );
   }

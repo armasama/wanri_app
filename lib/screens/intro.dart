@@ -19,7 +19,7 @@ class _IntroViewState extends State<IntroView> {
       PageViewModel(
         title: "Bienvenu sur WÂNRITÊYO",
         body:
-            "Explorez des milliers de recettes savoureuses adaptées à vos goûts.",
+            "Explorez le top des recettes savoureuses made in BENIN",
         image: Center(
           child: //lotie
               Lottie.asset('assets/json/recipe_book.json'),
@@ -40,7 +40,7 @@ class _IntroViewState extends State<IntroView> {
       PageViewModel(
         title: "Personnalisation",
         body:
-            "Personnalisez vos repas avec des filtres diététiques et des préférences alimentaires.",
+            "Personnalisez vos recherches avec des filtres par categorie, ingredient ou recette.",
         image: Center(
           child: Lottie.asset('assets/json/wondering_woman.json'),
         ),
@@ -64,7 +64,7 @@ class _IntroViewState extends State<IntroView> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "On y va  ",
+              "Lancez-vous  ",
               style: TextStyle(fontSize: 19.0, color: fourthColor),
             ),
             Icon(Icons.arrow_forward),
@@ -93,37 +93,40 @@ class _IntroViewState extends State<IntroView> {
 
   @override
   Widget build(BuildContext context) {
-    return IntroductionScreen(
-      pages: getPages(),
-      onDone: () async {
-        SharedPreferences preferences = await SharedPreferences.getInstance();
-        preferences.setBool("intro", true);
-        if (!mounted) return;
-        Navigator.of(context)
-            .pushReplacement(MaterialPageRoute(builder: (_) => TabPages()));
-      },
-      showSkipButton: true,
-      skip: const Text(
-        'Passer',
-        style: TextStyle(
+    return SafeArea(
+        bottom: true,
+      child: IntroductionScreen(
+        pages: getPages(),
+        onDone: () async {
+          SharedPreferences preferences = await SharedPreferences.getInstance();
+          preferences.setBool("intro", true);
+          if (!mounted) return;
+          Navigator.of(context)
+              .pushReplacement(MaterialPageRoute(builder: (_) => TabPages()));
+        },
+        showSkipButton: true,
+        skip: const Text(
+          'Passer',
+          style: TextStyle(
+            color: fourthColor,
+          ),
+        ),
+        next: const Icon(
+          Icons.arrow_forward,
           color: fourthColor,
         ),
-      ),
-      next: const Icon(
-        Icons.arrow_forward,
-        color: fourthColor,
-      ),
-      done: const Icon(
-        Icons.arrow_forward,
-        color: fourthColor,
-      ),
-      dotsDecorator: const DotsDecorator(
-        size: Size(10.0, 10.0),
-        color: fifthColor,
-        activeSize: Size(22.0, 10.0),
-        activeColor: secondaryColor,
-        activeShape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(25.0)),
+        done: const Icon(
+          Icons.arrow_forward,
+          color: fourthColor,
+        ),
+        dotsDecorator: const DotsDecorator(
+          size: Size(10.0, 10.0),
+          color: fifthColor,
+          activeSize: Size(22.0, 10.0),
+          activeColor: secondaryColor,
+          activeShape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(25.0)),
+          ),
         ),
       ),
     );

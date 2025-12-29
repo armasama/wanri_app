@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:wanriteyo/main.dart';
 import 'package:wanriteyo/recipeModel.dart';
-import 'package:wanriteyo/services/RecipeApi.dart';
+
 
 
 class HomeController extends GetxController {
@@ -247,22 +247,4 @@ void onClose() {
   }
 
 
-  Future<void> OnRefresh() async {
-    loading.value = true;
-
-    GetStorage().read("isdark") == null
-        ? IsDark.value = false
-        : IsDark.value = GetStorage().read("isdark");
-
-    var f = GetStorage().read("favorites");
-
-    if (f != null) {
-      MyFavorites.value = f;
-    }
-    GetStorage().save();
-
-    loading.value = false;
-
-    return null;
-  }
 }
