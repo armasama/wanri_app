@@ -383,8 +383,7 @@ late List<Recette> _randomRecettes;
   Widget MyCategories(List<Recette> recettes) {
     // Étape 1 : Extraire les catégories uniques
     final categories = recettes.map((r) => r.categorie).toSet().toList();
-    final themeProvider = Provider.of<ThemeProvider>(context);
-    bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
+    Provider.of<ThemeProvider>(context);
 
     // Étape 2 : Associer une image par catégorie (temporaire ou fixe)
     final Map<String, String> categoryImages = {
