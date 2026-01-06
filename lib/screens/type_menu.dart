@@ -190,7 +190,14 @@ class RecettesParCategorie extends StatelessWidget {
               ),
               Expanded(
                 child: GridView.builder(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                //  padding: const EdgeInsets.symmetric(horizontal: 8),
+                
+                 padding: const EdgeInsets.fromLTRB(
+                10,
+                10,
+                10,
+                20,
+              ),
                   itemCount: recettesFiltrees.length,
                   gridDelegate:
                       const SliverGridDelegateWithFixedCrossAxisCount(

@@ -90,6 +90,11 @@ class SettingsPage extends StatelessWidget {
               onTap: () {
                 //   Get.toNamed('/review');
               //  openPlayStore();
+               Get.snackbar(
+                  "Avis",
+                  "Bientôt disponible",
+                  snackPosition: SnackPosition.BOTTOM,
+                );
               },
             ),
 

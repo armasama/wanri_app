@@ -1,8 +1,10 @@
 import 'package:introduction_screen/introduction_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import 'package:provider/provider.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wanriteyo/config/theme_provider.dart';
 import 'package:wanriteyo/screens/constants.dart';
 import 'package:wanriteyo/screens/tabPage.dart';
 
@@ -93,6 +95,8 @@ class _IntroViewState extends State<IntroView> {
 
   @override
   Widget build(BuildContext context) {
+     final themeProvider = Provider.of<ThemeProvider>(context);
+    bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
     return SafeArea(
         bottom: true,
       child: IntroductionScreen(
@@ -105,19 +109,19 @@ class _IntroViewState extends State<IntroView> {
               .pushReplacement(MaterialPageRoute(builder: (_) => TabPages()));
         },
         showSkipButton: true,
-        skip: const Text(
+        skip:  Text(
           'Passer',
           style: TextStyle(
-            color: fourthColor,
+            color: isDarkMode ? Colors.white: fourthColor,
           ),
         ),
-        next: const Icon(
+        next:  Icon(
           Icons.arrow_forward,
-          color: fourthColor,
+          color:isDarkMode ? Colors.white: fourthColor,
         ),
-        done: const Icon(
+        done:  Icon(
           Icons.arrow_forward,
-          color: fourthColor,
+          color: isDarkMode ? Colors.white: fourthColor,
         ),
         dotsDecorator: const DotsDecorator(
           size: Size(10.0, 10.0),

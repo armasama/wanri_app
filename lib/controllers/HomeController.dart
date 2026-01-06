@@ -185,9 +185,22 @@ class HomeController extends GetxController {
 
     loading.value = false;
   }
+  final FocusNode searchFocusNode = FocusNode();
+
+
+@override
+void onReady() {
+  textEditingController.clear();
+  searchFocusNode.unfocus();
+  super.onReady();
+}
+
 
   @override
 void onClose() {
+  searchFocusNode.dispose();
+  searchFocusNode.unfocus();
+    searchFocusNode.dispose();
   textEditingController.dispose();
   super.onClose();
 }

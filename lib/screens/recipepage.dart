@@ -34,7 +34,13 @@ class RecipePage extends StatelessWidget {
       body: SafeArea(
         child: Scrollbar(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(10),
+           // padding: const EdgeInsets.all(10),
+            padding: const EdgeInsets.fromLTRB(
+                10,
+                10,
+                10,
+                20, // 🔥 IMPORTANT : espace pour la navbar
+              ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -96,11 +102,16 @@ class RecipePage extends StatelessWidget {
                   children: [
                     Column(
                       children: [
-                        Text("Temps de preparation: "),
+                        Text("Temps de préparation "),
                         _infoChip(Icons.timer, recette.tempsPreparation),
                       ],
                     ),
-                    _infoChip(Icons.restaurant, recette.categorie),
+                    Column(
+                      children: [
+                        Text("Catégorie"),
+                        _infoChip(Icons.restaurant, recette.categorie),
+                      ],
+                    ),
                   ],
                 ),
 
@@ -109,7 +120,7 @@ class RecipePage extends StatelessWidget {
                   children: [
                     Column(
                       children: [
-                        Text("Temps de cuisson: "),
+                        Text("Temps de cuisson "),
                         _infoChip(Icons.timer, recette.tempsCuisson),
                       ],
                     ),

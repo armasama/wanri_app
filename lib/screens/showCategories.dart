@@ -55,6 +55,12 @@ class AllCategories extends StatelessWidget {
             child: Scrollbar(
               child: Container(
                 margin: const EdgeInsets.symmetric(vertical: 10),
+                 padding: const EdgeInsets.fromLTRB(
+                0,
+                0,
+                0,
+                20, // 🔥 IMPORTANT : espace pour la navbar
+              ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

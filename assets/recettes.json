@@ -50,7 +50,8 @@
       }
     ],
     "etapes": [
-      "Coupez le poisson en portions. Assaisonnez-les avec de l’ail écrasé, du sel et un peu de poivre. Mélangez bien puis laissez mariner quelques minutes pour que les saveurs pénètrent. Faites ensuite dorer les morceaux dans une poêle contenant de l’huile chaude jusqu’à obtenir une belle coloration. Réservez.",
+      "Coupez le poisson en portions. Assaisonnez-les avec de l’ail écrasé, du sel et un peu de poivre. Mélangez bien puis laissez mariner quelques minutes pour que les saveurs pénètrent.",
+     "Faites ensuite dorer les morceaux dans une poêle contenant de l’huile chaude jusqu’à obtenir une belle coloration. Réservez.",
       "Dans une casserole, versez l’huile puis ajoutez le concentré de tomate. Incorporez ensuite la tomate fraîche et l’oignon préalablement mixés.",
       "Assaisonnez avec du sel, du poivre et du piment selon votre goût. Ajoutez les feuilles de laurier ainsi que le Soumara, puis laissez mijoter à feu moyen jusqu’à ce que la sauce épaississe et soit bien parfumée.",
       "Émincez finement l’oignon et faites-le revenir avec du piment dans une petite quantité d’huile. Une fois bien fondus, mixez le tout. ",
@@ -822,10 +823,5 @@
   "temps_cuisson": "40 min",
   "image": "assets/image/dakouin.jpg"
 }
-
-
-
-
-
 
 ]

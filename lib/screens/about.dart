@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:wanriteyo/config/theme_provider.dart';
 import 'package:wanriteyo/screens/constants.dart';
+import 'package:wanriteyo/screens/politique.dart';
+import 'package:wanriteyo/utils/network_utils.dart';
 
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
@@ -48,12 +50,12 @@ class AboutPage extends StatelessWidget {
               subtitle: "Made with ❤️ au Bénin",
               isDarkMode: isDarkMode,
             ),
-            _infoCard(
-              icon: Icons.code,
-              title: "Développement",
-              subtitle: "Développée avec Flutter",
-              isDarkMode: isDarkMode,
-            ),
+            // _infoCard(
+            //   icon: Icons.code,
+            //   title: "Développement",
+            //   subtitle: "Développée avec Flutter",
+            //   isDarkMode: isDarkMode,
+            // ),
             _infoCard(
               icon: Icons.info_outline,
               title: "Version",
@@ -66,16 +68,17 @@ class AboutPage extends StatelessWidget {
             _actionTile(
               icon: Icons.mail_outline,
               title: "Nous contacter",
-              subtitle: "Envoyer un email",
+              subtitle: "armasama7@gmail.com",
               onTap: () {
                 Get.snackbar(
                   "Contact",
-                  "Fonctionnalité à connecter (email)",
+                  "armasama7@gmail.com",
                   snackPosition: SnackPosition.BOTTOM,
                 );
               },
               isDarkMode: isDarkMode,
             ),
+            const SizedBox(height: 12),
             _actionTile(
               icon: Icons.star_rate_rounded,
               title: "Donner un avis",
@@ -83,22 +86,36 @@ class AboutPage extends StatelessWidget {
               onTap: () {
                 Get.snackbar(
                   "Avis",
-                  "Fonctionnalité à connecter (Play Store / WhatsApp)",
+                  "Bientôt disponible",
                   snackPosition: SnackPosition.BOTTOM,
                 );
               },
               isDarkMode: isDarkMode,
             ),
+            const SizedBox(height: 12),
             _actionTile(
               icon: Icons.privacy_tip_outlined,
               title: "Politique de confidentialité",
               subtitle: "Lire nos conditions",
-              onTap: () {
-                Get.snackbar(
-                  "Confidentialité",
-                  "Page à connecter",
-                  snackPosition: SnackPosition.BOTTOM,
-                );
+              onTap: () async {
+              final hasInternet = await NetworkUtils.hasInternet();
+
+                if (!hasInternet) {
+                  Get.snackbar(
+                    "Connexion requise",
+                    "Veuillez activer votre connexion internet pour consulter la politique de confidentialité.",
+                    snackPosition: SnackPosition.BOTTOM,
+                    backgroundColor: Colors.red.shade600,
+                    colorText: Colors.white,
+                    margin: const EdgeInsets.all(16),
+                    borderRadius: 12,
+                    icon: const Icon(Icons.wifi_off, color: Colors.white),
+                    duration: const Duration(seconds: 3),
+                  );
+                  return;
+                }
+
+                Get.to(() => const PrivacyPolicyPage());
               },
               isDarkMode: isDarkMode,
             ),
