@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:wanriteyo/recipeModel.dart';
+import 'package:wanriteyo/models/recipeModel.dart';
 
 class FavoriteProvider extends ChangeNotifier {
   final List<Recette> _favorites = [];

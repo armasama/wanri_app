@@ -7,8 +7,8 @@ import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:wanriteyo/config/theme_provider.dart';
 import 'package:wanriteyo/controllers/HomeController.dart';
-import 'package:wanriteyo/recette_service.dart';
-import 'package:wanriteyo/recipeModel.dart';
+import 'package:wanriteyo/models/recipeModel.dart';
+import 'package:wanriteyo/services/recette_service.dart';
 import 'package:wanriteyo/screens/constants.dart';
 
 class HomePage extends StatefulWidget {
