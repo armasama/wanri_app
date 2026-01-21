@@ -2,7 +2,6 @@ import 'package:introduction_screen/introduction_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
-
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wanriteyo/config/theme_provider.dart';
 import 'package:wanriteyo/screens/constants.dart';

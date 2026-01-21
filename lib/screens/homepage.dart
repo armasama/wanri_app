@@ -39,7 +39,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     _charger();
-_homeController.textEditingController.clear();
+    _homeController.textEditingController.clear();
     WidgetsBinding.instance.addObserver(this); // Ajout de l'observateur
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkInternetAndPrompt();
@@ -240,22 +240,22 @@ _homeController.textEditingController.clear();
                     child: TextField(
                       controller: _homeController.textEditingController,
                       focusNode: _homeController.searchFocusNode,
-                     onChanged: (value) {
-                       if (value.isEmpty) {
-      // 🔥 Retire le focus dès que le champ est vide
-      _homeController.searchFocusNode.unfocus();
-    }
-                     },
+                      onChanged: (value) {
+                        if (value.isEmpty) {
+                          // 🔥 Retire le focus dès que le champ est vide
+                          _homeController.searchFocusNode.unfocus();
+                        }
+                      },
                       onSubmitted: (value) {
                         final query = value.trim();
                         if (query.isEmpty) return;
 // 🔥 Retire le focus AVANT la navigation
                         _homeController.searchFocusNode.unfocus();
                         // 🔥 Vide le champ
-  _homeController.textEditingController.clear();
+                        _homeController.textEditingController.clear();
 
-  _homeController.searchFocusNode.unfocus();
-  
+                        _homeController.searchFocusNode.unfocus();
+
                         Get.toNamed(
                           '/searchCategory',
                           arguments: {
@@ -291,7 +291,6 @@ _homeController.textEditingController.clear();
                               color: isDarkMode ? Colors.white : primaryColor,
                             )),
                         GestureDetector(
-                          
                           onTap: () {
                             FocusScope.of(context).unfocus();
                             Get.toNamed('/allcategories');
@@ -420,7 +419,6 @@ _homeController.textEditingController.clear();
           final image = categoryImages[category] ?? 'assets/images/default.jpg';
 
           return GestureDetector(
-            
             onTap: () {
               FocusScope.of(context).unfocus();
               Get.toNamed(
@@ -461,71 +459,6 @@ _homeController.textEditingController.clear();
     );
   }
 
-  // Widget MyListView() {
-  //   return ListView.builder(
-  //     scrollDirection: Axis.horizontal,
-  //     itemCount: _filtrees.length > 5 ? 5 : _filtrees.length,
-  //     itemBuilder: (context, index) {
-  //       final recette = _filtrees[index];
-  //       return GestureDetector(
-  //         onTap: () {
-  //           Get.toNamed("/recipepage", arguments: recette);
-  //         },
-  //         child: Container(
-  //           width: 200,
-  //           margin: const EdgeInsets.symmetric(horizontal: 10),
-  //           decoration: BoxDecoration(
-  //             borderRadius: BorderRadius.circular(15),
-  //             image: DecorationImage(
-  //               fit: BoxFit.cover,
-  //               image: AssetImage(recette.image),
-  //               colorFilter: ColorFilter.mode(
-  //                 Colors.black.withOpacity(0.5),
-  //                 BlendMode.darken,
-  //               ),
-  //             ),
-  //           ),
-  //           child: Column(
-  //             mainAxisAlignment: MainAxisAlignment.end,
-  //             crossAxisAlignment: CrossAxisAlignment.start,
-  //             children: [
-  //               Padding(
-  //                 padding: const EdgeInsets.all(8.0),
-  //                 child: Text(
-  //                   recette.titre,
-  //                   style: context.textTheme.titleLarge!.copyWith(
-  //                     color: Colors.white,
-  //                     fontWeight: FontWeight.bold,
-  //                   ),
-  //                   maxLines: 1,
-  //                   overflow: TextOverflow.ellipsis,
-  //                 ),
-  //               ),
-  //               Padding(
-  //                 padding: const EdgeInsets.symmetric(horizontal: 8.0),
-  //                 child: Row(
-  //                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //                   children: [
-  //                     Row(
-  //                       children: [
-  //                         Icon(Icons.access_time,
-  //                             color: Colors.white, size: 16),
-  //                         SizedBox(width: 4),
-  //                         Text("${recette.tempsPreparation}",
-  //                             style: TextStyle(color: Colors.white)),
-  //                       ],
-  //                     ),
-  //                   ],
-  //                 ),
-  //               ),
-  //               SizedBox(height: 8),
-  //             ],
-  //           ),
-  //         ),
-  //       );
-  //     },
-  //   );
-  // }
 
   Widget MyListView() {
     if (_randomRecettes.isEmpty) {
@@ -603,7 +536,6 @@ _homeController.textEditingController.clear();
   }
 
   void refreshRandom() {
-    
     setState(() {
       _randomRecettes.shuffle();
       _homeController.textEditingController.clear();

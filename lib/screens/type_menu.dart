@@ -7,255 +7,201 @@ import 'package:wanriteyo/services/recette_service.dart';
 import 'package:wanriteyo/screens/constants.dart';
 
 class RecettesParCategorie extends StatelessWidget {
-  
-  final RecetteService _recetteService = RecetteService();
+  RecettesParCategorie({super.key});
 
-  // @override
-  // Widget build(BuildContext context) {
+  final RecetteService _service = RecetteService();
 
-  //    final themeProvider = Provider.of<ThemeProvider>(context);
-  //   bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
-  //   final String selectedCategory = Get.arguments ?? "";
-
-  //   return Scaffold(
-  //     appBar: AppBar(
-  //       iconTheme: IconThemeData(
-  //         color: isDarkMode ? Colors.white : Colors.black,
-  //       ),
-  //       backgroundColor: Colors.transparent,
-  //       elevation: 0,
-  //     ),
-  //     body: FutureBuilder<List<Recette>>(
-  //       future: _recetteService.chargerRecettes(),
-  //       builder: (context, snapshot) {
-  //         if (snapshot.connectionState == ConnectionState.waiting) {
-  //           return const Center(child: CircularProgressIndicator(color: primaryColor));
-  //         } else if (snapshot.hasError) {
-  //           return Center(child: Text("Erreur de chargement : ${snapshot.error}"));
-  //         } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-  //           return const Center(child: Text("Aucune recette disponible."));
-  //         }
-
-  //         final toutesLesRecettes = snapshot.data!;
-  //         final recettesFiltrees = toutesLesRecettes
-  //             .where((r) => r.categorie.toLowerCase() == selectedCategory.toLowerCase())
-  //             .toList();
-
-  //         if (recettesFiltrees.isEmpty) {
-  //           return const Center(child: Text("Aucune recette trouvée dans cette catégorie."));
-  //         }
-
-  //         return Column(
-  //           crossAxisAlignment: CrossAxisAlignment.start,
-  //           children: [
-  //             Container(
-  //               margin: const EdgeInsets.all(16),
-  //               child: Text(
-  //                 "Recettes ${selectedCategory.tr}",
-  //                 style: context.textTheme.displayLarge!.copyWith(
-  //                   fontSize: 28,
-  //                   color: isDarkMode ? Colors.white : primaryColor,
-  //                 ),
-  //               ),
-  //             ),
-  //             Expanded(
-  //               child: GridView.builder(
-  //                 padding: const EdgeInsets.symmetric(horizontal: 8),
-  //                 itemCount: recettesFiltrees.length,
-  //                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-  //                   crossAxisCount: 2,
-  //                   crossAxisSpacing: 6,
-  //                   mainAxisSpacing: 10,
-  //                 ),
-  //                 itemBuilder: (context, index) {
-  //                   final recette = recettesFiltrees[index];
-  //                   return GestureDetector(
-  //                     onTap: () {
-  //                       Get.toNamed("/recipepage", arguments: recette);
-  //                     },
-  //                     child: Container(
-  //                       decoration: BoxDecoration(
-  //                         borderRadius: BorderRadius.circular(15),
-  //                         color: Colors.grey.shade200,
-  //                       ),
-  //                       child: Column(
-  //                         crossAxisAlignment: CrossAxisAlignment.start,
-  //                         children: [
-  //                           Expanded(
-  //                             child: ClipRRect(
-  //                               borderRadius: const BorderRadius.only(
-  //                                 topLeft: Radius.circular(15),
-  //                                 topRight: Radius.circular(15),
-  //                               ),
-  //                               child: Image.asset(
-  //                                 recette.image,
-  //                                 fit: BoxFit.cover,
-  //                                 width: double.infinity,
-  //                               ),
-  //                             ),
-  //                           ),
-  //                           Padding(
-  //                             padding: const EdgeInsets.all(8.0),
-  //                             child: Text(
-  //                               recette.titre,
-  //                               style: context.textTheme.bodyLarge!.copyWith(
-  //                                 fontWeight: FontWeight.bold,
-  //                                 fontSize: 16,
-  //                               ),
-  //                               maxLines: 2,
-  //                               overflow: TextOverflow.ellipsis,
-  //                             ),
-  //                           ),
-  //                         ],
-  //                       ),
-  //                     ),
-  //                   );
-  //                 },
-  //               ),
-  //             ),
-  //           ],
-  //         );
-  //       },
-  //     ),
-  //   );
-  // }
-
-
- @override
+  @override
   Widget build(BuildContext context) {
-    final themeProvider = Provider.of<ThemeProvider>(context);
-    final isDarkMode = themeProvider.themeMode == ThemeMode.dark;
+    final themeProvider = context.watch<ThemeProvider>();
+    final bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
 
     final args = Get.arguments as Map<String, dynamic>;
     final String type = args["type"];
     final String value = args["value"];
 
     return Scaffold(
+      backgroundColor: isDarkMode ? const Color(0xFF121212) : Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
         elevation: 0,
+        backgroundColor: Colors.transparent,
         iconTheme: IconThemeData(
           color: isDarkMode ? Colors.white : Colors.black,
         ),
+        title: Text(
+          type == "categorie"
+              ? "Recettes ${value.tr}"
+              : "Résultats",
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w600,
+            color: isDarkMode ? Colors.white : primaryColor,
+          ),
+        ),
       ),
       body: FutureBuilder<List<Recette>>(
-        future: _recetteService.chargerRecettes(),
+        future: _service.chargerRecettes(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(color: primaryColor),
-            );
+            return const _LoadingState();
           }
 
-          if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return const Center(child: Text("Aucune recette disponible"));
+          if (snapshot.hasError) {
+            return _ErrorState(message: snapshot.error.toString());
           }
 
-          final toutesLesRecettes = snapshot.data!;
-          List<Recette> recettesFiltrees = [];
+          final recettes = snapshot.data ?? [];
 
-          if (type == "categorie") {
-            recettesFiltrees =
-                _recetteService.filtrerParCategorie(toutesLesRecettes, value);
-          } else {
-            recettesFiltrees =
-                _recetteService.rechercheGlobale(toutesLesRecettes, value);
-          }
+          List<Recette> recettesFiltrees = type == "categorie"
+              ? _service.filtrerParCategorie(recettes, value)
+              : _service.rechercheGlobale(recettes, value);
 
           if (recettesFiltrees.isEmpty) {
-            return Center(
-              child: Text(
-                "Aucun résultat pour \"$value\"",
-                style: TextStyle(
-                  color: isDarkMode ? Colors.white : Colors.black,
-                ),
-              ),
-            );
+            return _EmptyState(value: value);
           }
 
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(
-                  type == "categorie"
-                      ? "Recettes ${value.tr}"
-                      : "Résultats pour \"$value\"",
-                  style: context.textTheme.displayLarge!.copyWith(
-                    fontSize: 26,
-                    color: isDarkMode ? Colors.white : primaryColor,
-                  ),
-                ),
-              ),
-              Expanded(
-                child: GridView.builder(
-                //  padding: const EdgeInsets.symmetric(horizontal: 8),
-                
-                 padding: const EdgeInsets.fromLTRB(
-                10,
-                10,
-                10,
-                20,
-              ),
-                  itemCount: recettesFiltrees.length,
-                  gridDelegate:
-                      const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 8,
-                    mainAxisSpacing: 10,
-                  ),
-                  itemBuilder: (context, index) {
-                    final recette = recettesFiltrees[index];
-                    return GestureDetector(
-                      onTap: () {
-                        Get.toNamed("/recipepage", arguments: recette);
-                      },
-                      child: Card(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: ClipRRect(
-                                borderRadius: const BorderRadius.vertical(
-                                  top: Radius.circular(15),
-                                ),
-                                child: Image.asset(
-                                  recette.image,
-                                  fit: BoxFit.cover,
-                                  width: double.infinity,
-                                ),
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.all(8),
-                              child: Text(
-                                recette.titre,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
+          return GridView.builder(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
+            itemCount: recettesFiltrees.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 14,
+              mainAxisSpacing: 14,
+              childAspectRatio: 0.75,
+            ),
+            itemBuilder: (context, index) {
+              return _RecipeCard(
+                recette: recettesFiltrees[index],
+                isDarkMode: isDarkMode,
+                onTap: () {
+                  Get.toNamed(
+                    "/recipepage",
+                    arguments: recettesFiltrees[index],
+                  );
+                },
+              );
+            },
           );
         },
       ),
     );
   }
+}
+class _RecipeCard extends StatelessWidget {
+  final Recette recette;
+  final bool isDarkMode;
+  final VoidCallback onTap;
 
+  const _RecipeCard({
+    required this.recette,
+    required this.isDarkMode,
+    required this.onTap,
+  });
 
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(18),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(
+              recette.image,
+              fit: BoxFit.cover,
+            ),
+            Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.black.withOpacity(0.65),
+                    Colors.black.withOpacity(0.15),
+                  ],
+                  begin: Alignment.bottomCenter,
+                  end: Alignment.topCenter,
+                ),
+              ),
+            ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(
+                  recette.titre,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
+                    height: 1.25,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+class _LoadingState extends StatelessWidget {
+  const _LoadingState();
 
+  @override
+  Widget build(BuildContext context) {
+    return const Center(
+      child: CircularProgressIndicator(color: primaryColor),
+    );
+  }
+}
 
+class _ErrorState extends StatelessWidget {
+  final String message;
+
+  const _ErrorState({required this.message});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Text(
+          "Une erreur est survenue\n$message",
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: Colors.red),
+        ),
+      ),
+    );
+  }
+}
+
+class _EmptyState extends StatelessWidget {
+  final String value;
+
+  const _EmptyState({required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(
+            Icons.restaurant_menu_outlined,
+            size: 64,
+            color: Colors.grey,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            "Aucune recette trouvée pour \"$value\"",
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Colors.grey),
+          ),
+        ],
+      ),
+    );
+  }
 }

@@ -10,7 +10,6 @@ import 'package:wanriteyo/utils/network_utils.dart';
 class SettingsPage extends StatelessWidget {
   SettingsPage({super.key});
 
-
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
@@ -89,8 +88,8 @@ class SettingsPage extends StatelessWidget {
               isDarkMode: isDarkMode,
               onTap: () {
                 //   Get.toNamed('/review');
-              //  openPlayStore();
-               Get.snackbar(
+                //  openPlayStore();
+                Get.snackbar(
                   "Avis",
                   "Bientôt disponible",
                   snackPosition: SnackPosition.BOTTOM,

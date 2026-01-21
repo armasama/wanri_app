@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:provider/provider.dart';
 import 'package:wanriteyo/main.dart';
 import 'package:wanriteyo/models/recipeModel.dart';
-
-
-
+import 'package:wanriteyo/providers/favorite.dart';
 
 class HomeController extends GetxController {
   RxMap<dynamic, dynamic> Products = {}.obs;
@@ -63,8 +62,6 @@ class HomeController extends GetxController {
       "image-url":
           "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
     },
-
-
     {
       'name': "american",
       "image-url":
@@ -80,7 +77,7 @@ class HomeController extends GetxController {
       "image-url":
           "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
     },
-     {
+    {
       'name': "central europe",
       "image-url":
           "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
@@ -100,53 +97,52 @@ class HomeController extends GetxController {
       "image-url":
           "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
     },
-     {
+    {
       'name': "greek",
       "image-url":
           "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
     },
-     {
+    {
       'name': "italian",
       "image-url":
           "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
     },
-     {
+    {
       'name': "japanese",
       "image-url":
           "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
     },
-     {
+    {
       'name': "korean",
       "image-url":
           "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
     },
-   
-     {
+    {
       'name': "kosher",
       "image-url":
           "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
     },
-      {
+    {
       'name': "mediterranean",
       "image-url":
           "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
     },
-      {
+    {
       'name': "mexican",
       "image-url":
           "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
     },
-      {
+    {
       'name': "middle eastern",
       "image-url":
           "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
     },
-     {
+    {
       'name': "nordic",
       "image-url":
           "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
     },
-     {
+    {
       'name': "south american",
       "image-url":
           "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
@@ -161,14 +157,12 @@ class HomeController extends GetxController {
       "image-url":
           "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
     },
-    
-    
   ].obs;
 
   @override
   void onInit() {
     super.onInit();
-
+loadFavorites();
     loading.value = true;
 
     GetStorage().read("isdark") == null
@@ -180,31 +174,29 @@ class HomeController extends GetxController {
     if (f != null) {
       MyFavorites.value = f;
     }
- 
-    GetStorage().save();
 
+    GetStorage().save();
 
     loading.value = false;
   }
+
   final FocusNode searchFocusNode = FocusNode();
 
-
-@override
-void onReady() {
-  textEditingController.clear();
-  searchFocusNode.unfocus();
-  super.onReady();
-}
-
+  @override
+  void onReady() {
+    textEditingController.clear();
+    searchFocusNode.unfocus();
+    super.onReady();
+  }
 
   @override
-void onClose() {
-  searchFocusNode.dispose();
-  searchFocusNode.unfocus();
+  void onClose() {
     searchFocusNode.dispose();
-  textEditingController.dispose();
-  super.onClose();
-}
+    searchFocusNode.unfocus();
+    searchFocusNode.dispose();
+    textEditingController.dispose();
+    super.onClose();
+  }
 
   // void RemoveFromStorage(Map<dynamic, dynamic> recipe) {
   //   MyFavorites.remove(recipe);
@@ -219,21 +211,12 @@ void onClose() {
   //   GetStorage().save();
   // }
 
-
   final RxList<Recette> myFavorites = <Recette>[].obs;
   final storage = GetStorage();
 
-  void addToFavorites(Recette recette) {
-    if (!myFavorites.contains(recette)) {
-      myFavorites.add(recette);
-      saveFavorites();
-    }
-  }
+ 
 
-  void removeFromFavorites(Recette recette) {
-    myFavorites.remove(recette);
-    saveFavorites();
-  }
+
 
   void saveFavorites() {
     final data = myFavorites.map((r) => r.toJson()).toList();
@@ -241,14 +224,45 @@ void onClose() {
   }
 
   void loadFavorites() {
-    final data = storage.read("favorites");
+    final data = storage.read<List>("favorites");
     if (data != null) {
-      myFavorites.value = List<Map<String, dynamic>>.from(data)
-          .map((e) => Recette.fromJson(e))
+      myFavorites.value = data
+          .map((e) => Recette.fromJson(Map<String, dynamic>.from(e)))
           .toList();
     }
   }
-  
+
+ bool isFavorite(Recette recette) {
+    return myFavorites.any((r) => r.id == recette.id);
+  }
+
+ /// ⭐ MÉTHODE CLÉ (GetX + Provider synchronisés)
+  void toggleFavorite(BuildContext context, Recette recette) {
+    if (isFavorite(recette)) {
+      myFavorites.removeWhere((r) => r.id == recette.id);
+    } else {
+      myFavorites.add(recette);
+    }
+
+    // 🔥 Synchronisation avec Provider (badge)
+    Provider.of<FavoriteProvider>(
+      context,
+      listen: false,
+    ).toggleFavorite(recette);
+
+    myFavorites.refresh();
+  }
+
+  void clearFavorites(BuildContext context) {
+    myFavorites.clear();
+
+    Provider.of<FavoriteProvider>(
+      context,
+      listen: false,
+    ).clear();
+
+    myFavorites.refresh();
+    }
   void ToggleTheme(bool value) {
     GetStorage().write("isdark", value);
     GetStorage().save();
@@ -259,6 +273,4 @@ void onClose() {
 
     refresh();
   }
-
-
 }

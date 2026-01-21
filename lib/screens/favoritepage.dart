@@ -1,87 +1,154 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
+import 'package:provider/provider.dart';
 import 'package:wanriteyo/controllers/HomeController.dart';
+import 'package:wanriteyo/config/theme_provider.dart';
+
 
 class FavoritePage extends StatelessWidget {
-  final HomeController controller = Get.find();
+  FavoritePage({super.key});
+
+  final HomeController controller = Get.find<HomeController>();
 
   @override
   Widget build(BuildContext context) {
+    final themeProvider = context.watch<ThemeProvider>();
+    final bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
+
     return Scaffold(
-      // appBar: AppBar(
-      //   title: const Text("Mes favoris"),
-      // ),
+      backgroundColor: isDarkMode ? const Color(0xFF121212) : Colors.white,
+     
       body: Obx(() {
         if (controller.myFavorites.isEmpty) {
-          return Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Lottie.asset('assets/json/add.json'),
-                Text("Pas de favoris"),
-              ],
-            ),
-          );
+          return const _EmptyFavoritesState();
         }
 
         return GridView.builder(
-          //  padding: const EdgeInsets.all(10),
-          padding: const EdgeInsets.fromLTRB(
+          padding: const EdgeInsets.fromLTRB( 10,
+           80,
             10,
-            80,
-            10,
-            100, // 🔥 IMPORTANT : espace pour la navbar
-          ),
+          100,),
           itemCount: controller.myFavorites.length,
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
-            crossAxisSpacing: 10,
-            mainAxisSpacing: 10,
+            crossAxisSpacing: 14,
+            mainAxisSpacing: 14,
             childAspectRatio: 0.72,
           ),
           itemBuilder: (context, index) {
             final recette = controller.myFavorites[index];
 
-            return GestureDetector(
+            return _FavoriteCard(
+              recette: recette,
               onTap: () {
-                Get.toNamed("/recipepage", arguments: recette);
+                Get.toNamed(
+                  "/recipepage",
+                  arguments: recette,
+                );
               },
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(15),
-                  image: DecorationImage(
-                    image: AssetImage(recette.image),
-                    fit: BoxFit.cover,
-                    colorFilter: ColorFilter.mode(
-                      Colors.black.withOpacity(0.4),
-                      BlendMode.darken,
-                    ),
-                  ),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(10),
-                  child: Align(
-                    alignment: Alignment.bottomLeft,
-                    child: Text(
-                      recette.titre,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ),
-              ),
             );
           },
         );
       }),
+    );
+  }
+}
+
+class _FavoriteCard extends StatelessWidget {
+  final dynamic recette;
+  final VoidCallback onTap;
+
+  const _FavoriteCard({
+    required this.recette,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(18),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(
+              recette.image,
+              fit: BoxFit.cover,
+            ),
+            Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.black.withOpacity(0.65),
+                    Colors.black.withOpacity(0.15),
+                  ],
+                  begin: Alignment.bottomCenter,
+                  end: Alignment.topCenter,
+                ),
+              ),
+            ),
+            Align(
+              alignment: Alignment.bottomLeft,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(
+                  recette.titre,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    height: 1.25,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _EmptyFavoritesState extends StatelessWidget {
+  const _EmptyFavoritesState();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Lottie.asset(
+              'assets/json/add.json',
+              height: 180,
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              "Aucun favori pour le moment",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              "Ajoutez des recettes à vos favoris pour les retrouver rapidement ici.",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.grey,
+                height: 1.4,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

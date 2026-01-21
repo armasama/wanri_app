@@ -5,7 +5,7 @@ import 'package:wanriteyo/config/theme_provider.dart';
 import 'package:wanriteyo/models/recipeModel.dart';
 import 'package:wanriteyo/controllers/HomeController.dart';
 import 'package:wanriteyo/screens/constants.dart';
-
+import 'package:wanriteyo/widgets/ingredients_widget.dart';
 
 class RecipePage extends StatelessWidget {
   final HomeController _homeController = Get.find();
@@ -13,295 +13,269 @@ class RecipePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
-    bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
+    final bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
     final Recette recette = Get.arguments as Recette;
 
     return Scaffold(
-      appBar: AppBar(
-        iconTheme: IconThemeData(
-          color: isDarkMode ? Colors.white : Colors.black,
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        title: Text(
-          recette.titre.tr,
-          style: TextStyle(
-            color: isDarkMode ? Colors.white : primaryColor,
-            fontSize: 24,
-          ),
-        ),
-      ),
+      backgroundColor: isDarkMode ? const Color(0xFF121212) : Colors.white,
       body: SafeArea(
-        child: Scrollbar(
-          child: SingleChildScrollView(
-           // padding: const EdgeInsets.all(10),
-            padding: const EdgeInsets.fromLTRB(
-                10,
-                10,
-                10,
-                20, // 🔥 IMPORTANT : espace pour la navbar
+        child: CustomScrollView(
+          slivers: [
+            /// 🔥 HERO IMAGE
+            SliverAppBar(
+              pinned: true,
+              expandedHeight: 280,
+              backgroundColor: Colors.transparent,
+              iconTheme: IconThemeData(
+                color: isDarkMode ? Colors.white : Colors.white,
               ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Image principale
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: // Image principale + bouton favoris
-                      Stack(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
-                        child: Image.asset(
-                          recette.image,
-                          width: double.infinity,
-                          height: 250,
-                          fit: BoxFit.cover,
+              flexibleSpace: FlexibleSpaceBar(
+                title: Text(
+                  recette.titre.tr,
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    color: isDarkMode ? Colors.white : primaryColor
+                  ),
+                ),
+                background: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      recette.image,
+                      fit: BoxFit.cover,
+                    ),
+                    Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.bottomCenter,
+                          end: Alignment.topCenter,
+                          colors: [
+                            Colors.black.withOpacity(0.65),
+                            Colors.transparent,
+                          ],
                         ),
                       ),
-                      Positioned(
-                        top: 10,
-                        right: 10,
-                        child: Obx(() {
-                          final isFavorite =
-                              _homeController.myFavorites.contains(recette);
-
-                          return Container(
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(50),
-                            ),
-                            child: IconButton(
-                              icon: Icon(
-                                isFavorite
-                                    ? Icons.favorite
-                                    : Icons.favorite_border,
-                                color:
-                                    isFavorite ? secondaryColor : Colors.black,
-                                size: 28,
-                              ),
-                              onPressed: () {
-                                if (isFavorite) {
-                                  _homeController.removeFromFavorites(recette);
-                                } else {
-                                  _homeController.addToFavorites(recette);
-                                }
-                              },
-                            ),
-                          );
-                        }),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 10),
-
-                // Temps & Catégorie
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Column(
-                      children: [
-                        Text("Temps de préparation "),
-                        _infoChip(Icons.timer, recette.tempsPreparation),
-                      ],
                     ),
-                    Column(
-                      children: [
-                        Text("Catégorie"),
-                        _infoChip(Icons.restaurant, recette.categorie),
-                      ],
+                    Positioned(
+                      top: 20,
+                      right: 16,
+                      child: Obx(() {
+                       final bool isFavorite = _homeController.isFavorite(recette);
+
+
+                        return Container(
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                          ),
+                          child: IconButton(
+                            icon: Icon(
+                              isFavorite
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
+                              color: isFavorite
+                                  ? secondaryColor
+                                  : Colors.black,
+                            ),
+                            onPressed: () {
+                              _homeController.toggleFavorite(context, recette);
+                            },
+                          ),
+                        );
+                      }),
                     ),
                   ],
                 ),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Column(
-                      children: [
-                        Text("Temps de cuisson "),
-                        _infoChip(Icons.timer, recette.tempsCuisson),
-                      ],
-                    ),
-                    
-                  ],
-                ),
-
-                const SizedBox(height: 20),
-                // Ingrédients
-
-                Center(
-                  child: Text(
-                    "Ingrédients",
-                    style: context.textTheme.displayLarge!.copyWith(
-                      fontSize: 26,
-                      color: isDarkMode ? Colors.white : primaryColor,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-
-                ...recette.ingredients.asMap().entries.map((entry) {
-                  int i = entry.key;
-                  var ingredient = entry.value;
-
-                  return Card(
-                    elevation: 4,
-                    margin:
-                        const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    color: isDarkMode ? const Color(0xFF1E1E1E) : Colors.white,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 12, horizontal: 14),
-                      child: Row(
-                        children: [
-                          // Numéro
-                          Container(
-                            width: 36,
-                            height: 36,
-                            decoration: BoxDecoration(
-                              color: primaryColor,
-                              shape: BoxShape.circle,
-                            ),
-                            child: Center(
-                              child: Text(
-                                "${i + 1}",
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          ),
-
-                          const SizedBox(width: 14),
-
-                          // Texte ingrédient
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  ingredient.nom,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                    color: isDarkMode
-                                        ? Colors.white
-                                        : Colors.black,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  ingredient.quantite,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: isDarkMode
-                                        ? Colors.grey.shade400
-                                        : Colors.grey.shade700,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                }),
-
-                const SizedBox(height: 20),
-                // Étapes
-
-                Center(
-                  child: Text(
-                    "Étapes de préparation",
-                    style: context.textTheme.displayLarge!.copyWith(
-                      fontSize: 26,
-                      color: isDarkMode ? Colors.white : primaryColor,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-
-                ...recette.etapes.asMap().entries.map((entry) {
-                  int index = entry.key;
-                  String etape = entry.value;
-
-                  return Card(
-                    elevation: 4,
-                    margin:
-                        const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    color: isDarkMode ? const Color(0xFF1E1E1E) : Colors.white,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 14, horizontal: 14),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Numéro de l'étape
-                          Container(
-                            width: 36,
-                            height: 36,
-                            decoration: BoxDecoration(
-                              color: secondaryColor,
-                              shape: BoxShape.circle,
-                            ),
-                            child: Center(
-                              child: Text(
-                                "${index + 1}",
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          ),
-
-                          const SizedBox(width: 14),
-
-                          // Texte de l'étape
-                          Expanded(
-                            child: Text(
-                              etape,
-                              style: TextStyle(
-                                fontSize: 15.5,
-                                height: 1.5,
-                                color: isDarkMode ? Colors.white : Colors.black,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                }),
-              ],
+              ),
             ),
-          ),
+
+            /// 📄 CONTENT
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 30),
+              sliver: SliverList(
+                delegate: SliverChildListDelegate(
+                  [
+                    /// ℹ️ INFO CARDS
+                    SizedBox(
+                      height: 100,
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        children: [
+                          _infoTile(
+                            icon: Icons.timer,
+                            label: "Préparation",
+                            value: recette.tempsPreparation,
+                            isDarkMode: isDarkMode,
+                          ),
+                          _infoTile(
+                            icon: Icons.local_fire_department,
+                            label: "Cuisson",
+                            value: recette.tempsCuisson,
+                            isDarkMode: isDarkMode,
+                          ),
+                          _infoTile(
+                            icon: Icons.restaurant,
+                            label: "Catégorie",
+                            value: recette.categorie,
+                            isDarkMode: isDarkMode,
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    /// 🧺 INGRÉDIENTS
+                    _sectionTitle(
+                      context,
+                      icon: Icons.shopping_basket,
+                      title: "Ingrédients",
+                      isDarkMode: isDarkMode,
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    ingredientsGridView(
+                      isDarkMode: isDarkMode,
+                      ingredients: recette.ingredients,
+                    ),
+
+                    const SizedBox(height: 30),
+
+                    /// 📝 ÉTAPES
+                    _sectionTitle(
+                      context,
+                      icon: Icons.format_list_numbered,
+                      title: "Étapes de préparation",
+                      isDarkMode: isDarkMode,
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    ...recette.etapes.asMap().entries.map((entry) {
+                      final index = entry.key;
+                      final etape = entry.value;
+
+                      return Container(
+                        margin: const EdgeInsets.only(bottom: 12),
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: isDarkMode
+                              ? const Color(0xFF1E1E1E)
+                              : const Color(0xFFF6F6F6),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              width: 34,
+                              height: 34,
+                              decoration: BoxDecoration(
+                                color: secondaryColor,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Center(
+                                child: Text(
+                                  "${index + 1}",
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Text(
+                                etape,
+                                softWrap: true,
+                                style: TextStyle(
+                                  fontSize: 15.5,
+                                  height: 1.6,
+                                  color: isDarkMode
+                                      ? Colors.white
+                                      : Colors.black,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Widget _infoChip(IconData icon, String text) {
-    return Chip(
-      backgroundColor: primaryColor,
-      label: Row(
-        mainAxisSize: MainAxisSize.min,
+  /// 🔹 SECTION TITLE
+  Widget _sectionTitle(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required bool isDarkMode,
+  }) {
+    return Row(
+      children: [
+        Icon(icon, color: primaryColor),
+        const SizedBox(width: 8),
+        Text(
+          title,
+          style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                fontWeight: FontWeight.w600,
+                color: isDarkMode ? Colors.white : Colors.black,
+              ),
+        ),
+      ],
+    );
+  }
+
+  /// 🔹 INFO TILE
+  Widget _infoTile({
+    required IconData icon,
+    required String label,
+    required String value,
+    required bool isDarkMode,
+  }) {
+    return Container(
+      width: 140,
+      margin: const EdgeInsets.only(right: 12),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: isDarkMode
+            ? const Color(0xFF1E1E1E)
+            : const Color(0xFFF5F5F5),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: Colors.white, size: 20),
-          const SizedBox(width: 5),
+          Icon(icon, color: primaryColor),
+          const SizedBox(height: 8),
           Text(
-            text,
-            style: const TextStyle(color: Colors.white),
+            label,
+            style: TextStyle(
+              fontSize: 13,
+              color: Colors.grey.shade600,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              color: isDarkMode ? Colors.white : Colors.black,
+            ),
           ),
         ],
       ),

@@ -7,6 +7,8 @@ import 'package:wanriteyo/services/recette_service.dart';
 import 'package:wanriteyo/screens/constants.dart';
 
 class AllCategories extends StatelessWidget {
+  AllCategories({super.key});
+
   final RecetteService _service = RecetteService();
 
   final Map<String, String> categoryImages = {
@@ -21,128 +23,197 @@ class AllCategories extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
-    bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
+    final bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
 
-    return FutureBuilder<List<Recette>>(
-      future: _service.chargerRecettes(),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        }
-
-        if (snapshot.hasError) {
-          return Scaffold(
-            body: Center(child: Text('Erreur : ${snapshot.error}')),
-          );
-        }
-
-        final recettes = snapshot.data ?? [];
-
-        // Extraire les catégories uniques
-        final categories = recettes.map((r) => r.categorie).toSet().toList();
-
-        return Scaffold(
-          appBar: AppBar(
-            iconTheme: IconThemeData(
-              color: isDarkMode ? Colors.white : Colors.black,
-            ),
-            backgroundColor: Colors.transparent,
-            elevation: 0,
+    return Scaffold(
+      backgroundColor: isDarkMode ? const Color(0xFF121212) : Colors.white,
+      appBar: AppBar(
+        elevation: 0,
+        backgroundColor: Colors.transparent,
+        iconTheme: IconThemeData(
+          color: isDarkMode ? Colors.white : Colors.black,
+        ),
+        title: Text(
+          "Catégories",
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w600,
+            color: isDarkMode ? Colors.white : primaryColor,
           ),
-          body: SafeArea(
-            child: Scrollbar(
-              child: Container(
-                margin: const EdgeInsets.symmetric(vertical: 10),
-                 padding: const EdgeInsets.fromLTRB(
-                0,
-                0,
-                0,
-                20, // 🔥 IMPORTANT : espace pour la navbar
-              ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      margin:
-                          const EdgeInsets.only(top: 10, left: 10, bottom: 10),
-                      child: Text(
-                        "Catégories",
-                        style: context.textTheme.displayLarge!.copyWith(
-                          fontSize: 30,
-                          color: isDarkMode ? Colors.white : primaryColor,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: GridView.builder(
-                        itemCount: categories.length,
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 4.0,
-                          mainAxisSpacing: 4.0,
-                        ),
-                        itemBuilder: (context, index) {
-                          final category = categories[index];
-                          final image = categoryImages[category] ??
-                              'assets/images/default.jpg';
+        ),
+      ),
+      body: FutureBuilder<List<Recette>>(
+        future: _service.chargerRecettes(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const _LoadingState();
+          }
 
-                          return GestureDetector(
-                            onTap: () {
-                              Get.toNamed(
-                                '/searchCategory',
-                                arguments: {
-                                  "type": "categorie",
-                                  "value": category,
-                                },
-                              );
-                            },
-                            child: Container(
-                              margin: const EdgeInsets.all(5),
-                              width: 200,
-                              child: Stack(
-                                children: [
-                                  Container(
-                                    width: 200,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(10),
-                                      image: DecorationImage(
-                                        colorFilter: ColorFilter.mode(
-                                            Colors.black38, BlendMode.darken),
-                                        fit: BoxFit.cover,
-                                        image: AssetImage(image),
-                                      ),
-                                    ),
-                                  ),
-                                  Center(
-                                    child: Text(
-                                      category.tr,
-                                      textAlign: TextAlign.center,
-                                      style: context.textTheme.displayLarge!
-                                          .copyWith(
-                                        fontSize: 24,
-                                        fontWeight: FontWeight.bold,
-                                        color: thirdColor,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
+          if (snapshot.hasError) {
+            return _ErrorState(
+              message: snapshot.error.toString(),
+            );
+          }
+
+          final recettes = snapshot.data ?? [];
+
+          final categories =
+              recettes.map((r) => r.categorie).toSet().toList();
+
+          if (categories.isEmpty) {
+            return const _EmptyState();
+          }
+
+          return GridView.builder(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
+            itemCount: categories.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 14,
+              mainAxisSpacing: 14,
+              childAspectRatio: 1,
+            ),
+            itemBuilder: (context, index) {
+              final category = categories[index];
+              final image = categoryImages[category] ??
+                  'assets/image/default.jpg';
+
+              return _CategoryCard(
+                category: category,
+                image: image,
+                isDarkMode: isDarkMode,
+                onTap: () {
+                  Get.toNamed(
+                    '/searchCategory',
+                    arguments: {
+                      "type": "categorie",
+                      "value": category,
+                    },
+                  );
+                },
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _CategoryCard extends StatelessWidget {
+  final String category;
+  final String image;
+  final bool isDarkMode;
+  final VoidCallback onTap;
+
+  const _CategoryCard({
+    required this.category,
+    required this.image,
+    required this.isDarkMode,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(18),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(
+              image,
+              fit: BoxFit.cover,
+            ),
+            Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.black.withOpacity(0.65),
+                    Colors.black.withOpacity(0.25),
                   ],
+                  begin: Alignment.bottomCenter,
+                  end: Alignment.topCenter,
                 ),
               ),
             ),
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(
+                  category.tr,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                    height: 1.2,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LoadingState extends StatelessWidget {
+  const _LoadingState();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Center(
+      child: CircularProgressIndicator(),
+    );
+  }
+}
+
+class _ErrorState extends StatelessWidget {
+  final String message;
+
+  const _ErrorState({required this.message});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Text(
+          "Une erreur est survenue\n$message",
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: Colors.red),
+        ),
+      ),
+    );
+  }
+}
+
+class _EmptyState extends StatelessWidget {
+  const _EmptyState();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: const [
+          Icon(
+            Icons.category_outlined,
+            size: 64,
+            color: Colors.grey,
           ),
-        );
-      },
+          SizedBox(height: 12),
+          Text(
+            "Aucune catégorie disponible",
+            style: TextStyle(color: Colors.grey),
+          ),
+        ],
+      ),
     );
   }
 }
