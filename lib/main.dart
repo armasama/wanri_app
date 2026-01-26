@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 import 'package:wanriteyo/config/theme_provider.dart';
 import 'package:wanriteyo/controllers/HomeController.dart';
 import 'package:wanriteyo/controllers/myTrans.dart';
-import 'package:wanriteyo/providers/favorite.dart';
 import 'package:wanriteyo/screens/about.dart';
 import 'package:wanriteyo/screens/allRecipes.dart';
 import 'package:wanriteyo/screens/constants.dart';
@@ -22,66 +21,17 @@ import 'package:wanriteyo/services/bindings.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-   await MobileAds.instance.initialize();
-  await GetStorage.init(); 
-  Get.put(HomeController(), permanent: true);
-
-
+  await MobileAds.instance.initialize();
+  await GetStorage.init();
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
-        ChangeNotifierProvider(create: (_) => FavoriteProvider()),
       ],
       child: MyApp(),
     ),
   );
 }
-
-final ThemeData myTheme = ThemeData(
-  fontFamily: 'Roboto',
-  textTheme: const TextTheme(
-    displayLarge: TextStyle(
-        fontSize: 24, fontWeight: FontWeight.bold, color: primaryColor),
-    displayMedium: TextStyle(
-        fontSize: 22, fontWeight: FontWeight.bold, color: primaryColor),
-    displaySmall: TextStyle(
-        fontSize: 18, fontWeight: FontWeight.bold, color: primaryColor),
-    headlineMedium: TextStyle(
-        fontSize: 18, fontWeight: FontWeight.bold, color: primaryColor),
-    titleMedium: TextStyle(
-        fontSize: 16, fontWeight: FontWeight.normal, color: primaryColor),
-    bodyLarge: TextStyle(
-        fontSize: 14, fontWeight: FontWeight.normal, color: primaryColor),
-    bodyMedium: TextStyle(
-        fontSize: 12, fontWeight: FontWeight.normal, color: primaryColor),
-    bodySmall: TextStyle(
-        fontSize: 10, fontWeight: FontWeight.normal, color: primaryColor),
-  ),
-  buttonTheme: const ButtonThemeData(
-    buttonColor: primaryColor,
-    textTheme: ButtonTextTheme.primary,
-  ),
-);
-
-final ThemeData myThemeDark = ThemeData(
-  brightness: Brightness.dark,
-  fontFamily: 'Roboto',
-  textTheme: const TextTheme(
-    displayLarge: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-    displayMedium: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-    displaySmall: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-    headlineMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-    titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.normal),
-    bodyLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.normal),
-    bodyMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.normal),
-    bodySmall: TextStyle(fontSize: 10, fontWeight: FontWeight.normal),
-  ),
-  buttonTheme: const ButtonThemeData(
-    buttonColor: Colors.blue,
-    textTheme: ButtonTextTheme.primary,
-  ),
-);
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -91,7 +41,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
     return GetMaterialApp(
-      title: 'WÂNRITÊYO FOOD APP',
+      title: 'WÂNRITÊYO RECIPES APP',
       theme: lightTheme(),
       darkTheme: darkTheme(),
       themeMode: themeProvider.themeMode,
@@ -137,12 +87,10 @@ class MyApp extends StatelessWidget {
           name: "/quickrecipes",
           page: () => QuickRecipesPage(),
         ),
-
- GetPage(
+        GetPage(
           name: "/about",
           page: () => AboutPage(),
         ),
-        
       ],
     );
   }
@@ -150,6 +98,7 @@ class MyApp extends StatelessWidget {
   ThemeData lightTheme() {
     return ThemeData(
       scaffoldBackgroundColor: Colors.white,
+      
       colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.green, brightness: Brightness.light),
       useMaterial3: true,
@@ -165,3 +114,48 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+
+// final ThemeData myTheme = ThemeData(
+//   fontFamily: 'Roboto',
+//   textTheme: const TextTheme(
+//     displayLarge: TextStyle(
+//         fontSize: 24, fontWeight: FontWeight.bold, color: primaryColor),
+//     displayMedium: TextStyle(
+//         fontSize: 22, fontWeight: FontWeight.bold, color: primaryColor),
+//     displaySmall: TextStyle(
+//         fontSize: 18, fontWeight: FontWeight.bold, color: primaryColor),
+//     headlineMedium: TextStyle(
+//         fontSize: 18, fontWeight: FontWeight.bold, color: primaryColor),
+//     titleMedium: TextStyle(
+//         fontSize: 16, fontWeight: FontWeight.normal, color: primaryColor),
+//     bodyLarge: TextStyle(
+//         fontSize: 14, fontWeight: FontWeight.normal, color: primaryColor),
+//     bodyMedium: TextStyle(
+//         fontSize: 12, fontWeight: FontWeight.normal, color: primaryColor),
+//     bodySmall: TextStyle(
+//         fontSize: 10, fontWeight: FontWeight.normal, color: primaryColor),
+//   ),
+//   buttonTheme: const ButtonThemeData(
+//     buttonColor: primaryColor,
+//     textTheme: ButtonTextTheme.primary,
+//   ),
+// );
+
+// final ThemeData myThemeDark = ThemeData(
+//   brightness: Brightness.dark,
+//   fontFamily: 'Roboto',
+//   textTheme: const TextTheme(
+//     displayLarge: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+//     displayMedium: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+//     displaySmall: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+//     headlineMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+//     titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.normal),
+//     bodyLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.normal),
+//     bodyMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.normal),
+//     bodySmall: TextStyle(fontSize: 10, fontWeight: FontWeight.normal),
+//   ),
+//   buttonTheme: const ButtonThemeData(
+//     buttonColor: Colors.blue,
+//     textTheme: ButtonTextTheme.primary,
+//   ),
+// );

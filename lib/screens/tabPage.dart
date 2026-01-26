@@ -1,9 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:wanriteyo/config/theme_provider.dart';
-import 'package:wanriteyo/providers/favorite.dart';
+import 'package:wanriteyo/controllers/HomeController.dart';
 import 'package:wanriteyo/screens/constants.dart';
 import 'package:wanriteyo/screens/homepage.dart';
 import 'package:wanriteyo/screens/favoritepage.dart';
@@ -14,6 +16,7 @@ class TabPages extends StatelessWidget {
 
   final PersistentTabController _controller =
       PersistentTabController(initialIndex: 0);
+  final HomeController homeController = Get.find<HomeController>();
 
   @override
   Widget build(BuildContext context) {
@@ -21,8 +24,7 @@ class TabPages extends StatelessWidget {
     final bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
 
     return Scaffold(
-      backgroundColor:
-          isDarkMode ? const Color(0xFF121212) : Colors.white,
+      backgroundColor: isDarkMode ? const Color(0xFF121212) : Colors.white,
       body: SafeArea(
         child: Stack(
           children: [
@@ -56,8 +58,7 @@ class TabPages extends StatelessWidget {
                   duration: Duration(milliseconds: 250),
                   curve: Curves.easeOut,
                 ),
-                screenTransitionAnimation:
-                    ScreenTransitionAnimationSettings(
+                screenTransitionAnimation: ScreenTransitionAnimationSettings(
                   animateTabTransition: true,
                   duration: Duration(milliseconds: 250),
                   curve: Curves.easeOutCubic,
@@ -83,7 +84,7 @@ class TabPages extends StatelessWidget {
 
   /// 🔹 SCREENS
   List<Widget> _screens() {
-    return  [
+    return [
       HomePage(),
       FavoritePage(),
       SettingsPage(),
@@ -97,59 +98,58 @@ class TabPages extends StatelessWidget {
       PersistentBottomNavBarItem(
         icon: const Icon(CupertinoIcons.house_fill),
         activeColorPrimary: primaryColor,
-        inactiveColorPrimary:
-            isDarkMode ? Colors.grey.shade500 : Colors.grey,
+        inactiveColorPrimary: isDarkMode ? Colors.grey.shade500 : Colors.grey,
       ),
 
       /// ❤️ FAVORIS AVEC BADGE
       PersistentBottomNavBarItem(
-        icon: Consumer<FavoriteProvider>(
-          builder: (_, fav, __) {
-            return Stack(
-              clipBehavior: Clip.none,
-              children: [
-                
-                const Icon(Icons.favorite_rounded,size: 36),
-                if (fav.count > 0)
-                  Positioned(
-                    top: -6,
-                    right: -8,
-                    child: Container(
-                      padding: const EdgeInsets.all(4),
-                      constraints: const BoxConstraints(
-                        minWidth: 18,
-                        minHeight: 18,
-                      ),
-                      decoration: const BoxDecoration(
-                        color: Colors.red,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Text(
-                        fav.count.toString(),
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                        ),
+        icon: Obx(() {
+          final int count = homeController.myFavorites.length;
+
+          return Stack(
+            clipBehavior: Clip.none,
+            children: [
+              const Icon(
+                Icons.favorite_rounded,
+                size: 46,
+              ),
+              if (count > 0)
+                Positioned(
+                  top: -1,
+                  right: -6,
+                  child: Container(
+                    padding: const EdgeInsets.all(4),
+                    constraints: const BoxConstraints(
+                      minWidth: 18,
+                      minHeight: 18,
+                    ),
+                    decoration: const BoxDecoration(
+                      color: Colors.red,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Text(
+                      count.toString(),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
-              ],
-            );
-          },
-        ),
+                ),
+            ],
+          );
+        }),
         activeColorPrimary: primaryColor,
-        inactiveColorPrimary:
-            isDarkMode ? Colors.grey.shade500 : Colors.grey,
+        inactiveColorPrimary: isDarkMode ? Colors.grey.shade500 : Colors.grey,
       ),
 
       /// ⚙️ SETTINGS
       PersistentBottomNavBarItem(
         icon: const Icon(Icons.settings_rounded),
         activeColorPrimary: primaryColor,
-        inactiveColorPrimary:
-            isDarkMode ? Colors.grey.shade500 : Colors.grey,
+        inactiveColorPrimary: isDarkMode ? Colors.grey.shade500 : Colors.grey,
       ),
     ];
   }
@@ -199,9 +199,7 @@ class _FloatingHeader extends StatelessWidget {
           Row(
             children: [
               Icon(
-                isDarkMode
-                    ? Icons.dark_mode_rounded
-                    : Icons.light_mode_rounded,
+                isDarkMode ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
                 color: isDarkMode ? Colors.amber : Colors.black,
               ),
               Switch(

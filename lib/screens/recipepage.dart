@@ -33,10 +33,9 @@ class RecipePage extends StatelessWidget {
                 title: Text(
                   recette.titre.tr,
                   style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                    color: isDarkMode ? Colors.white : primaryColor
-                  ),
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600,
+                      color: isDarkMode ? Colors.white : primaryColor),
                 ),
                 background: Stack(
                   fit: StackFit.expand,
@@ -61,25 +60,30 @@ class RecipePage extends StatelessWidget {
                       top: 20,
                       right: 16,
                       child: Obx(() {
-                       final bool isFavorite = _homeController.isFavorite(recette);
-
+                        final isFavorite = _homeController.isFavorite(recette);
 
                         return Container(
                           decoration: BoxDecoration(
                             color: Colors.white,
                             shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.15),
+                                blurRadius: 6,
+                                offset: Offset(0, 3),
+                              ),
+                            ],
                           ),
                           child: IconButton(
                             icon: Icon(
                               isFavorite
                                   ? Icons.favorite
                                   : Icons.favorite_border,
-                              color: isFavorite
-                                  ? secondaryColor
-                                  : Colors.black,
+                              color: isFavorite ? secondaryColor : Colors.black,
                             ),
+                            iconSize: 26,
                             onPressed: () {
-                              _homeController.toggleFavorite(context, recette);
+                              _homeController.toggleFavorite(recette);
                             },
                           ),
                         );
@@ -194,9 +198,8 @@ class RecipePage extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 15.5,
                                   height: 1.6,
-                                  color: isDarkMode
-                                      ? Colors.white
-                                      : Colors.black,
+                                  color:
+                                      isDarkMode ? Colors.white : Colors.black,
                                 ),
                               ),
                             ),
@@ -244,13 +247,11 @@ class RecipePage extends StatelessWidget {
     required bool isDarkMode,
   }) {
     return Container(
-      width: 140,
+      width: 100,
       margin: const EdgeInsets.only(right: 12),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: isDarkMode
-            ? const Color(0xFF1E1E1E)
-            : const Color(0xFFF5F5F5),
+        color: isDarkMode ? const Color(0xFF1E1E1E) : const Color(0xFFF5F5F5),
         borderRadius: BorderRadius.circular(18),
       ),
       child: Column(

@@ -1,0 +1,134 @@
+ import 'package:get/get_rx/src/rx_types/rx_types.dart';
+
+RxList Categories = [
+    {
+      'name': "arabic",
+      "image-url":
+          "https://media.istockphoto.com/id/1175505781/photo/arabic-and-middle-eastern-dinner-table-hummus-tabbouleh-salad-fattoush-salad-pita-meat-kebab.webp?b=1&s=170667a&w=0&k=20&c=jJcxIb1PSbQ6pH3RjQVd4luCe4ixYqRM9HSriJfWaZc="
+    },
+    {
+      'name': "german",
+      "image-url":
+          "https://blog.wego.com/wp-content/uploads/Schnitzel_qfryve.jpg"
+    },
+    {
+      'name': "burgers",
+      "image-url":
+          "https://www.tastingtable.com/img/gallery/what-makes-restaurant-burgers-taste-different-from-homemade-burgers-upgrade/l-intro-1662064407.jpg"
+    },
+    {
+      'name': "pizza",
+      "image-url":
+          "https://hips.hearstapps.com/hmg-prod/images/classic-cheese-pizza-recipe-2-64429a0cb408b.jpg?crop=0.6666666666666667xw:1xh;center,top&resize=1200:*"
+    },
+    {
+      'name': "sandwich",
+      "image-url":
+          "https://food-images.files.bbci.co.uk/food/recipes/tiktok_breakfast_42301_16x9.jpg"
+    },
+    {
+      'name': "indian",
+      "image-url":
+          "https://sandinmysuitcase.com/wp-content/uploads/2021/01/Popular-Indian-Food-Dishes.jpg.webp"
+    },
+    {
+      'name': "Turkish",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "american",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "asian",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "british",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "central europe",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "chinese",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "eastern europe",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "french",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "greek",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "italian",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "japanese",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "korean",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "kosher",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "mediterranean",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "mexican",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "middle eastern",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "nordic",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "south american",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "south east asian",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+    {
+      'name': "world",
+      "image-url":
+          "https://www.bodrumnyc.com/hubfs/Imported_Blog_Media/Turkish-Food.jpg"
+    },
+  ].obs;

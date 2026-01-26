@@ -42,22 +42,23 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _homeController.textEditingController.clear();
     WidgetsBinding.instance.addObserver(this); // Ajout de l'observateur
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      _appFullyStarted = true;
       _checkInternetAndPrompt();
-    });
-    _checkInternetConnection();
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _checkInternetAndPrompt();
+      
+   
     });
     // _checkFirstTime();
     //_startInactivityTimer(); // Démarre le timer à l'initialisation
     // _checkForUpdates();
     _checkInternetConnection();
 
-    // Copie + randomisation UNE SEULE FOIS
-    _randomRecettes = List<Recette>.from(_filtrees);
-    _randomRecettes.shuffle();
+
+    
   }
+
+bool _appFullyStarted = false;
+bool _dataLoaded = false;
+
 
   // ignore: unused_field
   AppUpdateInfo? _updateInfo;
@@ -93,43 +94,89 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
 // Affiche un dialogue pour demander à l'utilisateur d'activer Internet
-  void _showInternetDialog() {
-    showDialog(
-      context: context,
-      builder: (con) => AlertDialog(
-        title: const Text("Connexion Internet désactivée"),
-        content: const Text(
-          "Pour vérifier les mises à jour, il est recommandé d'activer votre connexion Internet. Voulez-vous l'activer ?",
-        ),
-        actions: [
-          TextButton(
-            child: const Text("Ignorer"),
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-          ),
-          TextButton(
-            child: const Text("Activer"),
-            onPressed: () async {
-              Navigator.of(context).pop();
-              // AppSettings.openAppSettings();
-              AppSettings.openAppSettings(type: AppSettingsType.wifi);
+  // void _showInternetDialog() {
+  //   showDialog(
+  //     context: context,
+  //     builder: (con) => AlertDialog(
+  //       title: const Text("Connexion Internet désactivée"),
+  //       content: const Text(
+  //         "Pour vérifier les mises à jour, il est recommandé d'activer votre connexion Internet. Voulez-vous l'activer ?",
+  //       ),
+  //       actions: [
+  //         TextButton(
+  //           child: const Text("Ignorer"),
+  //           onPressed: () {
+  //            Navigator.of(con, rootNavigator: true).pop();
+             
+  //           },
+  //         ),
+  //         TextButton(
+  //           child: const Text("Activer"),
+  //           onPressed: () async {
+  //             Navigator.of(con, rootNavigator: true).pop();
+  //             // AppSettings.openAppSettings();
+  //             AppSettings.openAppSettings(type: AppSettingsType.wifi);
 
-              //  _openWiFiSettings();
-            },
-          ),
-        ],
+  //             //  _openWiFiSettings();
+  //           },
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
+
+bool _dialogShown = false;
+
+  void _showInternetDialog() {
+  if (!mounted) return;
+  if (_dialogShown) return;
+
+  _dialogShown = true;
+
+  showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (con) => AlertDialog(
+      title: const Text("Connexion Internet désactivée"),
+      content: const Text(
+        "Pour vérifier les mises à jour, il est recommandé d'activer votre connexion Internet.",
       ),
-    );
-  }
+      actions: [
+        TextButton(
+          onPressed: () {
+            _dialogShown = false;
+            Navigator.of(con).pop();
+          },
+          child: const Text("Ignorer"),
+        ),
+        TextButton(
+          onPressed: () {
+            _dialogShown = false;
+            Navigator.of(con).pop();
+            AppSettings.openAppSettings(type: AppSettingsType.wifi);
+          },
+          child: const Text("Activer"),
+        ),
+      ],
+    ),
+  );
+}
+
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
+    if (state == AppLifecycleState.resumed && _appFullyStarted) {
       // Lorsque l'application revient au premier plan
       _checkInternetAndPrompt(); // Relance la vérification
     }
   }
+
+  @override
+void dispose() {
+  WidgetsBinding.instance.removeObserver(this);
+  super.dispose();
+}
+
 
   // Méthode pour vérifier les mises à jour
   Future<void> _checkForUpdates() async {
@@ -175,6 +222,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       _recettes = recettes;
       _filtrees = recettes;
       _randomRecettes = List<Recette>.from(_filtrees)..shuffle();
+       _dataLoaded = true;
     });
   }
 
@@ -230,7 +278,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                             ),
                           ],
                         ),
-                        Lottie.asset('assets/json/wondering_woman.json',
+                        Lottie.asset('assets/json/chef.json',
                             height: 80),
                       ],
                     ),
@@ -439,6 +487,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                       ColorFilter.mode(Colors.black38, BlendMode.darken),
                   fit: BoxFit.cover,
                   image: AssetImage(image),
+                   onError: (_, __) {},
                 ),
               ),
               child: Center(
@@ -461,7 +510,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
 
   Widget MyListView() {
-    if (_randomRecettes.isEmpty) {
+    if (!_dataLoaded) {
       return const SizedBox(
         height: 200,
         child: Center(child: CircularProgressIndicator()),
@@ -488,6 +537,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 borderRadius: BorderRadius.circular(15),
                 image: DecorationImage(
                   fit: BoxFit.cover,
+                   onError: (_, __) {},
                   image: AssetImage(recette.image),
                   colorFilter: ColorFilter.mode(
                     Colors.black.withOpacity(0.5),
@@ -609,6 +659,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                       borderRadius: BorderRadius.circular(15),
                       image: DecorationImage(
                         fit: BoxFit.cover,
+                         onError: (_, __) {},
                         image: AssetImage(recette.image),
                         colorFilter: ColorFilter.mode(
                           Colors.black.withOpacity(0.5),

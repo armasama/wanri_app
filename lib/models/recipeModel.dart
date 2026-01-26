@@ -29,7 +29,7 @@ class Recette {
   final List<Ingredient> ingredients;
   final List<String> etapes;
   final String tempsPreparation;
-   final String tempsCuisson;
+  final String tempsCuisson;
   final String image;
 
   Recette({

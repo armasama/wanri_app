@@ -4,7 +4,7 @@ import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:wanriteyo/controllers/HomeController.dart';
 import 'package:wanriteyo/config/theme_provider.dart';
-
+import 'package:wanriteyo/models/recipeModel.dart';
 
 class FavoritePage extends StatelessWidget {
   FavoritePage({super.key});
@@ -18,17 +18,21 @@ class FavoritePage extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: isDarkMode ? const Color(0xFF121212) : Colors.white,
-     
       body: Obx(() {
         if (controller.myFavorites.isEmpty) {
           return const _EmptyFavoritesState();
         }
+  if (!controller.favoritesLoaded.value) {
+    return const Center(child: CircularProgressIndicator());
+  }
 
         return GridView.builder(
-          padding: const EdgeInsets.fromLTRB( 10,
-           80,
+          padding: const EdgeInsets.fromLTRB(
             10,
-          100,),
+            80,
+            10,
+            100,
+          ),
           itemCount: controller.myFavorites.length,
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
@@ -56,7 +60,7 @@ class FavoritePage extends StatelessWidget {
 }
 
 class _FavoriteCard extends StatelessWidget {
-  final dynamic recette;
+  final Recette recette;
   final VoidCallback onTap;
 
   const _FavoriteCard({
@@ -76,6 +80,10 @@ class _FavoriteCard extends StatelessWidget {
             Image.asset(
               recette.image,
               fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => Container(
+                color: Colors.grey.shade300,
+                child: const Icon(Icons.image_not_supported),
+              ),
             ),
             Container(
               decoration: BoxDecoration(

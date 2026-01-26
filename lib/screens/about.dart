@@ -44,12 +44,12 @@ class AboutPage extends StatelessWidget {
                   "Une application dédiée aux recettes béninoises traditionnelles et modernes.",
               isDarkMode: isDarkMode,
             ),
-            _infoCard(
-              icon: Icons.flag,
-              title: "Origine",
-              subtitle: "Made with ❤️ au Bénin",
-              isDarkMode: isDarkMode,
-            ),
+            // _infoCard(
+            //   icon: Icons.flag,
+            //   title: "Origine",
+            //   subtitle: "Made with ❤️ au Bénin",
+            //   isDarkMode: isDarkMode,
+            // ),
             // _infoCard(
             //   icon: Icons.code,
             //   title: "Développement",
@@ -98,7 +98,7 @@ class AboutPage extends StatelessWidget {
               title: "Politique de confidentialité",
               subtitle: "Lire nos conditions",
               onTap: () async {
-              final hasInternet = await NetworkUtils.hasInternet();
+                final hasInternet = await NetworkUtils.hasInternet();
 
                 if (!hasInternet) {
                   Get.snackbar(
@@ -124,9 +124,8 @@ class AboutPage extends StatelessWidget {
               child: Text(
                 "© 2025 WÂNRITÊYO",
                 style: TextStyle(
-                  color: isDarkMode
-                      ? Colors.grey.shade500
-                      : Colors.grey.shade700,
+                  color:
+                      isDarkMode ? Colors.grey.shade500 : Colors.grey.shade700,
                 ),
               ),
             ),
@@ -143,15 +142,16 @@ class AboutPage extends StatelessWidget {
         Container(
           width: 90,
           height: 90,
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
             color: primaryColor,
-            borderRadius: BorderRadius.circular(22),
           ),
-          child: Image.asset(
-                    'assets/lo.png',
-                    width: 150,
-                    height: 180,
-                  ),
+          child: ClipOval(
+            child: Image.asset(
+              'assets/lo.png',
+              fit: BoxFit.cover,
+            ),
+          ),
         ),
         const SizedBox(height: 12),
         Text(
@@ -167,8 +167,7 @@ class AboutPage extends StatelessWidget {
           "Recettes béninoises authentiques",
           style: TextStyle(
             fontSize: 15,
-            color:
-                isDarkMode ? Colors.grey.shade400 : Colors.grey.shade700,
+            color: isDarkMode ? Colors.grey.shade400 : Colors.grey.shade700,
           ),
         ),
       ],
@@ -176,120 +175,32 @@ class AboutPage extends StatelessWidget {
   }
 
   // 🔹 Card info
-Widget _infoCard({
-  required IconData icon,
-  required String title,
-  required String subtitle,
-  required bool isDarkMode,
-}) {
-  return Container(
-    margin: const EdgeInsets.only(bottom: 14),
-    padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(
-      color: isDarkMode
-          ? const Color(0xFF1E1E1E)
-          : Colors.white,
-      borderRadius: BorderRadius.circular(18),
-      boxShadow: [
-        BoxShadow(
-          color: Colors.black.withOpacity(isDarkMode ? 0.2 : 0.08),
-          blurRadius: 12,
-          offset: const Offset(0, 6),
-        ),
-      ],
-    ),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            color: primaryColor.withOpacity(0.12),
-            shape: BoxShape.circle,
-          ),
-          child: Icon(
-            icon,
-            color: primaryColor,
-            size: 22,
-          ),
-        ),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  height: 1.3,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                subtitle,
-                style: TextStyle(
-                  fontSize: 14,
-                  height: 1.4,
-                  color: isDarkMode
-                      ? Colors.grey.shade400
-                      : Colors.grey.shade700,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-
-  // 🔹 Titre section
-  Widget _sectionTitle(String title, bool isDarkMode) {
-    return Text(
-      title,
-      style: TextStyle(
-        fontSize: 18,
-        fontWeight: FontWeight.bold,
-        color: isDarkMode ? Colors.white : primaryColor,
-      ),
-    );
-  }
-
-  // 🔹 Boutons cliquables
-  Widget _actionTile({
-  required IconData icon,
-  required String title,
-  required String subtitle,
-  required VoidCallback onTap,
-  required bool isDarkMode,
-}) {
-  return GestureDetector(
-    onTap: onTap,
-    child: Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+  Widget _infoCard({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required bool isDarkMode,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDarkMode
-            ? const Color(0xFF1E1E1E)
-            : Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: isDarkMode ? const Color(0xFF1E1E1E) : Colors.white,
+        borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(isDarkMode ? 0.2 : 0.06),
-            blurRadius: 10,
-            offset: const Offset(0, 5),
+            color: Colors.black.withOpacity(isDarkMode ? 0.2 : 0.08),
+            blurRadius: 12,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 42,
-            height: 42,
+            width: 44,
+            height: 44,
             decoration: BoxDecoration(
               color: primaryColor.withOpacity(0.12),
               shape: BoxShape.circle,
@@ -308,32 +219,114 @@ Widget _infoCard({
                 Text(
                   title,
                   style: const TextStyle(
-                    fontSize: 15,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
+                    height: 1.3,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 6),
                 Text(
                   subtitle,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 14,
+                    height: 1.4,
                     color: isDarkMode
                         ? Colors.grey.shade400
-                        : Colors.grey.shade600,
+                        : Colors.grey.shade700,
                   ),
                 ),
               ],
             ),
           ),
-          const Icon(
-            Icons.chevron_right_rounded,
-            color: Colors.grey,
-            size: 22,
-          ),
         ],
       ),
-    ),
-  );
-}
+    );
+  }
 
+  // 🔹 Titre section
+  Widget _sectionTitle(String title, bool isDarkMode) {
+    return Text(
+      title,
+      style: TextStyle(
+        fontSize: 18,
+        fontWeight: FontWeight.bold,
+        color: isDarkMode ? Colors.white : primaryColor,
+      ),
+    );
+  }
+
+  // 🔹 Boutons cliquables
+  Widget _actionTile({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+    required bool isDarkMode,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        decoration: BoxDecoration(
+          color: isDarkMode ? const Color(0xFF1E1E1E) : Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(isDarkMode ? 0.2 : 0.06),
+              blurRadius: 10,
+              offset: const Offset(0, 5),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                color: primaryColor.withOpacity(0.12),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                icon,
+                color: primaryColor,
+                size: 22,
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: isDarkMode
+                          ? Colors.grey.shade400
+                          : Colors.grey.shade600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(
+              Icons.chevron_right_rounded,
+              color: Colors.grey,
+              size: 22,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
