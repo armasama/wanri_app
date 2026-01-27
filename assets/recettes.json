@@ -67,7 +67,7 @@
     ],
     "temps_preparation": "40 min",
     "temps_cuisson": "20 min",
-    "image": "assets/image/moyo.jpg"
+    "image": "assets/image/moyo.png"
   },
   {
     "id": 2,
@@ -106,7 +106,7 @@
     ],
     "temps_preparation": "10 min",
     "temps_cuisson": "20 min",
-    "image": "assets/image/tale.jpg"
+    "image": "assets/image/tale.png"
   },
   {
     "id": 3,
@@ -179,7 +179,7 @@
     ],
     "temps_preparation": "20 min",
     "temps_cuisson": "30 min",
-    "image": "assets/image/amiwo.jpg"
+    "image": "assets/image/amiwo.png"
   },
   {
     "id": 4,
@@ -223,7 +223,7 @@
     ],
     "temps_preparation": "15 min",
     "temps_cuisson": "40 min",
-    "image": "assets/image/watche.jpg"
+    "image": "assets/image/watche.png"
   },
   {
     "id": 5,
@@ -265,7 +265,7 @@
     ],
     "temps_preparation": "20 min",
     "temps_cuisson": "45 min",
-    "image": "assets/image/toubani.jpg"
+    "image": "assets/image/toubani.png"
   },
   {
     "id": 6,
@@ -301,7 +301,7 @@
     ],
     "temps_preparation": "10 min",
     "temps_cuisson": "0 min",
-    "image": "assets/image/degue.jpg"
+    "image": "assets/image/degue.png"
   },
   {
     "id": 7,
@@ -407,7 +407,7 @@
     ],
     "temps_preparation": "15 min",
     "temps_cuisson": "25 min",
-    "image": "assets/image/wassa.jpg"
+    "image": "assets/image/wassa.png"
   },
  {
   "id": 10,
@@ -424,7 +424,7 @@
     },
     {
       "nom": "Levure boulangère sèche",
-      "quantite": "1 sachet (environ 11 g)"
+      "quantite": "1 sachet (11 g)"
     },
     {
       "nom": "Eau tiède",
@@ -500,7 +500,7 @@
     ],
     "temps_preparation": "8 min",
     "temps_cuisson": "0 min",
-    "image": "assets/image/omelette.jpg"
+    "image": "assets/image/ome.png"
   },
   {
     "id": 12,
@@ -560,29 +560,30 @@
   ],
   "temps_preparation": "5 min",
   "temps_cuisson": "3 min",
-  "image": "assets/image/moyo.jpg"
+  "image": "assets/image/piment.png"
 },
 {
   "id": 14,
-  "titre": "Aloko",
-  "categorie": "Snacks",
+  "titre": "Akassa",
+  "categorie": "Plat principal",
   "ingredients": [
-    { "nom": "Bananes plantain mûres", "quantite": "4 à 5" },
-    { "nom": "Huile pour friture", "quantite": "quantité suffisante" },
-    { "nom": "Sel", "quantite": "1 petite pincée (facultatif)" }
+    { "nom": "Maïs fermenté (pâte ou farine)", "quantite": "500 g" },
+    { "nom": "Eau", "quantite": "1 à 1,2 litre" },
+    { "nom": "Sel", "quantite": "1 pincée (facultatif)" }
   ],
   "etapes": [
-    "Épluchez les bananes plantain et coupez-les en rondelles ou en lamelles selon votre préférence.",
-    "Faites chauffer l’huile dans une poêle ou une friteuse à feu moyen.",
-    "Plongez les morceaux de banane dans l’huile chaude.",
-    "Faites-les frire jusqu’à ce qu’ils soient bien dorés.",
-    "Retirez les aloko avec une écumoire et déposez-les sur du papier absorbant.",
-    "Servez chaud, nature ou accompagné de piment."
+    "Diluez la pâte ou la farine de maïs fermenté dans un peu d’eau froide jusqu’à obtenir un mélange lisse sans grumeaux.",
+    "Portez le reste de l’eau à ébullition dans une marmite.",
+    "Versez progressivement le mélange de maïs dilué dans l’eau bouillante en remuant constamment.",
+    "Continuez à remuer jusqu’à ce que la préparation épaississe et prenne une texture lisse et élastique.",
+    "Laissez cuire à feu doux pendant quelques minutes en remuant pour éviter que ça colle.",
+    "Retirez du feu et servez chaud, accompagné de sauce (moyo, dja, sauce tomate, poisson ou viande)."
   ],
-  "temps_preparation": "5 min",
-  "temps_cuisson": "10 min",
-  "image": "assets/image/aloko.jpg"
+  "temps_preparation": "10 min",
+  "temps_cuisson": "15 min",
+  "image": "assets/image/akasa.png"
 },
+
 {
   "id": 15,
   "titre": "Gari Yiyan (Gari Foto)",
@@ -595,7 +596,7 @@
     { "nom": "Œufs", "quantite": "2" },
     { "nom": "Piment en poudre ou frais", "quantite": "selon le goût" },
     { "nom": "Sel et cube de bouillon", "quantite": "1 pincée" },
-    { "nom": "Eau tiède", "quantite": "quelques gouttes pour humidifier" }
+    { "nom": "Eau tiède", "quantite": "quelques gouttes" }
   ],
   "etapes": [
     "Mettez le gari dans un bol et humidifiez-le légèrement avec un peu d'eau tiède pour qu'il ramollisse sans devenir une pâte.",
@@ -609,7 +610,7 @@
   ],
   "temps_preparation": "10 min",
   "temps_cuisson": "5 min",
-  "image": "assets/image/gy.jpg"
+  "image": "assets/image/gy.png"
 },
 
 {
@@ -635,7 +636,7 @@
     },
     {
       "nom": "Eau",
-      "quantite": "pour le mixage (environ 100 ml)"
+      "quantite": "100 ml(pour mixage)"
     },
     {
       "nom": "Huile de friture",
@@ -658,7 +659,7 @@
   ],
   "temps_preparation": "45 min",
   "temps_cuisson": "20 min",
-  "image": "assets/image/ata.jpg"
+  "image": "assets/image/ata.png"
 },
 
 {
@@ -707,7 +708,7 @@
   ],
   "temps_preparation": "20 min",
   "temps_cuisson": "20 min",
-  "image": "assets/image/massa.jpg"
+  "image": "assets/image/massa.png"
 },
 {
   "id": 18,
@@ -762,7 +763,7 @@
   ],
   "temps_preparation": "20 min",
   "temps_cuisson": "1 h 15 min",
-  "image": "assets/image/dja.jpg"
+  "image": "assets/image/dja.png"
 },
 {
   "id": 19,
@@ -863,7 +864,7 @@
   ],
   "temps_preparation": "25 min",
   "temps_cuisson": "40 min",
-  "image": "assets/image/dakouin.jpg"
+  "image": "assets/image/dakouin.png"
 }
 
 ]

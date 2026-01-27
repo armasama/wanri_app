@@ -454,7 +454,7 @@ void dispose() {
       'Sauce': 'assets/image/sau.jpg',
       'Dessert': 'assets/image/des.jpg',
       'Entrée': 'assets/image/entree.jpg',
-      'Snacks': 'assets/image/tale.jpg',
+      'Snacks': 'assets/image/tale.png',
     };
 
     return Container(

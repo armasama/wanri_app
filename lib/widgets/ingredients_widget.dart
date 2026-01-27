@@ -51,23 +51,22 @@ Widget ingredientsGridView({
                 ),
               ),
 
-              const SizedBox(height: 6),
+              const SizedBox(height: 2),
 
               // 🔹 Nom (contrôlé)
-             Expanded(
-  child: AutoSizeText(
-    ingredient.nom,
-    maxLines: 3,           // 🔥 plus de lignes
-    minFontSize: 10,       // 🔥 taille minimale
-    overflow: TextOverflow.ellipsis,
-    style: TextStyle(
-      fontSize: 14,
-      fontWeight: FontWeight.w600,
-      color: isDarkMode ? Colors.white : Colors.black,
-    ),
-  ),
-),
-
+              Expanded(
+                child: AutoSizeText(
+                  ingredient.nom,
+                  maxLines: 3, // 🔥 plus de lignes
+                  minFontSize: 8, // 🔥 taille minimale
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: isDarkMode ? Colors.white : Colors.black,
+                  ),
+                ),
+              ),
 
               const SizedBox(height: 4),
 
@@ -78,9 +77,8 @@ Widget ingredientsGridView({
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 12,
-                  color: isDarkMode
-                      ? Colors.grey.shade400
-                      : Colors.grey.shade700,
+                  color:
+                      isDarkMode ? Colors.grey.shade400 : Colors.grey.shade700,
                 ),
               ),
             ],

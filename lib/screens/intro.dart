@@ -15,12 +15,24 @@ class IntroView extends StatefulWidget {
 }
 
 class _IntroViewState extends State<IntroView> {
+  @override
+  void initState() {
+    super.initState();
+
+    // Préchargement du Lottie
+    Future.microtask(() {
+      precacheImage(
+        AssetImage('assets/json/chef.json'),
+        context,
+      );
+    });
+  }
+
   List<PageViewModel> getPages() {
     return [
       PageViewModel(
-        title: "Bienvenu sur WÂNRITÊYO",
-        body:
-            "Explorez le top des recettes savoureuses made in BENIN",
+        title: "Bienvenue sur WÂNRITÊYO",
+        body: "Explorez le top des recettes savoureuses made in BENIN",
         image: Center(
           child: //lotie
               Lottie.asset('assets/json/recipe_book.json'),
@@ -41,7 +53,7 @@ class _IntroViewState extends State<IntroView> {
       PageViewModel(
         title: "Personnalisation",
         body:
-            "Personnalisez vos recherches avec des filtres par categorie, ingredient ou recette.",
+            "Personnalisez vos recherches avec des filtres par catégorie, ingredient ou recette.",
         image: Center(
           child: Lottie.asset('assets/json/wondering_woman.json'),
         ),
@@ -74,6 +86,7 @@ class _IntroViewState extends State<IntroView> {
         image: Center(
           child: Lottie.asset(
             'assets/json/chef.json',
+            frameRate: FrameRate.max,
           ),
         ),
         decoration: const PageDecoration(
@@ -94,10 +107,10 @@ class _IntroViewState extends State<IntroView> {
 
   @override
   Widget build(BuildContext context) {
-     final themeProvider = Provider.of<ThemeProvider>(context);
+    final themeProvider = Provider.of<ThemeProvider>(context);
     bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
     return SafeArea(
-        bottom: true,
+      bottom: true,
       child: IntroductionScreen(
         pages: getPages(),
         onDone: () async {
@@ -108,19 +121,19 @@ class _IntroViewState extends State<IntroView> {
               .pushReplacement(MaterialPageRoute(builder: (_) => TabPages()));
         },
         showSkipButton: true,
-        skip:  Text(
+        skip: Text(
           'Passer',
           style: TextStyle(
-            color: isDarkMode ? Colors.white: fourthColor,
+            color: isDarkMode ? Colors.white : fourthColor,
           ),
         ),
-        next:  Icon(
+        next: Icon(
           Icons.arrow_forward,
-          color:isDarkMode ? Colors.white: fourthColor,
+          color: isDarkMode ? Colors.white : fourthColor,
         ),
-        done:  Icon(
+        done: Icon(
           Icons.arrow_forward,
-          color: isDarkMode ? Colors.white: fourthColor,
+          color: isDarkMode ? Colors.white : fourthColor,
         ),
         dotsDecorator: const DotsDecorator(
           size: Size(10.0, 10.0),
