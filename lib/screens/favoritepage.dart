@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:wanriteyo/controllers/HomeController.dart';
-import 'package:wanriteyo/config/theme_provider.dart';
+import 'package:wanriteyo/providers/theme_provider.dart';
 import 'package:wanriteyo/models/recipeModel.dart';
 
 class FavoritePage extends StatelessWidget {
@@ -22,9 +22,9 @@ class FavoritePage extends StatelessWidget {
         if (controller.myFavorites.isEmpty) {
           return const _EmptyFavoritesState();
         }
-  if (!controller.favoritesLoaded.value) {
-    return const Center(child: CircularProgressIndicator());
-  }
+        if (!controller.favoritesLoaded.value) {
+          return const Center(child: CircularProgressIndicator());
+        }
 
         return GridView.builder(
           padding: const EdgeInsets.fromLTRB(

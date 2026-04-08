@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:provider/provider.dart';
-import 'package:wanriteyo/config/theme_provider.dart';
+import 'package:wanriteyo/providers/theme_provider.dart';
 import 'package:wanriteyo/controllers/HomeController.dart';
 import 'package:wanriteyo/screens/constants.dart';
 import 'package:wanriteyo/screens/homepage.dart';

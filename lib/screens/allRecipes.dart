@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:wanriteyo/models/recipeModel.dart';
-import 'package:wanriteyo/config/theme_provider.dart';
+import 'package:wanriteyo/providers/theme_provider.dart';
 import 'package:wanriteyo/screens/constants.dart';
 
 class AllRecipesPage extends StatelessWidget {

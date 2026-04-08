@@ -7,6 +7,7 @@ class Ingredient {
     required this.quantite,
   });
 
+//Data transfer object 
   factory Ingredient.fromJson(Map<String, dynamic> json) {
     return Ingredient(
       nom: json['nom'],
@@ -43,6 +44,7 @@ class Recette {
     required this.image,
   });
 
+//Data transfer object 
   factory Recette.fromJson(Map<String, dynamic> json) {
     return Recette(
       id: json['id'],

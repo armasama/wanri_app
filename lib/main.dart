@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:provider/provider.dart';
-import 'package:wanriteyo/config/theme_provider.dart';
+import 'package:wanriteyo/providers/theme_provider.dart';
 import 'package:wanriteyo/controllers/myTrans.dart';
 import 'package:wanriteyo/screens/about.dart';
 import 'package:wanriteyo/screens/allRecipes.dart';
@@ -17,10 +18,8 @@ import 'package:wanriteyo/screens/tabPage.dart';
 import 'package:wanriteyo/screens/type_menu.dart';
 import 'package:wanriteyo/services/bindings.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await MobileAds.instance.initialize();
-  await GetStorage.init();
+void main() {
+ 
   runApp(
     MultiProvider(
       providers: [
@@ -29,6 +28,10 @@ void main() async {
       child: MyApp(),
     ),
   );
+
+  WidgetsFlutterBinding.ensureInitialized();
+  MobileAds.instance.initialize();
+  GetStorage.init();
 }
 
 class MyApp extends StatelessWidget {
@@ -37,7 +40,7 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    final themeProvider = Provider.of<ThemeProvider>(context);
+    final themeProvider = Provider.of<ThemeProvider>(context, listen: false);
     return GetMaterialApp(
       title: 'WÂNRITÊYO RECIPES APP',
       theme: lightTheme(),
@@ -47,7 +50,18 @@ class MyApp extends StatelessWidget {
       initialRoute: '/splash',
       initialBinding: myBindings(),
       locale: Locale('fr', 'FR'),
-      translations: MyTranslations(),
+      supportedLocales: [Locale('fr', 'FR'), Locale('en', 'US')],
+      localizationsDelegates: [
+        GlobalWidgetsLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+     
+      onUnknownRoute: (settings) {
+  debugPrint('Unknown route: ${settings.name}');
+  return MaterialPageRoute(builder: (_) => HomePage());
+},
+
       getPages: [
         GetPage(
           name: '/splash',
@@ -96,7 +110,6 @@ class MyApp extends StatelessWidget {
   ThemeData lightTheme() {
     return ThemeData(
       scaffoldBackgroundColor: Colors.white,
-      
       colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.green, brightness: Brightness.light),
       useMaterial3: true,

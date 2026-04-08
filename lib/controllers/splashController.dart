@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wanriteyo/screens/intro.dart';
+import 'package:wanriteyo/screens/tabPage.dart';
 
 class SplashController extends GetxController
     with SingleGetTickerProviderMixin {
@@ -22,10 +24,22 @@ class SplashController extends GetxController
     _navigateToHome();
   }
 
+
+
   void _navigateToHome() async {
-    await Future.delayed(Duration(seconds: 4));
-    Get.off(() => IntroView(),
-        transition: Transition.fadeIn, duration: Duration(seconds: 1));
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    bool isFirstTime = prefs.getBool('isFirstTime') ?? true;
+    
+    if (isFirstTime) {
+      await Future.delayed(Duration(seconds: 4));
+      Get.off(() => IntroView(),
+          transition: Transition.fadeIn, duration: Duration(seconds: 1));
+    }
+
+    else {
+      Get.off(() => TabPages(),
+          transition: Transition.fadeIn, duration: Duration(seconds: 1));
+    }
   }
   //  void _navigateToHome() async {
   //   await Future.delayed(Duration(seconds: 4));

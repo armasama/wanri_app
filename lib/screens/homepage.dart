@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:in_app_update/in_app_update.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
-import 'package:wanriteyo/config/theme_provider.dart';
+import 'package:wanriteyo/providers/theme_provider.dart';
 import 'package:wanriteyo/controllers/HomeController.dart';
 import 'package:wanriteyo/models/recipeModel.dart';
 import 'package:wanriteyo/services/recette_service.dart';
@@ -278,7 +278,7 @@ void dispose() {
                             ),
                           ],
                         ),
-                        Lottie.asset('assets/json/chef.json',
+                        Lottie.asset('assets/json/chef1.json',
                             height: 80),
                       ],
                     ),
@@ -303,7 +303,7 @@ void dispose() {
                         _homeController.textEditingController.clear();
 
                         _homeController.searchFocusNode.unfocus();
-
+                        print("test");
                         Get.toNamed(
                           '/searchCategory',
                           arguments: {

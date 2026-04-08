@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
-import 'package:wanriteyo/config/theme_provider.dart';
+import 'package:wanriteyo/providers/theme_provider.dart';
 import 'package:wanriteyo/screens/constants.dart';
 import 'package:wanriteyo/screens/politique.dart';
 import 'package:wanriteyo/utils/network_utils.dart';

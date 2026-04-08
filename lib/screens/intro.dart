@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:wanriteyo/config/theme_provider.dart';
+import 'package:wanriteyo/providers/theme_provider.dart';
 import 'package:wanriteyo/screens/constants.dart';
 import 'package:wanriteyo/screens/tabPage.dart';
 
@@ -114,8 +114,9 @@ class _IntroViewState extends State<IntroView> {
       child: IntroductionScreen(
         pages: getPages(),
         onDone: () async {
-          SharedPreferences preferences = await SharedPreferences.getInstance();
-          preferences.setBool("intro", true);
+          SharedPreferences prefs = await SharedPreferences.getInstance();
+        await prefs.setBool(
+            'isFirstTime', false);
           if (!mounted) return;
           Navigator.of(context)
               .pushReplacement(MaterialPageRoute(builder: (_) => TabPages()));
