@@ -31,7 +31,7 @@ class RecettesParCategorie extends StatelessWidget {
         title: Text(
           type == "categorie"
               ? "Recettes ${value.tr}"
-              : "Résultats",
+              : "Résultats pour ${value.tr}",
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w600,
@@ -87,6 +87,7 @@ class RecettesParCategorie extends StatelessWidget {
     );
   }
 }
+
 class _RecipeCard extends StatelessWidget {
   final Recette recette;
   final bool isDarkMode;
@@ -147,6 +148,7 @@ class _RecipeCard extends StatelessWidget {
     );
   }
 }
+
 class _LoadingState extends StatelessWidget {
   const _LoadingState();
 

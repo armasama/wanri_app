@@ -115,8 +115,7 @@ class _IntroViewState extends State<IntroView> {
         pages: getPages(),
         onDone: () async {
           SharedPreferences prefs = await SharedPreferences.getInstance();
-        await prefs.setBool(
-            'isFirstTime', false);
+          await prefs.setBool('isFirstTime', false);
           if (!mounted) return;
           Navigator.of(context)
               .pushReplacement(MaterialPageRoute(builder: (_) => TabPages()));

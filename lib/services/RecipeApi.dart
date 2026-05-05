@@ -16,8 +16,6 @@ import 'package:http/http.dart' as http;
   return jsonDecode(response.body);
 } */
 
-
-
 Future<Map<dynamic, dynamic>> GetRecipesByUri(String uri) async {
   var url = Uri.parse(uri);
   var response =
@@ -39,7 +37,3 @@ Future<Map<dynamic, dynamic>> GetRecipesByUri(String uri) async {
 
   return jsonDecode(response.body);
 } */
-
-
-
-

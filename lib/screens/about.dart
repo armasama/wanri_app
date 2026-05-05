@@ -70,10 +70,12 @@ class AboutPage extends StatelessWidget {
               title: "Nous contacter",
               subtitle: "armasama7@gmail.com",
               onTap: () {
-                Get.snackbar(
-                  "Contact",
-                  "armasama7@gmail.com",
-                  snackPosition: SnackPosition.BOTTOM,
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: const Text("Contact Bientôt disponible"),
+                    behavior: SnackBarBehavior.floating,
+                    backgroundColor: Colors.redAccent,
+                  ),
                 );
               },
               isDarkMode: isDarkMode,
@@ -84,11 +86,11 @@ class AboutPage extends StatelessWidget {
               title: "Donner un avis",
               subtitle: "Votre avis compte beaucoup",
               onTap: () {
-                Get.snackbar(
-                  "Avis",
-                  "Bientôt disponible",
-                  snackPosition: SnackPosition.BOTTOM,
-                );
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                  content: const Text("Avis Bientôt disponible"),
+                  behavior: SnackBarBehavior.floating,
+                  backgroundColor: Colors.redAccent,
+                ));
               },
               isDarkMode: isDarkMode,
             ),
@@ -140,28 +142,28 @@ class AboutPage extends StatelessWidget {
     return Column(
       children: [
         Container(
-          width: 90,
-          height: 90,
+          width: 100,
+          height: 120,
           decoration: const BoxDecoration(
             shape: BoxShape.circle,
-            color: primaryColor,
+            color: Colors.white,
           ),
           child: ClipOval(
             child: Image.asset(
-              'assets/lo.png',
+              'assets/logo.png',
               fit: BoxFit.cover,
             ),
           ),
         ),
         const SizedBox(height: 12),
-        Text(
-          "WÂNRITÊYO",
-          style: TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.bold,
-            color: isDarkMode ? Colors.white : primaryColor,
-          ),
-        ),
+        // Text(
+        //   "WÂNRITÊYO",
+        //   style: TextStyle(
+        //     fontSize: 26,
+        //     fontWeight: FontWeight.bold,
+        //     color: isDarkMode ? Colors.white : primaryColor,
+        //   ),
+        // ),
         const SizedBox(height: 6),
         Text(
           "Recettes béninoises authentiques",
@@ -218,10 +220,11 @@ class AboutPage extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     height: 1.3,
+                    color: isDarkMode ? Colors.grey.shade400 : Colors.black,
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -301,9 +304,10 @@ class AboutPage extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
+                      color: isDarkMode ? Colors.grey.shade400 : Colors.black,
                     ),
                   ),
                   const SizedBox(height: 4),

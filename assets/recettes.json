@@ -52,12 +52,12 @@
     "etapes": [
       "Coupez le poisson en portions. Assaisonnez-les avec de l’ail écrasé, du sel et un peu de poivre.",
       "Mélangez bien puis laissez mariner quelques minutes pour que les saveurs pénètrent.",
-     "Faites ensuite dorer les morceaux dans une poêle contenant de l’huile chaude jusqu’à obtenir une belle coloration. Réservez.",
+      "Faites ensuite dorer les morceaux dans une poêle contenant de l’huile chaude jusqu’à obtenir une belle coloration. Réservez.",
       "Dans une casserole, versez l’huile puis ajoutez le concentré de tomate.",
       "Incorporez ensuite la tomate fraîche et l’oignon préalablement mixés.",
       "Assaisonnez avec du sel, du poivre et du piment selon votre goût.",
       "Ajoutez les feuilles de laurier ainsi que le Soumara.",
-      "Laissez mijoter à feu moyen jusqu’à ce que la sauce épaississe et soit bien parfumée." ,
+      "Laissez mijoter à feu moyen jusqu’à ce que la sauce épaississe et soit bien parfumée.",
       "Émincez finement l’oignon et faites-le revenir avec du piment dans une petite quantité d’huile.",
       "Une fois bien fondus, mixez le tout. ",
       "Transférez le mélange dans une casserole",
@@ -99,7 +99,7 @@
       "Epluchez les bananes et placez-les dans un saladier.",
       "Ajoutez la farine, le sel et la levure chimique.",
       "Malaxez bien pendant quelque minutes ou écrasez-les à la fourchette.",
-      "Faites chauffer l’huile de friture dans une casserole", 
+      "Faites chauffer l’huile de friture dans une casserole",
       "Façonnez de petites boules de pâte à la main ou en vous aidant d’une cuillère à café.",
       "Une fois que les beignets sont bien dorés retirez-les avec une écumoire et déposez-les sur du papier absorbant pour enlever l’excédent d’huile.",
       "Servez chaud avec une purée de piments."
@@ -163,13 +163,13 @@
       }
     ],
     "etapes": [
-      "Assaisonnez les morceaux de poulet avec le sel, le poivre et l’ail écrasé.", 
+      "Assaisonnez les morceaux de poulet avec le sel, le poivre et l’ail écrasé.",
       "Faites-les frire légèrement dans une casserole avec un peu d’huile jusqu’à ce qu’ils soient bien dorés, puis réservez.",
-      "Dans la même casserole, ajoutez l’huile restante puis faites revenir l’oignon mixé.", 
-      "Incorporez le concentré de tomate et les tomates fraîches mixées.", 
+      "Dans la même casserole, ajoutez l’huile restante puis faites revenir l’oignon mixé.",
+      "Incorporez le concentré de tomate et les tomates fraîches mixées.",
       "Laissez cuire quelques minutes jusqu’à ce que la sauce épaississe.",
       "Ajoutez les feuilles de laurier, le piment et un peu d’eau.",
-      "Remettez les morceaux de poulet dans la sauce et laissez mijoter à feu moyen pendant environ 15 minutes.", 
+      "Remettez les morceaux de poulet dans la sauce et laissez mijoter à feu moyen pendant environ 15 minutes.",
       "Retirez ensuite le poulet et gardez le bouillon.",
       "Dans un bol, diluez progressivement la farine de maïs avec de l’eau froide afin d’obtenir une pâte lisse et sans grumeaux.",
       "Versez le bouillon chaud petit à petit dans la casserole.",
@@ -212,12 +212,12 @@
       }
     ],
     "etapes": [
-      "Triez et lavez soigneusement les haricots, puis mettez-les dans une casserole avec une grande quantité d’eau.", 
+      "Triez et lavez soigneusement les haricots, puis mettez-les dans une casserole avec une grande quantité d’eau.",
       "Faites-les cuire à feu moyen jusqu’à ce qu’ils soient presque tendres.",
       "Rincez le riz à l’eau claire puis ajoutez-le dans la casserole contenant les haricots. Mélangez délicatement.",
-      "Ajoutez l’oignon entier ou finement émincé, puis salez selon votre goût.", 
+      "Ajoutez l’oignon entier ou finement émincé, puis salez selon votre goût.",
       "Laissez cuire à feu moyen jusqu’à ce que le riz et les haricots soient bien cuits et que l’eau soit presque totalement absorbée.",
-      "Retirez l’oignon si vous l’avez laissé entier.", 
+      "Retirez l’oignon si vous l’avez laissé entier.",
       "Ajoutez ensuite l’huile végétale et mélangez doucement pour bien enrober le riz et les haricots.",
       "Laissez cuire encore quelques minutes à feu doux afin que les saveurs se mélangent bien."
     ],
@@ -252,15 +252,15 @@
       }
     ],
     "etapes": [
-      "Triez et lavez soigneusement les haricots." ,
+      "Triez et lavez soigneusement les haricots.",
       "Faites-les tremper dans de l’eau pendant au moins 4 heures ou toute une nuit afin de faciliter le décorticage.",
-      "Frottez les haricots trempés entre les mains pour retirer la peau.", 
+      "Frottez les haricots trempés entre les mains pour retirer la peau.",
       "Rincez plusieurs fois jusqu’à éliminer complètement les enveloppes.",
       "Mixez les haricots décortiqués avec un peu d’eau jusqu’à obtenir une pâte lisse et homogène.",
       "Ajoutez le sel et l’oignon finement mixé à la pâte, puis mélangez bien.",
       "Versez la préparation dans de petits moules, des feuilles propres ou des sachets résistants à la chaleur, puis fermez soigneusement.",
       "Placez les toubani dans une marmite contenant de l’eau chaude et faites cuire à la vapeur ou au bain-marie pendant environ 45 minutes.",
-      "Vérifiez la cuisson : le toubani doit être ferme et bien cuit à l’intérieur.", 
+      "Vérifiez la cuisson : le toubani doit être ferme et bien cuit à l’intérieur.",
       "Retirez du feu et laissez tiédir avant de servir."
     ],
     "temps_preparation": "20 min",
@@ -336,36 +336,36 @@
     "image": "assets/image/tapioca.jpg"
   },
   {
-  "id": 8,
-  "titre": "Sauce tomate béninoise",
-  "categorie": "Accompagnement",
-  "ingredients": [
-    { "nom": "Tomates fraîches bien mûres", "quantite": "4 moyennes" },
-    { "nom": "Concentré de tomate", "quantite": "2 cuillères à soupe" },
-    { "nom": "Oignon", "quantite": "1 gros" },
-    { "nom": "Ail", "quantite": "2 gousses" },
-    { "nom": "Huile végétale", "quantite": "4 cuillères à soupe" },
-    { "nom": "Piment", "quantite": "selon le goût" },
-    { "nom": "Feuilles de laurier", "quantite": "1 à 2" },
-    { "nom": "Sel", "quantite": "selon le goût" },
-    { "nom": "Eau", "quantite": "environ 100 ml" }
-  ],
-  "etapes": [
-    "Lavez les tomates, l’oignon et l’ail.", 
-    "Mixez les tomates avec l’oignon et l’ail jusqu’à obtenir une purée lisse.",
-    "Faites chauffer l’huile dans une casserole à feu moyen.", 
-    "Ajoutez le concentré de tomate et laissez-le revenir quelques minutes en remuant afin de réduire son acidité.",
-    "Versez ensuite la purée de tomates mixées dans la casserole.", 
-    "Mélangez bien et laissez cuire à feu moyen.",
-    "Ajoutez le piment, les feuilles de laurier et le sel.", 
-    "Incorporez un peu d’eau si la sauce est trop épaisse.",
-    "Laissez mijoter pendant 20 à 25 minutes en remuant de temps en temps jusqu’à ce que l’huile commence à remonter légèrement à la surface.",
-    "Goûtez et rectifiez l’assaisonnement si nécessaire, puis retirez du feu."
-  ],
-  "temps_preparation": "10 min",
-  "temps_cuisson": "25 min",
-  "image": "assets/image/sau.jpg"
-},
+    "id": 8,
+    "titre": "Sauce tomate béninoise",
+    "categorie": "Accompagnement",
+    "ingredients": [
+      { "nom": "Tomates fraîches bien mûres", "quantite": "4 moyennes" },
+      { "nom": "Concentré de tomate", "quantite": "2 cuillères à soupe" },
+      { "nom": "Oignon", "quantite": "1 gros" },
+      { "nom": "Ail", "quantite": "2 gousses" },
+      { "nom": "Huile végétale", "quantite": "4 cuillères à soupe" },
+      { "nom": "Piment", "quantite": "selon le goût" },
+      { "nom": "Feuilles de laurier", "quantite": "1 à 2" },
+      { "nom": "Sel", "quantite": "selon le goût" },
+      { "nom": "Eau", "quantite": "environ 100 ml" }
+    ],
+    "etapes": [
+      "Lavez les tomates, l’oignon et l’ail.",
+      "Mixez les tomates avec l’oignon et l’ail jusqu’à obtenir une purée lisse.",
+      "Faites chauffer l’huile dans une casserole à feu moyen.",
+      "Ajoutez le concentré de tomate et laissez-le revenir quelques minutes en remuant afin de réduire son acidité.",
+      "Versez ensuite la purée de tomates mixées dans la casserole.",
+      "Mélangez bien et laissez cuire à feu moyen.",
+      "Ajoutez le piment, les feuilles de laurier et le sel.",
+      "Incorporez un peu d’eau si la sauce est trop épaisse.",
+      "Laissez mijoter pendant 20 à 25 minutes en remuant de temps en temps jusqu’à ce que l’huile commence à remonter légèrement à la surface.",
+      "Goûtez et rectifiez l’assaisonnement si nécessaire, puis retirez du feu."
+    ],
+    "temps_preparation": "10 min",
+    "temps_cuisson": "25 min",
+    "image": "assets/image/sau.jpg"
+  },
 
   {
     "id": 9,
@@ -394,13 +394,13 @@
       }
     ],
     "etapes": [
-      "Versez la semoule de manioc dans un grand bol.", 
+      "Versez la semoule de manioc dans un grand bol.",
       "Arrosez-la progressivement avec un peu d’eau tout en mélangeant à la main afin de l’humidifier légèrement sans la détremper.",
       "Frottez la semoule entre les paumes des mains pour obtenir des grains fins et homogènes.",
-      "Placez la semoule humidifiée dans un couscoussier ou une passoire tapissée de tissu propre.", 
+      "Placez la semoule humidifiée dans un couscoussier ou une passoire tapissée de tissu propre.",
       "Faites cuire à la vapeur pendant environ 15 minutes.",
       "Pendant ce temps, émincez l’oignon et faites-le revenir dans une poêle avec l’huile jusqu’à ce qu’il devienne translucide.",
-      "Retirez la semoule du feu, versez-la dans un saladier, ajoutez le sel et l’oignon revenu.", 
+      "Retirez la semoule du feu, versez-la dans un saladier, ajoutez le sel et l’oignon revenu.",
       "Mélangez soigneusement.",
       "Remettez le wassa-wassa à la vapeur pour une seconde cuisson de 10 minutes afin qu’il soit bien tendre et léger.",
       "Retirez du feu, mélangez une dernière fois et rectifiez l’assaisonnement si nécessaire."
@@ -409,57 +409,57 @@
     "temps_cuisson": "25 min",
     "image": "assets/image/wassa.png"
   },
- {
-  "id": 10,
-  "titre": "Yovo Doko",
-  "categorie": "Snacks",
-  "ingredients": [
-    {
-      "nom": "Farine de blé",
-      "quantite": "500 g"
-    },
-    {
-      "nom": "Sucre en poudre",
-      "quantite": "100 g"
-    },
-    {
-      "nom": "Levure boulangère sèche",
-      "quantite": "1 sachet (11 g)"
-    },
-    {
-      "nom": "Eau tiède",
-      "quantite": "350 ml"
-    },
-    {
-      "nom": "Sel",
-      "quantite": "1 pincée"
-    },
-    {
-      "nom": "Sucre vanillé",
-      "quantite": "1 sachet"
-    },
-    {
-      "nom": "Huile de friture",
-      "quantite": "1 litre"
-    }
-  ],
-  "etapes": [
-    "Dans un petit bol, délayez la levure boulangère dans un peu d'eau tiède avec une cuillère à café de sucre.",
-     "Laissez reposer 10 minutes jusqu'à ce qu'elle mousse.",
-    "Dans un grand saladier, mélangez la farine, le reste du sucre, le sucre vanillé et la pincée de sel.",
-    "Creusez un puits au centre et versez-y la levure activée ainsi que le reste de l'eau tiède progressivement.",
-    "Mélangez énergiquement à la main ou à la spatule jusqu'à obtenir une pâte homogène, collante et élastique.",
-    "Couvrez le saladier avec un linge propre et laissez la pâte lever dans un endroit chaud pendant environ 1h30 à 2h, jusqu'à ce qu'elle double de volume.",
-    "Faites chauffer l'huile de friture dans une casserole profonde ou une friteuse.",
-    "Mouillez vos mains, prélevez de petites portions de pâte et formez des boules à l'aide de vos doigts (ou d'une cuillère) pour les plonger dans l'huile chaude.",
-    "Laissez frire les beignets en les retournant régulièrement jusqu'à ce qu'ils soient bien dorés sur toutes les faces.",
-    "Retirez-les à l'aide d'une écumoire et posez-les sur du papier absorbant pour éliminer l'excès d'huile.",
-    "Servez chaud, nature ou saupoudré d'un peu de sucre glace."
-  ],
-  "temps_preparation": "15 min",
-  "temps_cuisson": "15 min",
-  "image": "assets/image/yovo.png"
-},
+  {
+    "id": 10,
+    "titre": "Yovo Doko",
+    "categorie": "Snacks",
+    "ingredients": [
+      {
+        "nom": "Farine de blé",
+        "quantite": "500 g"
+      },
+      {
+        "nom": "Sucre en poudre",
+        "quantite": "100 g"
+      },
+      {
+        "nom": "Levure boulangère sèche",
+        "quantite": "1 sachet (11 g)"
+      },
+      {
+        "nom": "Eau tiède",
+        "quantite": "350 ml"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "1 pincée"
+      },
+      {
+        "nom": "Sucre vanillé",
+        "quantite": "1 sachet"
+      },
+      {
+        "nom": "Huile de friture",
+        "quantite": "1 litre"
+      }
+    ],
+    "etapes": [
+      "Dans un petit bol, délayez la levure boulangère dans un peu d'eau tiède avec une cuillère à café de sucre.",
+      "Laissez reposer 10 minutes jusqu'à ce qu'elle mousse.",
+      "Dans un grand saladier, mélangez la farine, le reste du sucre, le sucre vanillé et la pincée de sel.",
+      "Creusez un puits au centre et versez-y la levure activée ainsi que le reste de l'eau tiède progressivement.",
+      "Mélangez énergiquement à la main ou à la spatule jusqu'à obtenir une pâte homogène, collante et élastique.",
+      "Couvrez le saladier avec un linge propre et laissez la pâte lever dans un endroit chaud pendant environ 1h30 à 2h, jusqu'à ce qu'elle double de volume.",
+      "Faites chauffer l'huile de friture dans une casserole profonde ou une friteuse.",
+      "Mouillez vos mains, prélevez de petites portions de pâte et formez des boules à l'aide de vos doigts (ou d'une cuillère) pour les plonger dans l'huile chaude.",
+      "Laissez frire les beignets en les retournant régulièrement jusqu'à ce qu'ils soient bien dorés sur toutes les faces.",
+      "Retirez-les à l'aide d'une écumoire et posez-les sur du papier absorbant pour éliminer l'excès d'huile.",
+      "Servez chaud, nature ou saupoudré d'un peu de sucre glace."
+    ],
+    "temps_preparation": "15 min",
+    "temps_cuisson": "15 min",
+    "image": "assets/image/yovo.png"
+  },
 
   {
     "id": 11,
@@ -540,331 +540,333 @@
     "image": "assets/image/gari.png"
   },
   {
-  "id": 13,
-  "titre": "Sauce piment béninoise",
-  "categorie": "Accompagnement",
-  "ingredients": [
-    { "nom": "Piments frais rouges ou verts", "quantite": "5 à 8" },
-    { "nom": "Oignon", "quantite": "1 moyen" },
-    { "nom": "Tomate fraîche", "quantite": "1 petite (facultatif)" },
-    { "nom": "Huile végétale", "quantite": "3 cuillères à soupe" },
-    { "nom": "Sel", "quantite": "selon le goût" }
-  ],
-  "etapes": [
-    "Lavez soigneusement les piments, l’oignon et la tomate si vous en utilisez.",
-    "Écrasez ou mixez les piments avec l’oignon (et la tomate) jusqu’à obtenir une pâte plus ou moins fine selon votre préférence.",
-    "Faites chauffer l’huile dans une petite casserole ou une poêle à feu moyen.",
-    "Ajoutez le mélange de piment et laissez cuire quelques minutes en remuant régulièrement afin de réduire l’acidité.",
-    "Salez selon votre goût et laissez mijoter encore 5 minutes jusqu’à obtenir une sauce parfumée.",
-    "Retirez du feu et laissez tiédir avant de servir."
-  ],
-  "temps_preparation": "5 min",
-  "temps_cuisson": "3 min",
-  "image": "assets/image/piment.png"
-},
-{
-  "id": 14,
-  "titre": "Akassa",
-  "categorie": "Plat principal",
-  "ingredients": [
-    { "nom": "Maïs fermenté (pâte ou farine)", "quantite": "500 g" },
-    { "nom": "Eau", "quantite": "1 à 1,2 litre" },
-    { "nom": "Sel", "quantite": "1 pincée (facultatif)" }
-  ],
-  "etapes": [
-    "Diluez la pâte ou la farine de maïs fermenté dans un peu d’eau froide jusqu’à obtenir un mélange lisse sans grumeaux.",
-    "Portez le reste de l’eau à ébullition dans une marmite.",
-    "Versez progressivement le mélange de maïs dilué dans l’eau bouillante en remuant constamment.",
-    "Continuez à remuer jusqu’à ce que la préparation épaississe et prenne une texture lisse et élastique.",
-    "Laissez cuire à feu doux pendant quelques minutes en remuant pour éviter que ça colle.",
-    "Retirez du feu et servez chaud, accompagné de sauce (moyo, dja, sauce tomate, poisson ou viande)."
-  ],
-  "temps_preparation": "10 min",
-  "temps_cuisson": "15 min",
-  "image": "assets/image/akasa.png"
-},
+    "id": 13,
+    "titre": "Sauce piment béninoise",
+    "categorie": "Accompagnement",
+    "ingredients": [
+      { "nom": "Piments frais rouges ou verts", "quantite": "5 à 8" },
+      { "nom": "Oignon", "quantite": "1 moyen" },
+      { "nom": "Tomate fraîche", "quantite": "1 petite (facultatif)" },
+      { "nom": "Huile végétale", "quantite": "3 cuillères à soupe" },
+      { "nom": "Sel", "quantite": "selon le goût" }
+    ],
+    "etapes": [
+      "Lavez soigneusement les piments, l’oignon et la tomate si vous en utilisez.",
+      "Écrasez ou mixez les piments avec l’oignon (et la tomate) jusqu’à obtenir une pâte plus ou moins fine selon votre préférence.",
+      "Faites chauffer l’huile dans une petite casserole ou une poêle à feu moyen.",
+      "Ajoutez le mélange de piment et laissez cuire quelques minutes en remuant régulièrement afin de réduire l’acidité.",
+      "Salez selon votre goût et laissez mijoter encore 5 minutes jusqu’à obtenir une sauce parfumée.",
+      "Retirez du feu et laissez tiédir avant de servir."
+    ],
+    "temps_preparation": "5 min",
+    "temps_cuisson": "3 min",
+    "image": "assets/image/piment.png"
+  },
+  {
+    "id": 14,
+    "titre": "Akassa",
+    "categorie": "Plat principal",
+    "ingredients": [
+      { "nom": "Maïs fermenté (pâte ou farine)", "quantite": "500 g" },
+      { "nom": "Eau", "quantite": "1 à 1,2 litre" },
+      { "nom": "Sel", "quantite": "1 pincée (facultatif)" }
+    ],
+    "etapes": [
+      "Diluez la pâte ou la farine de maïs fermenté dans un peu d’eau froide jusqu’à obtenir un mélange lisse sans grumeaux.",
+      "Portez le reste de l’eau à ébullition dans une marmite.",
+      "Versez progressivement le mélange de maïs dilué dans l’eau bouillante en remuant constamment.",
+      "Continuez à remuer jusqu’à ce que la préparation épaississe et prenne une texture lisse et élastique.",
+      "Laissez cuire à feu doux pendant quelques minutes en remuant pour éviter que ça colle.",
+      "Retirez du feu et servez chaud, accompagné de sauce (moyo, dja, sauce tomate, poisson ou viande)."
+    ],
+    "temps_preparation": "10 min",
+    "temps_cuisson": "15 min",
+    "image": "assets/image/akasa.png"
+  },
 
-{
-  "id": 15,
-  "titre": "Gari Yiyan (Gari Foto)",
-  "categorie": "Plat principal",
-  "ingredients": [
-    { "nom": "Gari (semoule de manioc)", "quantite": "250 g" },
-    { "nom": "Huile végétale ou de palme", "quantite": "3 cuillères à soupe" },
-    { "nom": "Tomates fraîches concassées", "quantite": "2" },
-    { "nom": "Oignon émincé", "quantite": "1" },
-    { "nom": "Œufs", "quantite": "2" },
-    { "nom": "Piment en poudre ou frais", "quantite": "selon le goût" },
-    { "nom": "Sel et cube de bouillon", "quantite": "1 pincée" },
-    { "nom": "Eau tiède", "quantite": "quelques gouttes" }
-  ],
-  "etapes": [
-    "Mettez le gari dans un bol et humidifiez-le légèrement avec un peu d'eau tiède pour qu'il ramollisse sans devenir une pâte.",
-    "Faites chauffer l'huile dans une poêle et faites revenir les oignons jusqu'à ce qu'ils soient translucides.",
-    "Ajoutez les tomates et le piment, puis laissez mijoter pendant 5 minutes à feu moyen.",
-    "Battez les œufs et versez-les dans la sauce en remuant pour obtenir des œufs brouillés intégrés à la sauce.",
-    "Assaisonnez avec le sel et le cube de bouillon.",
-    "Incorporez progressivement le gari humidifié dans la poêle tout en mélangeant énergiquement pour bien enrober les grains.",
-    "Laissez chauffer 2 à 3 minutes à feu doux en remuant constamment pour que le gari soit bien 'grillé' (yiyan).",
-    "Servez chaud, éventuellement accompagné de poisson frit ou de bananes plantains."
-  ],
-  "temps_preparation": "10 min",
-  "temps_cuisson": "5 min",
-  "image": "assets/image/gy.png"
-},
+  {
+    "id": 15,
+    "titre": "Gari Yiyan (Gari Foto)",
+    "categorie": "Plat principal",
+    "ingredients": [
+      { "nom": "Gari (semoule de manioc)", "quantite": "250 g" },
+      {
+        "nom": "Huile végétale ou de palme",
+        "quantite": "3 cuillères à soupe"
+      },
+      { "nom": "Tomates fraîches concassées", "quantite": "2" },
+      { "nom": "Oignon émincé", "quantite": "1" },
+      { "nom": "Œufs", "quantite": "2" },
+      { "nom": "Piment en poudre ou frais", "quantite": "selon le goût" },
+      { "nom": "Sel et cube de bouillon", "quantite": "1 pincée" },
+      { "nom": "Eau tiède", "quantite": "quelques gouttes" }
+    ],
+    "etapes": [
+      "Mettez le gari dans un bol et humidifiez-le légèrement avec un peu d'eau tiède pour qu'il ramollisse sans devenir une pâte.",
+      "Faites chauffer l'huile dans une poêle et faites revenir les oignons jusqu'à ce qu'ils soient translucides.",
+      "Ajoutez les tomates et le piment, puis laissez mijoter pendant 5 minutes à feu moyen.",
+      "Battez les œufs et versez-les dans la sauce en remuant pour obtenir des œufs brouillés intégrés à la sauce.",
+      "Assaisonnez avec le sel et le cube de bouillon.",
+      "Incorporez progressivement le gari humidifié dans la poêle tout en mélangeant énergiquement pour bien enrober les grains.",
+      "Laissez chauffer 2 à 3 minutes à feu doux en remuant constamment pour que le gari soit bien 'grillé' (yiyan).",
+      "Servez chaud, éventuellement accompagné de poisson frit ou de bananes plantains."
+    ],
+    "temps_preparation": "10 min",
+    "temps_cuisson": "5 min",
+    "image": "assets/image/gy.png"
+  },
 
-{
-  "id": 16,
-  "titre": "Ata (Beignets de haricots)",
-  "categorie": "Snacks",
-  "ingredients": [
-    {
-      "nom": "Haricots blancs ou niébé",
-      "quantite": "500 g"
-    },
-    {
-      "nom": "Oignon",
-      "quantite": "1 gros"
-    },
-    {
-      "nom": "Piment frais (rouge ou vert)",
-      "quantite": "1 à 2 (selon le goût)"
-    },
-    {
-      "nom": "Sel",
-      "quantite": "selon le goût"
-    },
-    {
-      "nom": "Eau",
-      "quantite": "100 ml(pour mixage)"
-    },
-    {
-      "nom": "Huile de friture",
-      "quantite": "1 litre"
-    }
-  ],
-  "etapes": [
-    "Trempez les haricots dans une grande quantité d'eau pendant environ 30 minutes pour ramollir la peau.",
-    "Frottez les haricots entre vos mains pour retirer les peaux noires.", 
-    "Rincez plusieurs fois jusqu'à ce que les haricots soient totalement blancs et propres.",
-    "Égouttez les haricots et mettez-les dans un mixeur avec l'oignon découpé et le piment.",
-    "Mixez le tout en ajoutant très peu d'eau, juste assez pour obtenir une pâte épaisse, lisse et ferme (pas liquide).",
-    "Versez la pâte dans un saladier et battez-la vigoureusement à l'aide d'une spatule en bois ou d'un fouet pendant 5 à 10 minutes.",
-     "Cette étape est cruciale pour incorporer de l'air et rendre les beignets légers.",
-    "Ajoutez le sel à la fin et mélangez une dernière fois.",
-    "Faites chauffer l'huile de friture dans une casserole profonde.",
-    "À l'aide d'une cuillère ou de la main, formez de petites boules de pâte et déposez-les délicatement dans l'huile chaude.",
-    "Laissez frire jusqu'à ce que les beignets soient bien dorés et croustillants.",
-    "Égouttez sur du papier absorbant et servez chaud."
-  ],
-  "temps_preparation": "45 min",
-  "temps_cuisson": "20 min",
-  "image": "assets/image/ata.png"
-},
+  {
+    "id": 16,
+    "titre": "Ata (Beignets de haricots)",
+    "categorie": "Snacks",
+    "ingredients": [
+      {
+        "nom": "Haricots blancs ou niébé",
+        "quantite": "500 g"
+      },
+      {
+        "nom": "Oignon",
+        "quantite": "1 gros"
+      },
+      {
+        "nom": "Piment frais (rouge ou vert)",
+        "quantite": "1 à 2 (selon le goût)"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "selon le goût"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "100 ml(pour mixage)"
+      },
+      {
+        "nom": "Huile de friture",
+        "quantite": "1 litre"
+      }
+    ],
+    "etapes": [
+      "Trempez les haricots dans une grande quantité d'eau pendant environ 30 minutes pour ramollir la peau.",
+      "Frottez les haricots entre vos mains pour retirer les peaux noires.",
+      "Rincez plusieurs fois jusqu'à ce que les haricots soient totalement blancs et propres.",
+      "Égouttez les haricots et mettez-les dans un mixeur avec l'oignon découpé et le piment.",
+      "Mixez le tout en ajoutant très peu d'eau, juste assez pour obtenir une pâte épaisse, lisse et ferme (pas liquide).",
+      "Versez la pâte dans un saladier et battez-la vigoureusement à l'aide d'une spatule en bois ou d'un fouet pendant 5 à 10 minutes.",
+      "Cette étape est cruciale pour incorporer de l'air et rendre les beignets légers.",
+      "Ajoutez le sel à la fin et mélangez une dernière fois.",
+      "Faites chauffer l'huile de friture dans une casserole profonde.",
+      "À l'aide d'une cuillère ou de la main, formez de petites boules de pâte et déposez-les délicatement dans l'huile chaude.",
+      "Laissez frire jusqu'à ce que les beignets soient bien dorés et croustillants.",
+      "Égouttez sur du papier absorbant et servez chaud."
+    ],
+    "temps_preparation": "45 min",
+    "temps_cuisson": "20 min",
+    "image": "assets/image/ata.png"
+  },
 
-{
-  "id": 17,
-  "titre": "Massa (Galettes de riz sucrées)",
-  "categorie": "Dessert",
-  "ingredients": [
-    {
-      "nom": "Riz blanc (brisures de riz)",
-      "quantite": "500 g"
-    },
-    {
-      "nom": "Sucre en poudre",
-      "quantite": "150 g"
-    },
-    {
-      "nom": "Levure boulangère",
-      "quantite": "1 cuillère à café"
-    },
-    {
-      "nom": "Eau",
-      "quantite": "environ 500 ml"
-    },
-    {
-      "nom": "Sel",
-      "quantite": "1 pincée"
-    },
-    {
-      "nom": "Huile végétale",
-      "quantite": "pour la cuisson"
-    }
-  ],
-  "etapes": [
-    "Lavez soigneusement le riz et faites-le tremper dans de l'eau pendant toute une nuit (ou au moins 6 heures).",
-    "Égouttez le riz et mixez-le avec un peu d'eau jusqu'à obtenir une pâte très lisse et fluide.",
-    "Prélevez une petite louche de cette pâte et faites-la cuire quelques minutes avec un peu d'eau pour obtenir une bouillie légère (cette étape aide à la fermentation).",
-    "Mélangez cette bouillie avec le reste de la pâte crue, ajoutez la levure et mélangez bien.",
-    "Couvrez et laissez fermenter dans un endroit chaud pendant environ 4 à 5 heures.", 
-    "La pâte doit doubler de volume et présenter des bulles.",
-    "Une fois la fermentation terminée, ajoutez le sucre et la pincée de sel. Mélangez doucement.",
-    "Faites chauffer une poêle légèrement huilée (ou une plaque à alvéoles).", 
-    "Verser des petites louches de pâte pour former des galettes épaisses.",
-    "Laissez cuire à feu moyen jusqu'à ce que des trous apparaissent à la surface.", 
-    "Retournez-les pour dorer l'autre face.",
-    "Servez les Massa tièdes, éventuellement saupoudrées d'un peu de sucre supplémentaire."
-  ],
-  "temps_preparation": "20 min",
-  "temps_cuisson": "20 min",
-  "image": "assets/image/massa.png"
-},
-{
-  "id": 18,
-  "titre": "Dja",
-  "categorie": "Accompagnement",
-  "ingredients": [
-    {
-      "nom": "Tomates fraîches mixées",
-      "quantite": "1 kg"
-    },
-    {
-      "nom": "Oignons",
-      "quantite": "3 gros"
-    },
-    {
-      "nom": "Huile de palme (ou huile végétale)",
-      "quantite": "250 ml"
-    },
-    {
-      "nom": "Concentré de tomate",
-      "quantite": "100 g"
-    },
-    {
-      "nom": "Piment sec en poudre",
-      "quantite": "2 cuillères à soupe (selon le goût)"
-    },
-    {
-      "nom": "Crevettes séchées moulues",
-      "quantite": "3 cuillères à soupe"
-    },
-    {
-      "nom": "Gingembre et ail écrasés",
-      "quantite": "1 cuillère à soupe"
-    },
-    {
-      "nom": "Sel et cube d'assaisonnement",
-      "quantite": "selon le goût"
-    }
-  ],
-  "etapes": [
-    "Faites bouillir les tomates mixées dans une casserole sans couvercle jusqu'à ce que toute l'eau s'évapore et qu'il ne reste qu'une pâte épaisse.",
-    "Dans une autre grande casserole, faites chauffer l'huile.", 
-    "Ajoutez les oignons finement émincés et laissez-les frire jusqu'à ce qu'ils soient légèrement dorés.",
-    "Ajoutez le concentré de tomate et mélangez bien.", 
-    "Laissez frire environ 5 minutes en remuant pour enlever l'acidité.",
-    "Incorporez la purée de tomates cuite précédemment.", 
-    "Laissez mijoter à feu moyen en remuant régulièrement.",
-    "Ajoutez l'ail, le gingembre, le piment en poudre et les crevettes séchées moulues.",
-    "Laissez la sauce cuire et réduire jusqu'à ce qu'elle prenne une couleur rouge très sombre (presque noire) et que l'huile remonte totalement à la surface.",
-    "Assaisonnez avec le sel et le cube à la fin.",
-    "Laissez refroidir. La sauce doit être dense et riche en goût."
-  ],
-  "temps_preparation": "20 min",
-  "temps_cuisson": "1 h 15 min",
-  "image": "assets/image/dja.png"
-},
-{
-  "id": 19,
-  "titre": "Klui-Klui (Bâtonnets d'arachide)",
-  "categorie": "Accompagnement",
-  "ingredients": [
-    {
-      "nom": "Arachides grillées et décortiquées",
-      "quantite": "500 g"
-    },
-    {
-      "nom": "Sel",
-      "quantite": "1 pincée"
-    },
-    {
-      "nom": "Piment sec en poudre",
-      "quantite": "1/2 cuillère à café"
-    },
-    {
-      "nom": "Gingembre frais râpé",
-      "quantite": "1 cuillère à café"
-    },
-    {
-      "nom": "Huile d'arachide",
-      "quantite": "pour la friture"
-    }
-  ],
-  "etapes": [
-    "Mixez les arachides grillées jusqu'à obtenir une pâte lisse et huileuse (beurre d'arachide naturel).",
-    "Mettez la pâte dans un linge propre et pressez-la vigoureusement (ou utilisez une presse) pour extraire le maximum d'huile. Cette étape est cruciale pour obtenir le tourteau.",
-    "Placez le tourteau (la pâte dégraissée) dans un saladier.", 
-    "Ajoutez le sel, le piment et le gingembre.",
-    "Pétrissez la pâte à la main. Si elle est trop sèche, ajoutez quelques gouttes d'eau pour la rendre malléable.",
-    "Prélevez de petites portions et roulez-les entre vos paumes ou sur une planche pour former de fins bâtonnets ou des spirales.",
-    "Faites chauffer l'huile d'arachide extraite précédemment (complétée si besoin) dans une poêle.",
-    "Faites frire les bâtonnets jusqu'à ce qu'ils deviennent bien durs et prennent une couleur brun foncé.",
-    "Laissez refroidir complètement pour qu'ils deviennent parfaitement croquants."
-  ],
-  "temps_preparation": "40 min",
-  "temps_cuisson": "15 min",
-  "image": "assets/image/klui.jpg"
-},
-{
-  "id": 20,
-  "titre": "Dakouin",
-  "categorie": "Plat principal",
-  "ingredients": [
-    {
-      "nom": "Gari (Farine de manioc)",
-      "quantite": "500 g"
-    },
-    {
-      "nom": "Poissons frais (Dorade ou Bar)",
-      "quantite": "3 morceaux"
-    },
-    {
-      "nom": "Poissons fumés",
-      "quantite": "2 morceaux"
-    },
-    {
-      "nom": "Crabe (optionnel)",
-      "quantite": "2 ou 3"
-    },
-    {
-      "nom": "Tomates fraîches et oignons mixés",
-      "quantite": "300 g"
-    },
-    {
-      "nom": "Huile de palme (Zomi)",
-      "quantite": "100 ml"
-    },
-    {
-      "nom": "Piment vert",
-      "quantite": "2 ou 3"
-    },
-    {
-      "nom": "Crevettes séchées moulues",
-      "quantite": "2 cuillères à soupe"
-    },
-    {
-      "nom": "Sel et poivre",
-      "quantite": "selon le goût"
-    }
-  ],
-  "etapes": [
-    "Nettoyez les poissons frais et les crabes.", 
-    "Faites-les mariner légèrement avec du sel et du poivre.",
-    "Dans une grande casserole, faites chauffer l'huile de palme.", 
-    "Ajoutez les oignons émincés et le mélange tomate/oignon mixé. Laissez frire 10 minutes.",
-    "Ajoutez environ 1 litre d'eau, les poissons fumés, les crevettes moulues et les crabes. Portez à ébullition.",
-    "Plongez délicatement les morceaux de poisson frais dans la sauce bouillante.", 
-    "Ajoutez les piments entiers. Laissez cuire 15 à 20 minutes à feu moyen.",
-    "Une fois le poisson cuit, retirez délicatement les morceaux de poisson et les crabes avec un peu de sauce et mettez-les de côté dans un plat.",
-    "Goûtez le bouillon restant dans la casserole (il doit être très savoureux). Rectifiez l'assaisonnement.",
-    "Réduisez le feu au minimum. Versez le Gari en pluie dans le bouillon tout en remuant énergiquement avec une spatule en bois (comme pour faire une pâte).",
-    "La pâte doit être homogène, ni trop dure ni trop molle. Éteignez le feu.",
-    "Servez la pâte de Gari chaude dans une assiette, surmontée des poissons, des crabes et du reste de la sauce réservée."
-  ],
-  "temps_preparation": "25 min",
-  "temps_cuisson": "40 min",
-  "image": "assets/image/dakouin.png"
-}
-
+  {
+    "id": 17,
+    "titre": "Massa (Galettes de riz sucrées)",
+    "categorie": "Dessert",
+    "ingredients": [
+      {
+        "nom": "Riz blanc (brisures de riz)",
+        "quantite": "500 g"
+      },
+      {
+        "nom": "Sucre en poudre",
+        "quantite": "150 g"
+      },
+      {
+        "nom": "Levure boulangère",
+        "quantite": "1 cuillère à café"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "environ 500 ml"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "1 pincée"
+      },
+      {
+        "nom": "Huile végétale",
+        "quantite": "pour la cuisson"
+      }
+    ],
+    "etapes": [
+      "Lavez soigneusement le riz et faites-le tremper dans de l'eau pendant toute une nuit (ou au moins 6 heures).",
+      "Égouttez le riz et mixez-le avec un peu d'eau jusqu'à obtenir une pâte très lisse et fluide.",
+      "Prélevez une petite louche de cette pâte et faites-la cuire quelques minutes avec un peu d'eau pour obtenir une bouillie légère (cette étape aide à la fermentation).",
+      "Mélangez cette bouillie avec le reste de la pâte crue, ajoutez la levure et mélangez bien.",
+      "Couvrez et laissez fermenter dans un endroit chaud pendant environ 4 à 5 heures.",
+      "La pâte doit doubler de volume et présenter des bulles.",
+      "Une fois la fermentation terminée, ajoutez le sucre et la pincée de sel. Mélangez doucement.",
+      "Faites chauffer une poêle légèrement huilée (ou une plaque à alvéoles).",
+      "Verser des petites louches de pâte pour former des galettes épaisses.",
+      "Laissez cuire à feu moyen jusqu'à ce que des trous apparaissent à la surface.",
+      "Retournez-les pour dorer l'autre face.",
+      "Servez les Massa tièdes, éventuellement saupoudrées d'un peu de sucre supplémentaire."
+    ],
+    "temps_preparation": "20 min",
+    "temps_cuisson": "20 min",
+    "image": "assets/image/massa.png"
+  },
+  {
+    "id": 18,
+    "titre": "Dja",
+    "categorie": "Accompagnement",
+    "ingredients": [
+      {
+        "nom": "Tomates fraîches mixées",
+        "quantite": "1 kg"
+      },
+      {
+        "nom": "Oignons",
+        "quantite": "3 gros"
+      },
+      {
+        "nom": "Huile de palme (ou huile végétale)",
+        "quantite": "250 ml"
+      },
+      {
+        "nom": "Concentré de tomate",
+        "quantite": "100 g"
+      },
+      {
+        "nom": "Piment sec en poudre",
+        "quantite": "2 cuillères à soupe (selon le goût)"
+      },
+      {
+        "nom": "Crevettes séchées moulues",
+        "quantite": "3 cuillères à soupe"
+      },
+      {
+        "nom": "Gingembre et ail écrasés",
+        "quantite": "1 cuillère à soupe"
+      },
+      {
+        "nom": "Sel et cube d'assaisonnement",
+        "quantite": "selon le goût"
+      }
+    ],
+    "etapes": [
+      "Faites bouillir les tomates mixées dans une casserole sans couvercle jusqu'à ce que toute l'eau s'évapore et qu'il ne reste qu'une pâte épaisse.",
+      "Dans une autre grande casserole, faites chauffer l'huile.",
+      "Ajoutez les oignons finement émincés et laissez-les frire jusqu'à ce qu'ils soient légèrement dorés.",
+      "Ajoutez le concentré de tomate et mélangez bien.",
+      "Laissez frire environ 5 minutes en remuant pour enlever l'acidité.",
+      "Incorporez la purée de tomates cuite précédemment.",
+      "Laissez mijoter à feu moyen en remuant régulièrement.",
+      "Ajoutez l'ail, le gingembre, le piment en poudre et les crevettes séchées moulues.",
+      "Laissez la sauce cuire et réduire jusqu'à ce qu'elle prenne une couleur rouge très sombre (presque noire) et que l'huile remonte totalement à la surface.",
+      "Assaisonnez avec le sel et le cube à la fin.",
+      "Laissez refroidir. La sauce doit être dense et riche en goût."
+    ],
+    "temps_preparation": "20 min",
+    "temps_cuisson": "1 h 15 min",
+    "image": "assets/image/dja.png"
+  },
+  {
+    "id": 19,
+    "titre": "Klui-Klui (Bâtonnets d'arachide)",
+    "categorie": "Accompagnement",
+    "ingredients": [
+      {
+        "nom": "Arachides grillées et décortiquées",
+        "quantite": "500 g"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "1 pincée"
+      },
+      {
+        "nom": "Piment sec en poudre",
+        "quantite": "1/2 cuillère à café"
+      },
+      {
+        "nom": "Gingembre frais râpé",
+        "quantite": "1 cuillère à café"
+      },
+      {
+        "nom": "Huile d'arachide",
+        "quantite": "pour la friture"
+      }
+    ],
+    "etapes": [
+      "Mixez les arachides grillées jusqu'à obtenir une pâte lisse et huileuse (beurre d'arachide naturel).",
+      "Mettez la pâte dans un linge propre et pressez-la vigoureusement (ou utilisez une presse) pour extraire le maximum d'huile. Cette étape est cruciale pour obtenir le tourteau.",
+      "Placez le tourteau (la pâte dégraissée) dans un saladier.",
+      "Ajoutez le sel, le piment et le gingembre.",
+      "Pétrissez la pâte à la main. Si elle est trop sèche, ajoutez quelques gouttes d'eau pour la rendre malléable.",
+      "Prélevez de petites portions et roulez-les entre vos paumes ou sur une planche pour former de fins bâtonnets ou des spirales.",
+      "Faites chauffer l'huile d'arachide extraite précédemment (complétée si besoin) dans une poêle.",
+      "Faites frire les bâtonnets jusqu'à ce qu'ils deviennent bien durs et prennent une couleur brun foncé.",
+      "Laissez refroidir complètement pour qu'ils deviennent parfaitement croquants."
+    ],
+    "temps_preparation": "40 min",
+    "temps_cuisson": "15 min",
+    "image": "assets/image/klui.jpg"
+  },
+  {
+    "id": 20,
+    "titre": "Dakouin",
+    "categorie": "Plat principal",
+    "ingredients": [
+      {
+        "nom": "Gari (Farine de manioc)",
+        "quantite": "500 g"
+      },
+      {
+        "nom": "Poissons frais (Dorade ou Bar)",
+        "quantite": "3 morceaux"
+      },
+      {
+        "nom": "Poissons fumés",
+        "quantite": "2 morceaux"
+      },
+      {
+        "nom": "Crabe (optionnel)",
+        "quantite": "2 ou 3"
+      },
+      {
+        "nom": "Tomates fraîches et oignons mixés",
+        "quantite": "300 g"
+      },
+      {
+        "nom": "Huile de palme (Zomi)",
+        "quantite": "100 ml"
+      },
+      {
+        "nom": "Piment vert",
+        "quantite": "2 ou 3"
+      },
+      {
+        "nom": "Crevettes séchées moulues",
+        "quantite": "2 cuillères à soupe"
+      },
+      {
+        "nom": "Sel et poivre",
+        "quantite": "selon le goût"
+      }
+    ],
+    "etapes": [
+      "Nettoyez les poissons frais et les crabes.",
+      "Faites-les mariner légèrement avec du sel et du poivre.",
+      "Dans une grande casserole, faites chauffer l'huile de palme.",
+      "Ajoutez les oignons émincés et le mélange tomate/oignon mixé. Laissez frire 10 minutes.",
+      "Ajoutez environ 1 litre d'eau, les poissons fumés, les crevettes moulues et les crabes. Portez à ébullition.",
+      "Plongez délicatement les morceaux de poisson frais dans la sauce bouillante.",
+      "Ajoutez les piments entiers. Laissez cuire 15 à 20 minutes à feu moyen.",
+      "Une fois le poisson cuit, retirez délicatement les morceaux de poisson et les crabes avec un peu de sauce et mettez-les de côté dans un plat.",
+      "Goûtez le bouillon restant dans la casserole (il doit être très savoureux). Rectifiez l'assaisonnement.",
+      "Réduisez le feu au minimum. Versez le Gari en pluie dans le bouillon tout en remuant énergiquement avec une spatule en bois (comme pour faire une pâte).",
+      "La pâte doit être homogène, ni trop dure ni trop molle. Éteignez le feu.",
+      "Servez la pâte de Gari chaude dans une assiette, surmontée des poissons, des crabes et du reste de la sauce réservée."
+    ],
+    "temps_preparation": "25 min",
+    "temps_cuisson": "40 min",
+    "image": "assets/image/dakouin.png"
+  }
 ]

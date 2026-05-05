@@ -14,7 +14,7 @@ class SplashController extends GetxController
     super.onInit();
     animationController = AnimationController(
       vsync: this,
-      duration: Duration(seconds: 6),
+      duration: Duration(seconds: 2),
     );
     animation = CurvedAnimation(
       parent: animationController,
@@ -24,27 +24,20 @@ class SplashController extends GetxController
     _navigateToHome();
   }
 
-
-
   void _navigateToHome() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     bool isFirstTime = prefs.getBool('isFirstTime') ?? true;
-    
+
     if (isFirstTime) {
       await Future.delayed(Duration(seconds: 4));
       Get.off(() => IntroView(),
           transition: Transition.fadeIn, duration: Duration(seconds: 1));
-    }
-
-    else {
+    } else {
+      await Future.delayed(Duration(seconds: 4));
       Get.off(() => TabPages(),
           transition: Transition.fadeIn, duration: Duration(seconds: 1));
     }
   }
-  //  void _navigateToHome() async {
-  //   await Future.delayed(Duration(seconds: 4));
-  //   Get.off(() => HomePage(), transition: Transition.fadeIn, duration: Duration(seconds: 1));
-  // }
 
   @override
   void onClose() {

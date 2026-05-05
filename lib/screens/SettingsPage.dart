@@ -89,10 +89,14 @@ class SettingsPage extends StatelessWidget {
               onTap: () {
                 //   Get.toNamed('/review');
                 //  openPlayStore();
-                Get.snackbar(
-                  "Avis",
-                  "Bientôt disponible",
-                  snackPosition: SnackPosition.BOTTOM,
+                final context = Get.overlayContext;
+
+                ScaffoldMessenger.of(context!).showSnackBar(
+                  SnackBar(
+                    content: Text("Bientôt disponible"),
+                    behavior: SnackBarBehavior.floating,
+                    backgroundColor: Colors.redAccent,
+                  ),
                 );
               },
             ),
@@ -105,16 +109,27 @@ class SettingsPage extends StatelessWidget {
                 final hasInternet = await NetworkUtils.hasInternet();
 
                 if (!hasInternet) {
-                  Get.snackbar(
-                    "Connexion requise",
-                    "Veuillez activer votre connexion internet pour consulter la politique de confidentialité.",
-                    snackPosition: SnackPosition.BOTTOM,
-                    backgroundColor: Colors.red.shade600,
-                    colorText: Colors.white,
-                    margin: const EdgeInsets.all(16),
-                    borderRadius: 12,
-                    icon: const Icon(Icons.wifi_off, color: Colors.white),
-                    duration: const Duration(seconds: 3),
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Row(
+                        children: const [
+                          Icon(Icons.wifi_off, color: Colors.white),
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              "Veuillez activer votre connexion internet pour consulter la politique de confidentialité.",
+                            ),
+                          ),
+                        ],
+                      ),
+                      backgroundColor: Colors.redAccent,
+                      behavior: SnackBarBehavior.floating,
+                      margin: const EdgeInsets.all(16),
+                      duration: const Duration(seconds: 3),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
                   );
                   return;
                 }

@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:wanriteyo/models/recipeModel.dart';
 
-
 class RecetteService {
   Future<List<Recette>> chargerRecettes() async {
     final data = await rootBundle.loadString('assets/recettes.json');

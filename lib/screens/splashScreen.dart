@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wanriteyo/controllers/splashController.dart';
 
-
 class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -15,14 +14,16 @@ class SplashScreen extends StatelessWidget {
           AnimatedContainer(
             duration: Duration(seconds: 6),
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Color(0xFFF7F7AA), // Première couleur du dégradé
-                  Color(0xFFF7F7AA),
-                ],
-              ),
+              color: Colors.white,
+              // gradient: LinearGradient(
+              //   begin: Alignment.topLeft,
+              //   end: Alignment.bottomRight,
+              //   colors: [
+              //     // primaryColor, // Première couleur du dégradé
+              //     // secondaryColor,
+              //     Colors.white,
+              //   ],
+              // ),
             ),
           ),
           // Contenu central
@@ -33,9 +34,9 @@ class SplashScreen extends StatelessWidget {
                 ScaleTransition(
                   scale: controller.animation,
                   child: Image.asset(
-                    'assets/lo.png',
-                    width: 150,
-                    height: 180,
+                    'assets/logo.png',
+                    width: 200,
+                    height: 220,
                   ),
                 ),
                 SizedBox(height: 20),

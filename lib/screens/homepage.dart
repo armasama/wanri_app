@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:app_settings/app_settings.dart';
 import 'package:flutter/material.dart';
@@ -5,6 +6,8 @@ import 'package:get/get.dart';
 import 'package:in_app_update/in_app_update.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:wanriteyo/models/yoghoutModel.dart';
 import 'package:wanriteyo/providers/theme_provider.dart';
 import 'package:wanriteyo/controllers/HomeController.dart';
 import 'package:wanriteyo/models/recipeModel.dart';
@@ -35,30 +38,40 @@ int extractMinutes(String input) {
 }
 
 class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
+  late PageController _pageController;
+  int _currentPage = 0;
+  Timer? _timer;
+
   @override
   void initState() {
     super.initState();
+    _pageController = PageController(viewportFraction: 0.85);
+
+    _timer = Timer.periodic(const Duration(seconds: 3), (timer) {
+      if (_currentPage < yogurtList.length - 1) {
+        _currentPage++;
+      } else {
+        _currentPage = 0;
+      }
+
+      _pageController.animateToPage(
+        _currentPage,
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeInOut,
+      );
+    });
     _charger();
     _homeController.textEditingController.clear();
     WidgetsBinding.instance.addObserver(this); // Ajout de l'observateur
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _appFullyStarted = true;
       _checkInternetAndPrompt();
-      
-   
     });
-    // _checkFirstTime();
-    //_startInactivityTimer(); // Démarre le timer à l'initialisation
-    // _checkForUpdates();
     _checkInternetConnection();
-
-
-    
   }
 
-bool _appFullyStarted = false;
-bool _dataLoaded = false;
-
+  bool _appFullyStarted = false;
+  bool _dataLoaded = false;
 
   // ignore: unused_field
   AppUpdateInfo? _updateInfo;
@@ -107,7 +120,7 @@ bool _dataLoaded = false;
   //           child: const Text("Ignorer"),
   //           onPressed: () {
   //            Navigator.of(con, rootNavigator: true).pop();
-             
+
   //           },
   //         ),
   //         TextButton(
@@ -125,43 +138,42 @@ bool _dataLoaded = false;
   //   );
   // }
 
-bool _dialogShown = false;
+  bool _dialogShown = false;
 
   void _showInternetDialog() {
-  if (!mounted) return;
-  if (_dialogShown) return;
+    if (!mounted) return;
+    if (_dialogShown) return;
 
-  _dialogShown = true;
+    _dialogShown = true;
 
-  showDialog(
-    context: context,
-    barrierDismissible: false,
-    builder: (con) => AlertDialog(
-      title: const Text("Connexion Internet désactivée"),
-      content: const Text(
-        "Pour vérifier les mises à jour, il est recommandé d'activer votre connexion Internet.",
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (con) => AlertDialog(
+        title: const Text("Connexion Internet désactivée"),
+        content: const Text(
+          "Pour vérifier les mises à jour, il est recommandé d'activer votre connexion Internet.",
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              _dialogShown = false;
+              Navigator.of(con).pop();
+            },
+            child: const Text("Ignorer"),
+          ),
+          TextButton(
+            onPressed: () {
+              _dialogShown = false;
+              Navigator.of(con).pop();
+              AppSettings.openAppSettings(type: AppSettingsType.wifi);
+            },
+            child: const Text("Activer"),
+          ),
+        ],
       ),
-      actions: [
-        TextButton(
-          onPressed: () {
-            _dialogShown = false;
-            Navigator.of(con).pop();
-          },
-          child: const Text("Ignorer"),
-        ),
-        TextButton(
-          onPressed: () {
-            _dialogShown = false;
-            Navigator.of(con).pop();
-            AppSettings.openAppSettings(type: AppSettingsType.wifi);
-          },
-          child: const Text("Activer"),
-        ),
-      ],
-    ),
-  );
-}
-
+    );
+  }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
@@ -172,11 +184,12 @@ bool _dialogShown = false;
   }
 
   @override
-void dispose() {
-  WidgetsBinding.instance.removeObserver(this);
-  super.dispose();
-}
-
+  void dispose() {
+    _timer?.cancel();
+    _pageController.dispose();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
 
   // Méthode pour vérifier les mises à jour
   Future<void> _checkForUpdates() async {
@@ -222,7 +235,7 @@ void dispose() {
       _recettes = recettes;
       _filtrees = recettes;
       _randomRecettes = List<Recette>.from(_filtrees)..shuffle();
-       _dataLoaded = true;
+      _dataLoaded = true;
     });
   }
 
@@ -260,6 +273,7 @@ void dispose() {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
+                              // "Nàsúbà 👋🏿!,\non mange quoi ?",
                               "Nàsúbà 👋🏿!,\non mange quoi ?",
                               style: TextStyle(
                                 fontSize: 20,
@@ -272,14 +286,12 @@ void dispose() {
                               "Recherchez les ingrédients",
                               style: TextStyle(
                                 fontSize: 16,
-                                color:
-                                    isDarkMode ? Colors.white70 : Colors.grey,
+                                color: isDarkMode ? Colors.white : Colors.grey,
                               ),
                             ),
                           ],
                         ),
-                        Lottie.asset('assets/json/chef1.json',
-                            height: 80),
+                        Lottie.asset('assets/json/chef1.json', height: 80),
                       ],
                     ),
                   ),
@@ -315,10 +327,11 @@ void dispose() {
                       decoration: InputDecoration(
                         prefixIcon:
                             const Icon(Icons.search, color: Colors.grey),
+                        hintStyle: TextStyle(
+                            color: isDarkMode ? Colors.white : Colors.black),
                         hintText: 'Rechercher...',
                         filled: true,
-                        fillColor:
-                            isDarkMode ? Colors.grey[850] : Colors.grey[200],
+                        fillColor: isDarkMode ? Colors.white : Colors.grey[200],
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(20),
                           borderSide: BorderSide.none,
@@ -417,6 +430,155 @@ void dispose() {
                     child: MyListView(),
                   ),
                   SizedBox(
+                    height: 20,
+                  ),
+
+                  // 🔥 SECTION YAOURT (STYLE QUICK RECIPES)
+                  SizedBox(
+                    height: 300,
+                    child: Column(
+                      children: [
+                        // 🔹 HEADER (même style que QuickRecipes)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "Yaourts disponibles 🥛",
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
+                                  color:
+                                      isDarkMode ? Colors.white : primaryColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(height: 10),
+
+                        // 🔹 CAROUSEL
+                        Expanded(
+                          child: GestureDetector(
+                            onPanDown: (_) => _timer?.cancel(),
+                            onPanCancel: () => _restartAutoScroll(),
+                            onPanEnd: (_) => _restartAutoScroll(),
+                            child: PageView.builder(
+                              controller: _pageController,
+                              itemCount: yogurtList.length,
+                              onPageChanged: (index) {
+                                setState(() {
+                                  _currentPage = index;
+                                });
+                              },
+                              itemBuilder: (context, index) {
+                                final product = yogurtList[index];
+
+                                return Container(
+                                  width: 200,
+                                  margin: const EdgeInsets.symmetric(
+                                      horizontal: 10),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(15),
+                                    image: DecorationImage(
+                                      image: AssetImage(product.image),
+                                      fit: BoxFit.cover,
+                                      onError: (_, __) {},
+                                      colorFilter: ColorFilter.mode(
+                                        Colors.black.withOpacity(0.5),
+                                        BlendMode.darken,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      // 🔹 NOM PRODUIT
+                                      Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Text(
+                                          product.name,
+                                          style: context.textTheme.titleLarge!
+                                              .copyWith(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+
+                                      // 🔹 PRIX
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 8.0),
+                                        child: Text(
+                                          product.price,
+                                          style: const TextStyle(
+                                              color: Colors.white),
+                                        ),
+                                      ),
+
+                                      const SizedBox(height: 6),
+
+                                      // 🔹 BOUTON COMMANDER
+                                      Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: ElevatedButton(
+                                          onPressed: () =>
+                                              orderOnWhatsApp(product),
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor: primaryColor,
+                                            minimumSize:
+                                                const Size(double.infinity, 40),
+                                          ),
+                                          child: const Text(
+                                            "Commander",
+                                            style:
+                                                TextStyle(color: Colors.white),
+                                          ),
+                                        ),
+                                      ),
+
+                                      const SizedBox(height: 8),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ),
+
+                        // 🔵 DOTS (inchangé)
+                        const SizedBox(height: 10),
+
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: List.generate(
+                            yogurtList.length,
+                            (index) => AnimatedContainer(
+                              duration: const Duration(milliseconds: 300),
+                              margin: const EdgeInsets.symmetric(horizontal: 4),
+                              width: _currentPage == index ? 12 : 8,
+                              height: _currentPage == index ? 12 : 8,
+                              decoration: BoxDecoration(
+                                color: _currentPage == index
+                                    ? primaryColor
+                                    : Colors.grey,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  SizedBox(
                     height: 10,
                   ),
                   Container(
@@ -487,7 +649,7 @@ void dispose() {
                       ColorFilter.mode(Colors.black38, BlendMode.darken),
                   fit: BoxFit.cover,
                   image: AssetImage(image),
-                   onError: (_, __) {},
+                  onError: (_, __) {},
                 ),
               ),
               child: Center(
@@ -507,7 +669,6 @@ void dispose() {
       ),
     );
   }
-
 
   Widget MyListView() {
     if (!_dataLoaded) {
@@ -537,7 +698,7 @@ void dispose() {
                 borderRadius: BorderRadius.circular(15),
                 image: DecorationImage(
                   fit: BoxFit.cover,
-                   onError: (_, __) {},
+                  onError: (_, __) {},
                   image: AssetImage(recette.image),
                   colorFilter: ColorFilter.mode(
                     Colors.black.withOpacity(0.5),
@@ -585,11 +746,72 @@ void dispose() {
     );
   }
 
+  final List<YogurtProduct> yogurtList = [
+    YogurtProduct(
+      name: "Yaourt nature",
+      image: "assets/1.jpeg",
+      price: "500 FCFA",
+    ),
+    YogurtProduct(
+      name: "Déguê",
+      image: "assets/2.jpeg",
+      price: "500 FCFA",
+    ),
+    YogurtProduct(
+      name: "Yaourt nature",
+      image: "assets/3.jpeg",
+      price: "1000 FCFA",
+    ),
+    YogurtProduct(
+      name: "Dêguê",
+      image: "assets/4.jpeg",
+      price: "1000 FCFA",
+    ),
+  ];
+  void _restartAutoScroll() {
+    _timer = Timer.periodic(const Duration(seconds: 3), (timer) {
+      if (_currentPage < yogurtList.length - 1) {
+        _currentPage++;
+      } else {
+        _currentPage = 0;
+      }
+
+      _pageController.animateToPage(
+        _currentPage,
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeInOut,
+      );
+    });
+  }
+
   void refreshRandom() {
     setState(() {
       _randomRecettes.shuffle();
       _homeController.textEditingController.clear();
     });
+  }
+
+  Future<void> orderOnWhatsApp(YogurtProduct product) async {
+    final phone = "22966056256";
+
+    final message =
+        "Bonjour, je souhaite commander : ${product.name} (${product.price})";
+
+    final uri = Uri.parse(
+      "https://wa.me/$phone?text=${Uri.encodeComponent(message)}",
+    );
+
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } else {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("Impossible d’ouvrir WhatsApp"),
+          ),
+        );
+      }
+    }
   }
 
   Widget QuickRecipesWidget(List<Recette> toutesRecettes) {
@@ -659,7 +881,7 @@ void dispose() {
                       borderRadius: BorderRadius.circular(15),
                       image: DecorationImage(
                         fit: BoxFit.cover,
-                         onError: (_, __) {},
+                        onError: (_, __) {},
                         image: AssetImage(recette.image),
                         colorFilter: ColorFilter.mode(
                           Colors.black.withOpacity(0.5),

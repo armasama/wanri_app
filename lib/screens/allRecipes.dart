@@ -72,9 +72,7 @@ class _RecipeCard extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 14),
         decoration: BoxDecoration(
-          color: isDarkMode
-              ? const Color(0xFF1E1E1E)
-              : const Color(0xFFF6F6F6),
+          color: isDarkMode ? const Color(0xFF1E1E1E) : const Color(0xFFF6F6F6),
           borderRadius: BorderRadius.circular(18),
         ),
         child: Row(
@@ -144,8 +142,7 @@ class _RecipeCard extends StatelessWidget {
               child: Icon(
                 Icons.chevron_right_rounded,
                 size: 28,
-                color:
-                    isDarkMode ? Colors.grey.shade600 : Colors.grey.shade500,
+                color: isDarkMode ? Colors.grey.shade600 : Colors.grey.shade500,
               ),
             ),
           ],
@@ -169,18 +166,14 @@ class _EmptyState extends StatelessWidget {
           Icon(
             Icons.no_food_outlined,
             size: 64,
-            color: isDarkMode
-                ? Colors.grey.shade600
-                : Colors.grey.shade400,
+            color: isDarkMode ? Colors.grey.shade600 : Colors.grey.shade400,
           ),
           const SizedBox(height: 12),
           Text(
             "Aucune recette disponible",
             style: TextStyle(
               fontSize: 16,
-              color: isDarkMode
-                  ? Colors.grey.shade400
-                  : Colors.grey.shade700,
+              color: isDarkMode ? Colors.grey.shade400 : Colors.grey.shade700,
             ),
           ),
         ],

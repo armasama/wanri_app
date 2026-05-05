@@ -57,8 +57,7 @@ class AllCategories extends StatelessWidget {
 
           final recettes = snapshot.data ?? [];
 
-          final categories =
-              recettes.map((r) => r.categorie).toSet().toList();
+          final categories = recettes.map((r) => r.categorie).toSet().toList();
 
           if (categories.isEmpty) {
             return const _EmptyState();
@@ -75,8 +74,8 @@ class AllCategories extends StatelessWidget {
             ),
             itemBuilder: (context, index) {
               final category = categories[index];
-              final image = categoryImages[category] ??
-                  'assets/image/default.jpg';
+              final image =
+                  categoryImages[category] ?? 'assets/image/default.jpg';
 
               return _CategoryCard(
                 category: category,

@@ -15,8 +15,7 @@ class _PrivacyPolicyPageState extends State<PrivacyPolicyPage> {
   late final WebViewController _controller;
   bool isLoading = true;
 
-  final String privacyUrl =
-      "https://wanriteyo.netlify.app/privacy_policy"; 
+  final String privacyUrl = "https://wanriteyo.netlify.app/privacy_policy";
   @override
   void initState() {
     super.initState();

@@ -5,7 +5,7 @@
         android:enableOnBackInvokedCallback="true"    
         android:label="wanriteyo"
         android:name="${applicationName}"
-        android:icon="@mipmap/lo">
+        android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
             android:exported="true"

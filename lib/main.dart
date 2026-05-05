@@ -18,8 +18,10 @@ import 'package:wanriteyo/screens/tabPage.dart';
 import 'package:wanriteyo/screens/type_menu.dart';
 import 'package:wanriteyo/services/bindings.dart';
 
-void main() {
- 
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await GetStorage.init();
+  await MobileAds.instance.initialize();
   runApp(
     MultiProvider(
       providers: [
@@ -28,10 +30,6 @@ void main() {
       child: MyApp(),
     ),
   );
-
-  WidgetsFlutterBinding.ensureInitialized();
-  MobileAds.instance.initialize();
-  GetStorage.init();
 }
 
 class MyApp extends StatelessWidget {
@@ -56,12 +54,11 @@ class MyApp extends StatelessWidget {
         GlobalMaterialLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-     
       onUnknownRoute: (settings) {
-  debugPrint('Unknown route: ${settings.name}');
-  return MaterialPageRoute(builder: (_) => HomePage());
-},
-
+        return GetPageRoute(
+          page: () => HomePage(),
+        );
+      },
       getPages: [
         GetPage(
           name: '/splash',

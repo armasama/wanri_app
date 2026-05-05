@@ -15,8 +15,7 @@ class QuickRecipesPage extends StatelessWidget {
     bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
 
     // On récupère toutes les recettes depuis Get.arguments
-    final List<Recette> toutesRecettes =
-        Get.arguments as List<Recette>;
+    final List<Recette> toutesRecettes = Get.arguments as List<Recette>;
 
     // Filtrer recettes rapides (≤ 10 min)
     final quickRecipes = toutesRecettes
@@ -25,8 +24,11 @@ class QuickRecipesPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Recettes rapides"),
-        backgroundColor: Colors.transparent,
+        title: Text(
+          "Recettes rapides",
+          style: TextStyle(color: isDarkMode ? Colors.white : primaryColor),
+        ),
+        backgroundColor: isDarkMode ? const Color(0xFF121212) : Colors.white,
         elevation: 0,
         iconTheme: IconThemeData(
           color: isDarkMode ? Colors.white : Colors.black,
@@ -37,6 +39,7 @@ class QuickRecipesPage extends StatelessWidget {
           color: isDarkMode ? Colors.white : primaryColor,
         ),
       ),
+      backgroundColor: isDarkMode ? const Color(0xFF121212) : Colors.white,
       body: Padding(
         padding: const EdgeInsets.all(12),
         child: GridView.builder(
