@@ -18,6 +18,7 @@ class AllCategories extends StatelessWidget {
     'Dessert': 'assets/image/des.jpg',
     'Entrée': 'assets/image/entree.jpg',
     'Snacks': 'assets/image/tale.png',
+    'Boissons': 'assets/image/entree.jpg',
   };
 
   @override
