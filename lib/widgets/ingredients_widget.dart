@@ -2,6 +2,30 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:wanriteyo/screens/constants.dart';
 
+
+// 🔹 VERSION WIDGET (recommandée)
+class IngredientsWidget extends StatelessWidget {
+  final bool isDarkMode;
+  final List ingredients;
+
+  const IngredientsWidget({
+    super.key,
+    required this.isDarkMode,
+    required this.ingredients,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ingredientsGridView(
+      isDarkMode: isDarkMode,
+      ingredients: ingredients,
+    );
+  }
+}
+
+
+
+
 Widget ingredientsGridView({
   required bool isDarkMode,
   required List ingredients,

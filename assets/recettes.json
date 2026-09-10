@@ -183,50 +183,50 @@
     "image": "assets/image/amiwo.png"
   },
   {
-  "id": 4,
-  "titre": "Watché (Atassi)",
-  "categorie": "Plat principal",
-  "ingredients": [
-    {
-      "nom": "Riz",
-      "quantite": "300 g"
-    },
-    {
-      "nom": "Haricots secs (niébé)",
-      "quantite": "200 g"
-    },
-    {
-      "nom": "Oignon",
-      "quantite": "1 moyen"
-    },
-    {
-      "nom": "Huile végétale",
-      "quantite": "4 cuillères à soupe"
-    },
-    {
-      "nom": "Sel",
-      "quantite": "selon le goût"
-    },
-    {
-      "nom": "Eau",
-      "quantite": "environ 1,5 litre"
-    }
-  ],
-  "etapes": [
-    "Triez et lavez soigneusement les haricots, puis mettez-les dans une casserole avec une grande quantité d'eau.",
-    "Faites-les cuire à feu moyen jusqu'à ce qu'ils soient presque tendres.",
-    "Rincez le riz à l'eau claire puis ajoutez-le dans la casserole contenant les haricots. Mélangez délicatement.",
-    "Ajoutez l'oignon entier ou finement émincé, puis salez selon votre goût.",
-    "Laissez cuire à feu moyen jusqu'à ce que le riz et les haricots soient bien cuits et que l'eau soit presque totalement absorbée.",
-    "Retirez l'oignon si vous l'avez laissé entier.",
-    "Ajoutez ensuite l'huile végétale et mélangez doucement pour bien enrober le riz et les haricots.",
-    "Laissez cuire encore quelques minutes à feu doux afin que les saveurs se mélangent bien.",
-    "Servez chaud accompagné d'une sauce tomate-oignon-piment (voir recette 'Sauce tomate béninoise' ou 'Sauce piment béninoise')."
-  ],
-  "temps_preparation": "15 min",
-  "temps_cuisson": "40 min",
-  "image": "assets/image/watche.png"
-},
+    "id": 4,
+    "titre": "Watché (Atassi)",
+    "categorie": "Plat principal",
+    "ingredients": [
+      {
+        "nom": "Riz",
+        "quantite": "300 g"
+      },
+      {
+        "nom": "Haricots secs (niébé)",
+        "quantite": "200 g"
+      },
+      {
+        "nom": "Oignon",
+        "quantite": "1 moyen"
+      },
+      {
+        "nom": "Huile végétale",
+        "quantite": "4 cuillères à soupe"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "selon le goût"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "environ 1,5 litre"
+      }
+    ],
+    "etapes": [
+      "Triez et lavez soigneusement les haricots, puis mettez-les dans une casserole avec une grande quantité d'eau.",
+      "Faites-les cuire à feu moyen jusqu'à ce qu'ils soient presque tendres.",
+      "Rincez le riz à l'eau claire puis ajoutez-le dans la casserole contenant les haricots. Mélangez délicatement.",
+      "Ajoutez l'oignon entier ou finement émincé, puis salez selon votre goût.",
+      "Laissez cuire à feu moyen jusqu'à ce que le riz et les haricots soient bien cuits et que l'eau soit presque totalement absorbée.",
+      "Retirez l'oignon si vous l'avez laissé entier.",
+      "Ajoutez ensuite l'huile végétale et mélangez doucement pour bien enrober le riz et les haricots.",
+      "Laissez cuire encore quelques minutes à feu doux afin que les saveurs se mélangent bien.",
+      "Servez chaud accompagné d'une sauce tomate-oignon-piment (voir recette 'Sauce tomate béninoise' ou 'Sauce piment béninoise')."
+    ],
+    "temps_preparation": "15 min",
+    "temps_cuisson": "40 min",
+    "image": "assets/image/watche.png"
+  },
   {
     "id": 5,
     "titre": "Toubani",
@@ -564,93 +564,93 @@
     "temps_cuisson": "10 min",
     "image": "assets/image/piment.png"
   },
- {
-  "id": 14,
-  "titre": "Akassa",
-  "categorie": "Plat principal",
-  "ingredients": [
-    {
-      "nom": "Farine de maïs fermenté (Mawè)",
-      "quantite": "500 g"
-    },
-    {
-      "nom": "Eau",
-      "quantite": "1 à 1,2 litre"
-    },
-    {
-      "nom": "Sel",
-      "quantite": "1 pincée (facultatif)"
-    }
-  ],
-  "etapes": [
-    "Diluez la farine de maïs fermenté (Mawè) dans un peu d'eau froide jusqu'à obtenir un mélange lisse sans grumeaux.",
-    "Portez le reste de l'eau à ébullition dans une marmite.",
-    "Versez progressivement le mélange de maïs dilué dans l'eau bouillante en remuant constamment avec une spatule en bois.",
-    "Continuez à remuer jusqu'à ce que la préparation épaississe et prenne une texture lisse et élastique.",
-    "Laissez cuire à feu doux pendant environ 10 à 15 minutes en remuant régulièrement pour éviter que ça colle.",
-    "Retirez du feu et servez chaud, accompagné de sauce (moyo, dja, sauce tomate, poisson ou viande)."
-  ],
-  "temps_preparation": "10 min",
-  "temps_cuisson": "15 min",
-  "image": "assets/image/akasa.png"
-},
+  {
+    "id": 14,
+    "titre": "Akassa",
+    "categorie": "Plat principal",
+    "ingredients": [
+      {
+        "nom": "Farine de maïs fermenté (Mawè)",
+        "quantite": "500 g"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "1 à 1,2 litre"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "1 pincée (facultatif)"
+      }
+    ],
+    "etapes": [
+      "Diluez la farine de maïs fermenté (Mawè) dans un peu d'eau froide jusqu'à obtenir un mélange lisse sans grumeaux.",
+      "Portez le reste de l'eau à ébullition dans une marmite.",
+      "Versez progressivement le mélange de maïs dilué dans l'eau bouillante en remuant constamment avec une spatule en bois.",
+      "Continuez à remuer jusqu'à ce que la préparation épaississe et prenne une texture lisse et élastique.",
+      "Laissez cuire à feu doux pendant environ 10 à 15 minutes en remuant régulièrement pour éviter que ça colle.",
+      "Retirez du feu et servez chaud, accompagné de sauce (moyo, dja, sauce tomate, poisson ou viande)."
+    ],
+    "temps_preparation": "10 min",
+    "temps_cuisson": "15 min",
+    "image": "assets/image/akasa.png"
+  },
 
   {
-  "id": 15,
-  "titre": "Gari Yiyan (Gari Foto)",
-  "categorie": "Plat principal",
-  "ingredients": [
-    {
-      "nom": "Gari (semoule de manioc)",
-      "quantite": "250 g"
-    },
-    {
-      "nom": "Huile végétale ou de palme",
-      "quantite": "3 cuillères à soupe"
-    },
-    {
-      "nom": "Tomates fraîches concassées",
-      "quantite": "2"
-    },
-    {
-      "nom": "Oignon émincé",
-      "quantite": "1"
-    },
-    {
-      "nom": "Œufs",
-      "quantite": "2"
-    },
-    {
-      "nom": "Piment en poudre ou frais",
-      "quantite": "selon le goût"
-    },
-    {
-      "nom": "Sel",
-      "quantite": "1 pincée"
-    },
-    {
-      "nom": "Cube de bouillon",
-      "quantite": "1"
-    },
-    {
-      "nom": "Eau tiède",
-      "quantite": "environ 80 ml (soit 1/3 du volume de gari)"
-    }
-  ],
-  "etapes": [
-    "Mettez le gari dans un bol et humidifiez-le avec environ 80 ml d'eau tiède (l'eau doit être absorbée sans détremper le gari). Laissez reposer 5 minutes pour qu'il ramollisse.",
-    "Faites chauffer l'huile dans une poêle et faites revenir les oignons jusqu'à ce qu'ils soient translucides.",
-    "Ajoutez les tomates et le piment, puis laissez mijoter pendant 5 minutes à feu moyen.",
-    "Battez les œufs et versez-les dans la sauce en remuant pour obtenir des œufs brouillés intégrés à la sauce.",
-    "Assaisonnez avec le sel et le cube de bouillon émietté.",
-    "Incorporez progressivement le gari humidifié dans la poêle tout en mélangeant énergiquement pour bien enrober les grains.",
-    "Laissez chauffer 2 à 3 minutes à feu doux en remuant constamment pour que le gari soit bien 'grillé' (yiyan).",
-    "Servez chaud, éventuellement accompagné de poisson frit ou de bananes plantains."
-  ],
-  "temps_preparation": "10 min",
-  "temps_cuisson": "5 min",
-  "image": "assets/image/gy.png"
-},
+    "id": 15,
+    "titre": "Gari Yiyan (Gari Foto)",
+    "categorie": "Plat principal",
+    "ingredients": [
+      {
+        "nom": "Gari (semoule de manioc)",
+        "quantite": "250 g"
+      },
+      {
+        "nom": "Huile végétale ou de palme",
+        "quantite": "3 cuillères à soupe"
+      },
+      {
+        "nom": "Tomates fraîches concassées",
+        "quantite": "2"
+      },
+      {
+        "nom": "Oignon émincé",
+        "quantite": "1"
+      },
+      {
+        "nom": "Œufs",
+        "quantite": "2"
+      },
+      {
+        "nom": "Piment en poudre ou frais",
+        "quantite": "selon le goût"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "1 pincée"
+      },
+      {
+        "nom": "Cube de bouillon",
+        "quantite": "1"
+      },
+      {
+        "nom": "Eau tiède",
+        "quantite": "environ 80 ml (soit 1/3 du volume de gari)"
+      }
+    ],
+    "etapes": [
+      "Mettez le gari dans un bol et humidifiez-le avec environ 80 ml d'eau tiède (l'eau doit être absorbée sans détremper le gari). Laissez reposer 5 minutes pour qu'il ramollisse.",
+      "Faites chauffer l'huile dans une poêle et faites revenir les oignons jusqu'à ce qu'ils soient translucides.",
+      "Ajoutez les tomates et le piment, puis laissez mijoter pendant 5 minutes à feu moyen.",
+      "Battez les œufs et versez-les dans la sauce en remuant pour obtenir des œufs brouillés intégrés à la sauce.",
+      "Assaisonnez avec le sel et le cube de bouillon émietté.",
+      "Incorporez progressivement le gari humidifié dans la poêle tout en mélangeant énergiquement pour bien enrober les grains.",
+      "Laissez chauffer 2 à 3 minutes à feu doux en remuant constamment pour que le gari soit bien 'grillé' (yiyan).",
+      "Servez chaud, éventuellement accompagné de poisson frit ou de bananes plantains."
+    ],
+    "temps_preparation": "10 min",
+    "temps_cuisson": "5 min",
+    "image": "assets/image/gy.jpg"
+  },
 
   {
     "id": 16,
@@ -701,111 +701,111 @@
     "image": "assets/image/ata.png"
   },
 
-{
-  "id": 17,
-  "titre": "Massa (Galettes de riz sucrées)",
-  "categorie": "Dessert",
-  "ingredients": [
-    {
-      "nom": "Riz blanc (brisures de riz)",
-      "quantite": "500 g"
-    },
-    {
-      "nom": "Sucre en poudre",
-      "quantite": "150 g"
-    },
-    {
-      "nom": "Levure boulangère sèche",
-      "quantite": "1 cuillère à café"
-    },
-    {
-      "nom": "Eau",
-      "quantite": "environ 500 ml"
-    },
-    {
-      "nom": "Sel",
-      "quantite": "1 pincée"
-    },
-    {
-      "nom": "Huile végétale",
-      "quantite": "pour la cuisson"
-    }
-  ],
-  "etapes": [
-    "Lavez soigneusement le riz et faites-le tremper dans de l'eau pendant toute une nuit (ou au moins 6 heures).",
-    "Égouttez le riz et mixez-le avec un peu d'eau jusqu'à obtenir une pâte très lisse et fluide.",
-    "Prélevez une petite louche de cette pâte et faites-la cuire quelques minutes avec un peu d'eau pour obtenir une bouillie légère (cette étape aide à la fermentation).",
-    "Mélangez cette bouillie avec le reste de la pâte crue, ajoutez la levure et mélangez bien.",
-    "Couvrez et laissez fermenter dans un endroit chaud pendant environ 4 à 5 heures. La pâte doit doubler de volume et présenter des bulles.",
-    "Une fois la fermentation terminée, ajoutez le sucre et la pincée de sel. Mélangez doucement.",
-    "Faites chauffer un moule à massa (ou une poêle à alvéoles spéciale) légèrement huilé à feu moyen.",
-    "Versez de petites quantités de pâte dans chaque alvéole (environ ¾ du volume).",
-    "Laissez cuire jusqu'à ce que des trous apparaissent à la surface et que les bords commencent à dorer.",
-    "Retournez les massa à l'aide d'une pique ou d'une petite spatule et laissez dorer l'autre face.",
-    "Servez les Massa tièdes, éventuellement saupoudrées d'un peu de sucre supplémentaire."
-  ],
-  "temps_preparation": "20 min",
-  "temps_cuisson": "20 min",
-  "image": "assets/image/massa.png"
-},
-{
-  "id": 18,
-  "titre": "Dja (Sauce tomate concentrée béninoise)",
-  "categorie": "Accompagnement",
-  "ingredients": [
-    {
-      "nom": "Tomates fraîches mixées",
-      "quantite": "1 kg"
-    },
-    {
-      "nom": "Oignons",
-      "quantite": "3 gros"
-    },
-    {
-      "nom": "Huile de palme (ou huile végétale)",
-      "quantite": "250 ml"
-    },
-    {
-      "nom": "Concentré de tomate",
-      "quantite": "100 g"
-    },
-    {
-      "nom": "Piment sec en poudre",
-      "quantite": "2 cuillères à soupe (selon le goût)"
-    },
-    {
-      "nom": "Crevettes séchées moulues",
-      "quantite": "3 cuillères à soupe"
-    },
-    {
-      "nom": "Gingembre et ail écrasés",
-      "quantite": "1 cuillère à soupe"
-    },
-    {
-      "nom": "Sel",
-      "quantite": "selon le goût"
-    },
-    {
-      "nom": "Cube d'assaisonnement",
-      "quantite": "1"
-    }
-  ],
-  "etapes": [
-    "Faites bouillir les tomates mixées dans une casserole sans couvercle jusqu'à ce que toute l'eau s'évapore et qu'il ne reste qu'une pâte épaisse. Réservez.",
-    "Dans une autre grande casserole, faites chauffer l'huile de palme.",
-    "Ajoutez les oignons finement émincés et laissez-les frire jusqu'à ce qu'ils soient légèrement dorés.",
-    "Ajoutez le concentré de tomate et mélangez bien. Laissez frire environ 5 minutes en remuant pour enlever l'acidité.",
-    "Incorporez la purée de tomates cuite précédemment.",
-    "Laissez mijoter à feu très doux en remuant régulièrement. Cette cuisson lente est essentielle pour développer les arômes.",
-    "Ajoutez l'ail, le gingembre, le piment en poudre et les crevettes séchées moulues.",
-    "Laissez la sauce cuire et réduire à feu très doux pendant environ 2 heures, en remuant de temps en temps, jusqu'à ce qu'elle prenne une couleur rouge très sombre (presque noire) et que l'huile remonte totalement à la surface.",
-    "Assaisonnez avec le sel et le cube d'assaisonnement émietté en fin de cuisson.",
-    "Laissez refroidir. La sauce doit être dense et riche en goût. Elle se conserve plusieurs jours au frais."
-  ],
-  "temps_preparation": "20 min",
-  "temps_cuisson": "2 h",
-  "image": "assets/image/dja.png"
-},
+  {
+    "id": 17,
+    "titre": "Massa (Galettes de riz sucrées)",
+    "categorie": "Dessert",
+    "ingredients": [
+      {
+        "nom": "Riz blanc (brisures de riz)",
+        "quantite": "500 g"
+      },
+      {
+        "nom": "Sucre en poudre",
+        "quantite": "150 g"
+      },
+      {
+        "nom": "Levure boulangère sèche",
+        "quantite": "1 cuillère à café"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "environ 500 ml"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "1 pincée"
+      },
+      {
+        "nom": "Huile végétale",
+        "quantite": "pour la cuisson"
+      }
+    ],
+    "etapes": [
+      "Lavez soigneusement le riz et faites-le tremper dans de l'eau pendant toute une nuit (ou au moins 6 heures).",
+      "Égouttez le riz et mixez-le avec un peu d'eau jusqu'à obtenir une pâte très lisse et fluide.",
+      "Prélevez une petite louche de cette pâte et faites-la cuire quelques minutes avec un peu d'eau pour obtenir une bouillie légère (cette étape aide à la fermentation).",
+      "Mélangez cette bouillie avec le reste de la pâte crue, ajoutez la levure et mélangez bien.",
+      "Couvrez et laissez fermenter dans un endroit chaud pendant environ 4 à 5 heures. La pâte doit doubler de volume et présenter des bulles.",
+      "Une fois la fermentation terminée, ajoutez le sucre et la pincée de sel. Mélangez doucement.",
+      "Faites chauffer un moule à massa (ou une poêle à alvéoles spéciale) légèrement huilé à feu moyen.",
+      "Versez de petites quantités de pâte dans chaque alvéole (environ ¾ du volume).",
+      "Laissez cuire jusqu'à ce que des trous apparaissent à la surface et que les bords commencent à dorer.",
+      "Retournez les massa à l'aide d'une pique ou d'une petite spatule et laissez dorer l'autre face.",
+      "Servez les Massa tièdes, éventuellement saupoudrées d'un peu de sucre supplémentaire."
+    ],
+    "temps_preparation": "20 min",
+    "temps_cuisson": "20 min",
+    "image": "assets/image/massa.png"
+  },
+  {
+    "id": 18,
+    "titre": "Dja (Sauce tomate concentrée béninoise)",
+    "categorie": "Accompagnement",
+    "ingredients": [
+      {
+        "nom": "Tomates fraîches mixées",
+        "quantite": "1 kg"
+      },
+      {
+        "nom": "Oignons",
+        "quantite": "3 gros"
+      },
+      {
+        "nom": "Huile de palme (ou huile végétale)",
+        "quantite": "250 ml"
+      },
+      {
+        "nom": "Concentré de tomate",
+        "quantite": "100 g"
+      },
+      {
+        "nom": "Piment sec en poudre",
+        "quantite": "2 cuillères à soupe (selon le goût)"
+      },
+      {
+        "nom": "Crevettes séchées moulues",
+        "quantite": "3 cuillères à soupe"
+      },
+      {
+        "nom": "Gingembre et ail écrasés",
+        "quantite": "1 cuillère à soupe"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "selon le goût"
+      },
+      {
+        "nom": "Cube d'assaisonnement",
+        "quantite": "1"
+      }
+    ],
+    "etapes": [
+      "Faites bouillir les tomates mixées dans une casserole sans couvercle jusqu'à ce que toute l'eau s'évapore et qu'il ne reste qu'une pâte épaisse. Réservez.",
+      "Dans une autre grande casserole, faites chauffer l'huile de palme.",
+      "Ajoutez les oignons finement émincés et laissez-les frire jusqu'à ce qu'ils soient légèrement dorés.",
+      "Ajoutez le concentré de tomate et mélangez bien. Laissez frire environ 5 minutes en remuant pour enlever l'acidité.",
+      "Incorporez la purée de tomates cuite précédemment.",
+      "Laissez mijoter à feu très doux en remuant régulièrement. Cette cuisson lente est essentielle pour développer les arômes.",
+      "Ajoutez l'ail, le gingembre, le piment en poudre et les crevettes séchées moulues.",
+      "Laissez la sauce cuire et réduire à feu très doux pendant environ 2 heures, en remuant de temps en temps, jusqu'à ce qu'elle prenne une couleur rouge très sombre (presque noire) et que l'huile remonte totalement à la surface.",
+      "Assaisonnez avec le sel et le cube d'assaisonnement émietté en fin de cuisson.",
+      "Laissez refroidir. La sauce doit être dense et riche en goût. Elle se conserve plusieurs jours au frais."
+    ],
+    "temps_preparation": "20 min",
+    "temps_cuisson": "2 h",
+    "image": "assets/image/dja.png"
+  },
   {
     "id": 19,
     "titre": "Klui-Klui (Bâtonnets d'arachide)",
@@ -908,219 +908,217 @@
     "image": "assets/image/dakouin.png"
   },
 
-
   {
-  "id": 21,
-  "titre": "Riz au gras béninois",
-  "categorie": "Plat principal",
-  "ingredients": [
-    {
-      "nom": "Riz",
-      "quantite": "500 g"
-    },
-    {
-      "nom": "Concentré de tomate",
-      "quantite": "3 cuillères à soupe"
-    },
-    {
-      "nom": "Oignon",
-      "quantite": "2 gros"
-    },
-    {
-      "nom": "Ail",
-      "quantite": "2 gousses"
-    },
-    {
-      "nom": "Huile végétale",
-      "quantite": "100 ml"
-    },
-    {
-      "nom": "Viande de bœuf ou poulet",
-      "quantite": "500 g"
-    },
-    {
-      "nom": "Piment",
-      "quantite": "selon le goût"
-    },
-    {
-      "nom": "Sel",
-      "quantite": "selon le goût"
-    },
-    {
-      "nom": "Poivre",
-      "quantite": "1/2 cuillère à café"
-    },
-    {
-      "nom": "Feuilles de laurier",
-      "quantite": "2"
-    },
-    {
-      "nom": "Eau",
-      "quantite": "1 litre"
-    }
-  ],
-  "etapes": [
-    "Lavez et coupez la viande en morceaux. Assaisonnez avec du sel, du poivre et de l'ail écrasé.",
-    "Faites revenir la viande dans une casserole avec un peu d'huile jusqu'à ce qu'elle soit dorée. Réservez.",
-    "Dans la même casserole, ajoutez le reste d'huile et faites revenir les oignons émincés.",
-    "Ajoutez le concentré de tomate et laissez-le frire 5 minutes pour réduire l'acidité.",
-    "Remettez la viande dans la casserole, ajoutez les feuilles de laurier, le piment et un peu d'eau. Laissez mijoter 15 minutes.",
-    "Ajoutez le riz rincé et mélangez bien pour l'enrober de sauce.",
-    "Versez l'eau chaude (1 litre), salez et portez à ébullition.",
-    "Laissez cuire à feu moyen jusqu'à absorption complète de l'eau.",
-    "Réduisez le feu au minimum, couvrez et laissez étuver 10 minutes.",
-    "Servez chaud accompagné de légumes ou de salade."
-  ],
-  "temps_preparation": "20 min",
-  "temps_cuisson": "35 min",
-  "image": "assets/image/gy.png"
-},
-{
-  "id": 22,
-  "titre": "Frites de patate douce",
-  "categorie": "Snacks",
-  "ingredients": [
-    {
-      "nom": "Patates douces",
-      "quantite": "1 kg"
-    },
-    {
-      "nom": "Huile de friture",
-      "quantite": "1 litre"
-    },
-    {
-      "nom": "Sel",
-      "quantite": "selon le goût"
-    },
-    {
-      "nom": "Piment en poudre (facultatif)",
-      "quantite": "1/2 cuillère à café"
-    }
-  ],
-  "etapes": [
-    "Épluchez les patates douces et lavez-les soigneusement.",
-    "Coupez-les en bâtonnets de taille régulière (environ 1 cm d'épaisseur).",
-    "Séchez-les bien avec un torchon propre pour éviter les éclaboussures d'huile.",
-    "Faites chauffer l'huile de friture à feu moyen.",
-    "Plongez les bâtonnets de patate douce dans l'huile chaude et faites-les frire jusqu'à ce qu'ils soient bien dorés.",
-    "Retirez-les avec une écumoire et déposez-les sur du papier absorbant.",
-    "Salez immédiatement et saupoudrez de piment en poudre si souhaité.",
-    "Servez chaud en accompagnement ou en snack."
-  ],
-  "temps_preparation": "15 min",
-  "temps_cuisson": "15 min",
-  "image": "assets/image/frites_patate.png"
-},
-{
-  "id": 23,
-  "titre": "Igname pilée (Foutou)",
-  "categorie": "Plat principal",
-  "ingredients": [
-    {
-      "nom": "Igname",
-      "quantite": "1 kg"
-    },
-    {
-      "nom": "Eau",
-      "quantite": "quantité suffisante"
-    },
-    {
-      "nom": "Sel",
-      "quantite": "1 pincée"
-    }
-  ],
-  "etapes": [
-    "Épluchez l'igname et coupez-la en morceaux.",
-    "Lavez soigneusement les morceaux.",
-    "Faites-les cuire dans une grande quantité d'eau salée jusqu'à ce qu'ils soient très tendres (environ 25-30 minutes).",
-    "Égouttez les morceaux d'igname.",
-    "Placez-les dans un mortier et pilez-les vigoureusement jusqu'à obtenir une pâte lisse et élastique.",
-    "Si vous n'avez pas de mortier, vous pouvez utiliser un mixeur avec un peu d'eau chaude.",
-    "Formez une boule compacte et lisse.",
-    "Servez chaud accompagné de sauce tomate, de sauce piment ou de sauce dja."
-  ],
-  "temps_preparation": "15 min",
-  "temps_cuisson": "30 min",
-  "image": "assets/image/gy.png"
-},
-{
-  "id": 24,
-  "titre": "Jus de bissap (Hibiscus)",
-  "categorie": "Boisson",
-  "ingredients": [
-    {
-      "nom": "Fleurs de bissap séchées",
-      "quantite": "100 g"
-    },
-    {
-      "nom": "Sucre",
-      "quantite": "200 g"
-    },
-    {
-      "nom": "Eau",
-      "quantite": "2 litres"
-    },
-    {
-      "nom": "Gingembre frais",
-      "quantite": "1 petit morceau"
-    },
-    {
-      "nom": "Menthe fraîche (facultatif)",
-      "quantite": "quelques feuilles"
-    }
-  ],
-  "etapes": [
-    "Rincez les fleurs de bissap à l'eau claire.",
-    "Placez-les dans une casserole avec 2 litres d'eau et le gingembre râpé.",
-    "Portez à ébullition, puis laissez mijoter 10 minutes.",
-    "Retirez du feu et laissez infuser 30 minutes.",
-    "Filtrez le jus à l'aide d'une passoire fine.",
-    "Ajoutez le sucre et mélangez bien jusqu'à dissolution complète.",
-    "Laissez refroidir, puis placez au frais.",
-    "Servez bien frais, décoré de feuilles de menthe."
-  ],
-  "temps_preparation": "5 min",
-  "temps_cuisson": "10 min",
-  "image": "assets/image/gy.png"
-},
-{
-  "id": 25,
-  "titre": "Jus de gingembre (Konyagui)",
-  "categorie": "Boisson",
-  "ingredients": [
-    {
-      "nom": "Gingembre frais",
-      "quantite": "200 g"
-    },
-    {
-      "nom": "Sucre",
-      "quantite": "150 g"
-    },
-    {
-      "nom": "Citron vert",
-      "quantite": "2"
-    },
-    {
-      "nom": "Eau",
-      "quantite": "1,5 litre"
-    },
-    {
-      "nom": "Menthe fraîche",
-      "quantite": "quelques feuilles"
-    }
-  ],
-  "etapes": [
-    "Épluchez le gingembre et râpez-le finement.",
-    "Mettez le gingembre râpé dans un bol et ajoutez un peu d'eau. Pressez pour en extraire le jus.",
-    "Filtrez le jus obtenu pour retirer les fibres.",
-    "Dans une carafe, mélangez le jus de gingembre avec l'eau, le sucre et le jus des citrons.",
-    "Goûtez et ajustez le sucre selon votre préférence.",
-    "Réfrigérez pendant au moins 1 heure.",
-    "Servez très frais avec des glaçons et des feuilles de menthe."
-  ],
-  "temps_preparation": "15 min",
-  "temps_cuisson": "0 min",
-  "image": "assets/image/gy.png"
-}
-
+    "id": 21,
+    "titre": "Riz au gras béninois",
+    "categorie": "Plat principal",
+    "ingredients": [
+      {
+        "nom": "Riz",
+        "quantite": "500 g"
+      },
+      {
+        "nom": "Concentré de tomate",
+        "quantite": "3 cuillères à soupe"
+      },
+      {
+        "nom": "Oignon",
+        "quantite": "2 gros"
+      },
+      {
+        "nom": "Ail",
+        "quantite": "2 gousses"
+      },
+      {
+        "nom": "Huile végétale",
+        "quantite": "100 ml"
+      },
+      {
+        "nom": "Viande de bœuf ou poulet",
+        "quantite": "500 g"
+      },
+      {
+        "nom": "Piment",
+        "quantite": "selon le goût"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "selon le goût"
+      },
+      {
+        "nom": "Poivre",
+        "quantite": "1/2 cuillère à café"
+      },
+      {
+        "nom": "Feuilles de laurier",
+        "quantite": "2"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "1 litre"
+      }
+    ],
+    "etapes": [
+      "Lavez et coupez la viande en morceaux. Assaisonnez avec du sel, du poivre et de l'ail écrasé.",
+      "Faites revenir la viande dans une casserole avec un peu d'huile jusqu'à ce qu'elle soit dorée. Réservez.",
+      "Dans la même casserole, ajoutez le reste d'huile et faites revenir les oignons émincés.",
+      "Ajoutez le concentré de tomate et laissez-le frire 5 minutes pour réduire l'acidité.",
+      "Remettez la viande dans la casserole, ajoutez les feuilles de laurier, le piment et un peu d'eau. Laissez mijoter 15 minutes.",
+      "Ajoutez le riz rincé et mélangez bien pour l'enrober de sauce.",
+      "Versez l'eau chaude (1 litre), salez et portez à ébullition.",
+      "Laissez cuire à feu moyen jusqu'à absorption complète de l'eau.",
+      "Réduisez le feu au minimum, couvrez et laissez étuver 10 minutes.",
+      "Servez chaud accompagné de légumes ou de salade."
+    ],
+    "temps_preparation": "20 min",
+    "temps_cuisson": "35 min",
+    "image": "assets/image/rg.png"
+  },
+  {
+    "id": 22,
+    "titre": "Frites de patate douce",
+    "categorie": "Snacks",
+    "ingredients": [
+      {
+        "nom": "Patates douces",
+        "quantite": "1 kg"
+      },
+      {
+        "nom": "Huile de friture",
+        "quantite": "1 litre"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "selon le goût"
+      },
+      {
+        "nom": "Piment en poudre (facultatif)",
+        "quantite": "1/2 cuillère à café"
+      }
+    ],
+    "etapes": [
+      "Épluchez les patates douces et lavez-les soigneusement.",
+      "Coupez-les en bâtonnets de taille régulière (environ 1 cm d'épaisseur).",
+      "Séchez-les bien avec un torchon propre pour éviter les éclaboussures d'huile.",
+      "Faites chauffer l'huile de friture à feu moyen.",
+      "Plongez les bâtonnets de patate douce dans l'huile chaude et faites-les frire jusqu'à ce qu'ils soient bien dorés.",
+      "Retirez-les avec une écumoire et déposez-les sur du papier absorbant.",
+      "Salez immédiatement et saupoudrez de piment en poudre si souhaité.",
+      "Servez chaud en accompagnement ou en snack."
+    ],
+    "temps_preparation": "15 min",
+    "temps_cuisson": "15 min",
+    "image": "assets/image/fri.png"
+  },
+  {
+    "id": 23,
+    "titre": "Igname pilée (Foutou)",
+    "categorie": "Plat principal",
+    "ingredients": [
+      {
+        "nom": "Igname",
+        "quantite": "1 kg"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "quantité suffisante"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "1 pincée"
+      }
+    ],
+    "etapes": [
+      "Épluchez l'igname et coupez-la en morceaux.",
+      "Lavez soigneusement les morceaux.",
+      "Faites-les cuire dans une grande quantité d'eau salée jusqu'à ce qu'ils soient très tendres (environ 25-30 minutes).",
+      "Égouttez les morceaux d'igname.",
+      "Placez-les dans un mortier et pilez-les vigoureusement jusqu'à obtenir une pâte lisse et élastique.",
+      "Si vous n'avez pas de mortier, vous pouvez utiliser un mixeur avec un peu d'eau chaude.",
+      "Formez une boule compacte et lisse.",
+      "Servez chaud accompagné de sauce tomate, de sauce piment ou de sauce dja."
+    ],
+    "temps_preparation": "15 min",
+    "temps_cuisson": "30 min",
+    "image": "assets/image/ip.png"
+  },
+  {
+    "id": 24,
+    "titre": "Jus de bissap (Hibiscus)",
+    "categorie": "Boisson",
+    "ingredients": [
+      {
+        "nom": "Fleurs de bissap séchées",
+        "quantite": "100 g"
+      },
+      {
+        "nom": "Sucre",
+        "quantite": "200 g"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "2 litres"
+      },
+      {
+        "nom": "Gingembre frais",
+        "quantite": "1 petit morceau"
+      },
+      {
+        "nom": "Menthe fraîche (facultatif)",
+        "quantite": "quelques feuilles"
+      }
+    ],
+    "etapes": [
+      "Rincez les fleurs de bissap à l'eau claire.",
+      "Placez-les dans une casserole avec 2 litres d'eau et le gingembre râpé.",
+      "Portez à ébullition, puis laissez mijoter 10 minutes.",
+      "Retirez du feu et laissez infuser 30 minutes.",
+      "Filtrez le jus à l'aide d'une passoire fine.",
+      "Ajoutez le sucre et mélangez bien jusqu'à dissolution complète.",
+      "Laissez refroidir, puis placez au frais.",
+      "Servez bien frais, décoré de feuilles de menthe."
+    ],
+    "temps_preparation": "5 min",
+    "temps_cuisson": "10 min",
+    "image": "assets/image/bi.png"
+  },
+  {
+    "id": 25,
+    "titre": "Jus de gingembre (Konyagui)",
+    "categorie": "Boisson",
+    "ingredients": [
+      {
+        "nom": "Gingembre frais",
+        "quantite": "200 g"
+      },
+      {
+        "nom": "Sucre",
+        "quantite": "150 g"
+      },
+      {
+        "nom": "Citron vert",
+        "quantite": "2"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "1,5 litre"
+      },
+      {
+        "nom": "Menthe fraîche",
+        "quantite": "quelques feuilles"
+      }
+    ],
+    "etapes": [
+      "Épluchez le gingembre et râpez-le finement.",
+      "Mettez le gingembre râpé dans un bol et ajoutez un peu d'eau. Pressez pour en extraire le jus.",
+      "Filtrez le jus obtenu pour retirer les fibres.",
+      "Dans une carafe, mélangez le jus de gingembre avec l'eau, le sucre et le jus des citrons.",
+      "Goûtez et ajustez le sucre selon votre préférence.",
+      "Réfrigérez pendant au moins 1 heure.",
+      "Servez très frais avec des glaçons et des feuilles de menthe."
+    ],
+    "temps_preparation": "15 min",
+    "temps_cuisson": "0 min",
+    "image": "assets/image/gim.png"
+  }
 ]

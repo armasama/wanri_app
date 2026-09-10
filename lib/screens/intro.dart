@@ -210,7 +210,7 @@ class _IntroViewState extends State<IntroView> {
               ],
             ),
             child: const Text(
-              'Commencer',
+              'Go',
               style: TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.bold,
