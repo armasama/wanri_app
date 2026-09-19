@@ -1,187 +1,3 @@
-// import 'package:flutter/material.dart';
-// import 'package:get/get.dart';
-// import 'package:provider/provider.dart';
-// import 'package:wanriteyo/models/recipeModel.dart';
-// import 'package:wanriteyo/providers/theme_provider.dart';
-// import 'package:wanriteyo/screens/constants.dart';
-
-// class AllRecipesPage extends StatelessWidget {
-//   const AllRecipesPage({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     final List<Recette> recettes = Get.arguments ?? [];
-//     final themeProvider = Provider.of<ThemeProvider>(context);
-//     final bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
-
-//     return Scaffold(
-//       backgroundColor: isDarkMode ? const Color(0xFF121212) : Colors.white,
-//       appBar: AppBar(
-//         elevation: 0,
-//         backgroundColor: Colors.transparent,
-//         title: Text(
-//           "Toutes les recettes",
-//           style: TextStyle(
-//             fontSize: 22,
-//             fontWeight: FontWeight.w600,
-//             color: isDarkMode ? Colors.white : primaryColor,
-//           ),
-//         ),
-//         iconTheme: IconThemeData(
-//           color: isDarkMode ? Colors.white : Colors.black,
-//         ),
-//       ),
-//       body: recettes.isEmpty
-//           ? _EmptyState(isDarkMode: isDarkMode)
-//           : ListView.builder(
-//               padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
-//               itemCount: recettes.length,
-//               itemBuilder: (context, index) {
-//                 final recette = recettes[index];
-//                 return _RecipeCard(
-//                   recette: recette,
-//                   isDarkMode: isDarkMode,
-//                   onTap: () {
-//                     Get.toNamed(
-//                       "/recipepage",
-//                       arguments: recette,
-//                     );
-//                   },
-//                 );
-//               },
-//             ),
-//     );
-//   }
-// }
-
-// class _RecipeCard extends StatelessWidget {
-//   final Recette recette;
-//   final bool isDarkMode;
-//   final VoidCallback onTap;
-
-//   const _RecipeCard({
-//     required this.recette,
-//     required this.isDarkMode,
-//     required this.onTap,
-//   });
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return GestureDetector(
-//       onTap: onTap,
-//       child: Container(
-//         margin: const EdgeInsets.only(bottom: 14),
-//         decoration: BoxDecoration(
-//           color: isDarkMode ? const Color(0xFF1E1E1E) : const Color(0xFFF6F6F6),
-//           borderRadius: BorderRadius.circular(18),
-//         ),
-//         child: Row(
-//           children: [
-//             /// 🖼 IMAGE
-//             ClipRRect(
-//               borderRadius: const BorderRadius.horizontal(
-//                 left: Radius.circular(18),
-//               ),
-//               child: Image.asset(
-//                 recette.image,
-//                 width: 110,
-//                 height: 110,
-//                 fit: BoxFit.cover,
-//               ),
-//             ),
-
-//             /// 📄 INFOS
-//             Expanded(
-//               child: Padding(
-//                 padding: const EdgeInsets.all(12),
-//                 child: Column(
-//                   crossAxisAlignment: CrossAxisAlignment.start,
-//                   children: [
-//                     Text(
-//                       recette.titre,
-//                       maxLines: 2,
-//                       overflow: TextOverflow.ellipsis,
-//                       style: TextStyle(
-//                         fontSize: 16,
-//                         fontWeight: FontWeight.w600,
-//                         color: isDarkMode ? Colors.white : Colors.black,
-//                       ),
-//                     ),
-//                     const SizedBox(height: 6),
-//                     Row(
-//                       children: [
-//                         const Icon(
-//                           Icons.restaurant_menu,
-//                           size: 16,
-//                           color: Colors.grey,
-//                         ),
-//                         const SizedBox(width: 6),
-//                         Expanded(
-//                           child: Text(
-//                             recette.categorie,
-//                             maxLines: 1,
-//                             overflow: TextOverflow.ellipsis,
-//                             style: TextStyle(
-//                               fontSize: 14,
-//                               color: isDarkMode
-//                                   ? Colors.grey.shade400
-//                                   : Colors.grey.shade700,
-//                             ),
-//                           ),
-//                         ),
-//                       ],
-//                     ),
-//                   ],
-//                 ),
-//               ),
-//             ),
-
-//             /// ➡️ CHEVRON
-//             Padding(
-//               padding: const EdgeInsets.only(right: 12),
-//               child: Icon(
-//                 Icons.chevron_right_rounded,
-//                 size: 28,
-//                 color: isDarkMode ? Colors.grey.shade600 : Colors.grey.shade500,
-//               ),
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
-
-// class _EmptyState extends StatelessWidget {
-//   final bool isDarkMode;
-
-//   const _EmptyState({required this.isDarkMode});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Center(
-//       child: Column(
-//         mainAxisAlignment: MainAxisAlignment.center,
-//         children: [
-//           Icon(
-//             Icons.no_food_outlined,
-//             size: 64,
-//             color: isDarkMode ? Colors.grey.shade600 : Colors.grey.shade400,
-//           ),
-//           const SizedBox(height: 12),
-//           Text(
-//             "Aucune recette disponible",
-//             style: TextStyle(
-//               fontSize: 16,
-//               color: isDarkMode ? Colors.grey.shade400 : Colors.grey.shade700,
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
-
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -202,7 +18,7 @@ class AllRecipesPage extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: isDarkMode ? const Color(0xFF121212) : Colors.white,
-      appBar: _buildAppBar(isDarkMode, recettes.length),
+      appBar: _buildAppBar(context, isDarkMode, recettes.length),
       body: recettes.isEmpty
           ? const _EmptyState()
           : _buildRecipeList(recettes, isDarkMode),
@@ -210,9 +26,17 @@ class AllRecipesPage extends StatelessWidget {
   }
 
   // ============================================================
-  // APP BAR
+  // APP BAR ADAPTATIF
   // ============================================================
-  PreferredSizeWidget _buildAppBar(bool isDarkMode, int count) {
+  PreferredSizeWidget _buildAppBar(
+    BuildContext context,
+    bool isDarkMode,
+    int count,
+  ) {
+    // 🔹 Détection de la taille de l'écran
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isSmallScreen = screenWidth < 380;
+
     return AppBar(
       elevation: 0,
       backgroundColor: isDarkMode ? const Color(0xFF121212) : Colors.white,
@@ -221,49 +45,64 @@ class AllRecipesPage extends StatelessWidget {
           Icons.arrow_back_rounded,
           color: isDarkMode ? Colors.white : Colors.black87,
         ),
-        onPressed: () => Get.back(),
+        onPressed: () => Navigator.of(context).pop(),
       ),
+      // 🔹 Titre avec Expanded pour éviter le débordement
       title: Row(
         children: [
-          Container(
-            padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(
-              color: primaryColor.withOpacity(0.15),
-              borderRadius: BorderRadius.circular(8),
+          // 🔹 Icône cachée sur très petits écrans
+          if (!isSmallScreen)
+            Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: primaryColor.withOpacity(0.15),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: const Icon(
+                Icons.restaurant_menu_rounded,
+                color: primaryColor,
+                size: 18,
+              ),
             ),
-            child: const Icon(
-              Icons.restaurant_menu_rounded,
-              color: primaryColor,
-              size: 18,
-            ),
-          ),
-          const SizedBox(width: 10),
-          Text(
-            "Toutes les recettes",
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w600,
-              color: isDarkMode ? Colors.white : primaryColor,
+          if (!isSmallScreen) const SizedBox(width: 10),
+          
+          // 🔹 Titre adaptatif avec Expanded
+          Expanded(
+            child: Text(
+              isSmallScreen ? "Recettes" : "Toutes les recettes",
+              style: TextStyle(
+                fontSize: isSmallScreen ? 16 : 20,
+                fontWeight: FontWeight.w600,
+                color: isDarkMode ? Colors.white : primaryColor,
+              ),
+              overflow: TextOverflow.ellipsis,
+              maxLines: 1,
             ),
           ),
         ],
       ),
       centerTitle: false,
+      // 🔹 Actions adaptatives
       actions: [
         Padding(
-          padding: const EdgeInsets.only(right: 16),
+          padding: EdgeInsets.only(right: isSmallScreen ? 8 : 16),
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            padding: EdgeInsets.symmetric(
+              horizontal: isSmallScreen ? 6 : 10,
+              vertical: 4,
+            ),
             decoration: BoxDecoration(
               color: primaryColor.withOpacity(0.15),
               borderRadius: BorderRadius.circular(20),
             ),
-            child: Text(
-              "$count recettes",
-              style: TextStyle(
-                fontSize: 12,
-                color: primaryColor,
-                fontWeight: FontWeight.w500,
+            child: Center(
+              child: Text(
+                isSmallScreen ? "$count" : "$count recettes",
+                style: TextStyle(
+                  fontSize: isSmallScreen ? 10 : 12,
+                  color: primaryColor,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
           ),
@@ -386,21 +225,25 @@ class _RecipeCard extends StatelessWidget {
                     // 🔹 Catégorie
                     Row(
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: primaryColor.withOpacity(0.15),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Text(
-                            recette.categorie,
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: primaryColor,
-                              fontWeight: FontWeight.w500,
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: primaryColor.withOpacity(0.15),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              recette.categorie,
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: primaryColor,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                         ),
@@ -408,39 +251,50 @@ class _RecipeCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
 
-                    // 🔹 Temps
-                    Row(
+                    // 🔹 Temps + Ingrédients (adaptatif)
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 4,
                       children: [
-                        const Icon(
-                          Icons.access_time_rounded,
-                          size: 14,
-                          color: Colors.grey,
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.access_time_rounded,
+                              size: 14,
+                              color: Colors.grey,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              "$totalTime min",
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: isDarkMode
+                                    ? Colors.grey.shade400
+                                    : Colors.grey.shade600,
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(width: 4),
-                        Text(
-                          "$totalTime min",
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: isDarkMode
-                                ? Colors.grey.shade400
-                                : Colors.grey.shade600,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        const Icon(
-                          Icons.restaurant_rounded,
-                          size: 14,
-                          color: Colors.grey,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          "${recette.ingredients.length} ingrédients",
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: isDarkMode
-                                ? Colors.grey.shade400
-                                : Colors.grey.shade600,
-                          ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.restaurant_rounded,
+                              size: 14,
+                              color: Colors.grey,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              "${recette.ingredients.length} ingr.",
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: isDarkMode
+                                    ? Colors.grey.shade400
+                                    : Colors.grey.shade600,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -525,7 +379,9 @@ class _EmptyState extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             ElevatedButton.icon(
-              onPressed: () => Get.back(),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
               icon: const Icon(Icons.arrow_back_rounded),
               label: const Text("Retourner à l'accueil"),
               style: ElevatedButton.styleFrom(

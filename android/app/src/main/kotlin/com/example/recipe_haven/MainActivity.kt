@@ -1,4 +1,4 @@
-package com.wanriapp.wanriteyo
+package com.wanriapp.wanri
 
 import io.flutter.embedding.android.FlutterActivity
 

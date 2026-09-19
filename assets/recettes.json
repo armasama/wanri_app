@@ -1120,5 +1120,270 @@
     "temps_preparation": "15 min",
     "temps_cuisson": "0 min",
     "image": "assets/image/gim.png"
-  }
+  },
+  
+  {
+    "id": 26,
+    "titre": "Alèlè",
+    "categorie": "Plat principal",
+    "ingredients": [
+      {
+        "nom": "Haricots secs (niébé)",
+        "quantite": "500 g"
+      },
+      {
+        "nom": "Huile rouge (ou huile végétale)",
+        "quantite": "3 cuillères à soupe"
+      },
+      {
+        "nom": "Oignon",
+        "quantite": "1 gros"
+      },
+      {
+        "nom": "Piment",
+        "quantite": "selon le goût"
+      },
+      {
+        "nom": "Poisson fumé",
+        "quantite": "2 morceaux"
+      },
+      {
+        "nom": "Crevettes séchées moulues",
+        "quantite": "1 cuillère à soupe"
+      },
+      {
+        "nom": "Sel",
+        "quantite": "selon le goût"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "quantité suffisante"
+      }
+    ],
+    "etapes": [
+      "Triez et lavez soigneusement les haricots secs.",
+      "Faites-les tremper dans une grande quantité d'eau pendant au moins 4 heures ou toute une nuit.",
+      "Frottez les haricots entre vos mains pour retirer les peaux, puis rincez plusieurs fois jusqu'à ce qu'ils soient bien blancs.",
+      "Mixez les haricots décortiqués avec un peu d'eau jusqu'à obtenir une pâte lisse et homogène.",
+      "Ajoutez l'oignon finement mixé, le piment, les crevettes séchées moulues, le poisson fumé émietté et le sel. Mélangez bien.",
+      "Incorporez l'huile rouge et mélangez à nouveau pour bien enrober la pâte.",
+      "Versez la préparation dans des sachets résistants à la chaleur ou des feuilles propres, puis fermez soigneusement.",
+      "Placez les alèlè dans une marmite contenant un peu d'eau et faites cuire à la vapeur pendant environ 45 minutes.",
+      "Vérifiez la cuisson : l'alèlè doit être ferme et bien cuit à l'intérieur.",
+      "Retirez du feu et laissez tiédir avant de servir.",
+      "Servez l'alèlè chaud, accompagné d'akassa, de bouillie de mil ou d'une sauce tomate."
+    ],
+    "temps_preparation": "25 min",
+    "temps_cuisson": "45 min",
+    "image": "assets/image/alel.png"
+  },
+  {
+    "id": 27,
+    "titre": "Sauce d'arachide",
+    "categorie": "Accompagnement",
+    "ingredients": [
+      {
+        "nom": "Pâte d'arachide",
+        "quantite": "250 g"
+      },
+      {
+        "nom": "Viande de bœuf (ou poulet)",
+        "quantite": "500 g"
+      },
+      {
+        "nom": "Tomates fraîches",
+        "quantite": "3 moyennes"
+      },
+      {
+        "nom": "Oignons",
+        "quantite": "2 gros"
+      },
+      {
+        "nom": "Ail",
+        "quantite": "3 gousses"
+      },
+      {
+        "nom": "Gingembre frais",
+        "quantite": "1 petit morceau"
+      },
+      {
+        "nom": "Piment",
+        "quantite": "selon le goût"
+      },
+      {
+        "nom": "Huile végétale",
+        "quantite": "4 cuillères à soupe"
+      },
+      {
+        "nom": "Sel et poivre",
+        "quantite": "selon le goût"
+      },
+      {
+        "nom": "Eau",
+        "quantite": "1,5 litre"
+      }
+    ],
+    "etapes": [
+      "Coupez la viande en morceaux et assaisonnez-la avec du sel, du poivre, de l'ail et du gingembre écrasés.",
+      "Faites dorer la viande dans une casserole avec un peu d'huile, puis réservez.",
+      "Dans la même casserole, ajoutez le reste d'huile et faites revenir les oignons émincés.",
+      "Ajoutez les tomates mixées et le piment. Laissez cuire 10 minutes à feu moyen.",
+      "Délayez la pâte d'arachide dans un peu d'eau tiède pour obtenir une sauce lisse sans grumeaux.",
+      "Versez la pâte d'arachide délayée dans la casserole avec le reste de l'eau.",
+      "Remettez les morceaux de viande dans la sauce.",
+      "Laissez mijoter à feu doux pendant 30 à 40 minutes en remuant régulièrement pour éviter que la sauce n'attache.",
+      "Salez et rectifiez l'assaisonnement selon votre goût.",
+      "La sauce doit être onctueuse et légèrement épaisse. Ajoutez un peu d'eau si elle est trop épaisse.",
+      "Servez la sauce d'arachide chaude, accompagnée de riz blanc, d'igname pilée, de pâte noire ou de foutou."
+    ],
+    "temps_preparation": "20 min",
+    "temps_cuisson": "45 min",
+    "image": "assets/image/sauce_arachide.png"
+  },
+  {
+  "id": 28,
+  "titre": "Riz accompagné de piment",
+  "categorie": "Plat principal",
+  "ingredients": [
+    { "nom": "Riz", "quantite": "500 g" },
+    { "nom": "Piments frais rouges", "quantite": "5 à 6" },
+    { "nom": "Oignon", "quantite": "1 gros" },
+    { "nom": "Tomate fraîche", "quantite": "1 moyenne" },
+    { "nom": "Ail", "quantite": "1 gousse" },
+    { "nom": "Huile végétale", "quantite": "4 cuillères à soupe" },
+    { "nom": "Sel", "quantite": "selon le goût" },
+    { "nom": "Cube d'assaisonnement", "quantite": "1" },
+    { "nom": "Eau", "quantite": "1 litre" }
+  ],
+  "etapes": [
+    "Lavez le riz à l'eau claire jusqu'à ce que l'eau soit transparente.",
+    "Faites bouillir 1 litre d'eau dans une casserole avec une pincée de sel.",
+    "Versez le riz dans l'eau bouillante et laissez cuire à feu moyen pendant 15 à 20 minutes.",
+    "Égouttez le riz et réservez-le au chaud.",
+    "Pendant ce temps, préparez la sauce piment : lavez et coupez les piments, l'oignon, la tomate et l'ail.",
+    "Mixez ou écrasez les piments avec l'oignon, la tomate et l'ail pour obtenir une pâte plus ou moins fine.",
+    "Faites chauffer l'huile dans une poêle à feu moyen.",
+    "Ajoutez le mélange de piment et laissez cuire 5 minutes en remuant.",
+    "Ajoutez le cube d'assaisonnement et le sel selon votre goût.",
+    "Laissez mijoter encore 5 minutes jusqu'à obtenir une sauce parfumée et légèrement épaisse.",
+    "Servez le riz blanc chaud dans une assiette, accompagné de la sauce piment à part.",
+    "Vous pouvez également napper le riz de sauce piment selon votre préférence."
+  ],
+  "temps_preparation": "10 min",
+  "temps_cuisson": "25 min",
+  "image": "assets/image/riz_piment.png"
+},
+  {
+  "id": 29,
+  "titre": "Dêguè (recette complète)",
+  "categorie": "Dessert",
+  "ingredients": [
+    { "nom": "Couscous de mil (ou millet)", "quantite": "250 g" },
+    { "nom": "Eau", "quantite": "500 ml" },
+    { "nom": "Lait caillé (ou yaourt nature)", "quantite": "500 ml" },
+    { "nom": "Lait concentré sucré", "quantite": "1 boîte (397 g)" },
+    { "nom": "Sucre en poudre", "quantite": "100 g" },
+    { "nom": "Vanille (facultatif)", "quantite": "1 cuillère à café" }
+  ],
+  "etapes": [
+    "📌 SECTION 1 : PRÉPARATION DU COUSCOUS DE MIL",
+    "Lavez le mil et faites-le tremper pendant 30 minutes.",
+    "Égouttez le mil et mixez-le grossièrement pour obtenir une semoule fine.",
+    "Faites bouillir l'eau dans une casserole.",
+    "Versez le couscous de mil en pluie dans l'eau bouillante tout en remuant.",
+    "Laissez cuire à feu doux pendant 5 minutes jusqu'à ce que le couscous absorbe l'eau.",
+    "Retirez du feu et laissez refroidir complètement.",
+    "📌 SECTION 2 : PRÉPARATION DU LAIT CAILLÉ (ou utilisez du yaourt nature)",
+    "Si vous utilisez du lait caillé fait maison : faites chauffer 500 ml de lait frais.",
+    "Ajoutez 2 cuillères à soupe de yaourt nature comme ferment.",
+    "Laissez fermenter à température ambiante pendant 6 à 8 heures.",
+    "Réfrigérez ensuite le lait caillé.",
+    "📌 SECTION 3 : ASSEMBLAGE DU DÊGUÈ",
+    "Dans un grand bol, mélangez le lait caillé avec le lait concentré sucré et le sucre.",
+    "Ajoutez la vanille si vous le souhaitez.",
+    "Incorporez le couscous de mil refroidi au mélange de lait.",
+    "Mélangez bien pour obtenir une texture homogène.",
+    "Couvrez et placez au réfrigérateur pendant au moins 2 heures (idéalement toute une nuit).",
+    "Servez le dêguè bien frais, dans des bols ou des calebasses.",
+    "Vous pouvez ajouter des glaçons ou un peu de muscade râpée avant de servir."
+  ],
+  "temps_preparation": "20 min",
+  "temps_cuisson": "10 min",
+  "image": "assets/image/degue.png"
+},
+{
+  "id": 30,
+  "titre": "Pâte de riz béninoise",
+  "categorie": "Plat principal",
+  "ingredients": [
+    {
+      "nom": "Riz local (ou riz blanc)",
+      "quantite": "250 g"
+    },
+    {
+      "nom": "Eau",
+      "quantite": "1,5 litre"
+    },
+    {
+      "nom": "Sel",
+      "quantite": "1 pincée"
+    }
+  ],
+  "etapes": [
+    "Lavez soigneusement le riz à plusieurs reprises pour éliminer la poussière et l'amidon en excès.",
+    "Mettez le riz dans une casserole avec 1,5 litre d'eau et une pincée de sel.",
+    "Laissez cuire à feu moyen en remuant de temps en temps.",
+    "Pendant la cuisson, écrasez le riz et remuez-le activement à l'aide d'une spatule en bois pour obtenir une texture dense et homogène.",
+    "Continuez à cuire et à écraser jusqu'à ce que le riz se transforme en une pâte épaisse et consistante.",
+    "La pâte de riz traditionnelle conserve généralement quelques petits grumeaux caractéristiques plutôt que d'être complètement lisse.",
+    "Une fois la pâte bien dense et cuite, retirez du feu.",
+    "Moulez la pâte en boules à l'aide d'une cuillère ou de vos mains légèrement humides.",
+    "Servez la pâte de riz chaude, accompagnée d'une sauce d'arachide onctueuse ou d'une sauce feuille.",
+    "Ce plat se déguste idéalement avec de la sauce d'arachide, de la sauce tomate pimentée ou une sauce feuille traditionnelle."
+  ],
+  "temps_preparation": "10 min",
+  "temps_cuisson": "30 min",
+  "image": "assets/image/pate_riz.png"
+},
+{
+  "id": 31,
+  "titre": "Adoyo",
+  "categorie": "Boisson",
+  "ingredients": [
+    {
+      "nom": "Peaux d'ananas (ananas de 1 kg environ)",
+      "quantite": "1 ananas"
+    },
+    {
+      "nom": "Citronnelle fraîche",
+      "quantite": "quelques brins"
+    },
+    {
+      "nom": "Eau",
+      "quantite": "1,5 litre"
+    },
+    {
+      "nom": "Sucre blanc",
+      "quantite": "100 g"
+    },
+    {
+      "nom": "Cassonade (sucre roux)",
+      "quantite": "25 g"
+    }
+  ],
+  "etapes": [
+    "Lavez soigneusement l'ananas, puis prélevez les écorces en gardant un peu de chair.",
+    "Dans une casserole, mettez les écorces d'ananas, les brins de citronnelle et les deux sucres.",
+    "Ajoutez 1,5 litre d'eau et portez à ébullition.",
+    "Laissez bouillir quelques minutes, puis retirez du feu.",
+    "Couvrez la casserole et laissez reposer dans un endroit sombre pendant 24 à 72 heures selon le degré de fermentation souhaité.",
+    "Goûtez chaque jour pour vérifier que le goût vous convient. Plus le repos est long, plus la boisson sera fermentée et pétillante.",
+    "Une fois la fermentation désirée atteinte, filtrez la boisson à l'aide d'une passoire fine ou d'un tissu propre.",
+    "Versez l'Adoyo dans une bouteille et placez-la au réfrigérateur.",
+    "Servez bien frais, avec des glaçons si vous le souhaitez."
+  ],
+  "temps_preparation": "10 min",
+  "temps_cuisson": "10 min",
+  "image": "assets/image/adoyo.png"
+}
 ]

@@ -40,7 +40,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context, listen: false);
     return GetMaterialApp(
-      title: 'WÂNRITÊYO RECIPES APP',
+      title: 'WANRI RECIPES APP',
       theme: lightTheme(),
       darkTheme: darkTheme(),
       themeMode: themeProvider.themeMode,
