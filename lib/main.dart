@@ -5,7 +5,6 @@ import 'package:get_storage/get_storage.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:provider/provider.dart';
 import 'package:wanriteyo/providers/theme_provider.dart';
-import 'package:wanriteyo/controllers/myTrans.dart';
 import 'package:wanriteyo/screens/about.dart';
 import 'package:wanriteyo/screens/allRecipes.dart';
 import 'package:wanriteyo/screens/homepage.dart';
