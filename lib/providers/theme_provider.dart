@@ -39,6 +39,7 @@ class ThemeProvider extends ChangeNotifier {
       primary: primaryColor,
       secondary: secondaryColor,
       surface: Colors.white,
+      onSurface: Colors.black87,
     ),
     appBarTheme: const AppBarTheme(
       elevation: 0,
@@ -50,6 +51,11 @@ class ThemeProvider extends ChangeNotifier {
         fontSize: 22,
         fontWeight: FontWeight.bold,
       ),
+    ),
+    textTheme: ThemeData.light().textTheme.apply(
+      bodyColor: Colors.black87,
+      displayColor: Colors.black87,
+      fontFamily: 'Poppins',
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
@@ -68,10 +74,10 @@ class ThemeProvider extends ChangeNotifier {
         ),
       ),
     ),
-    // 🔹 CORRECTION : CardTheme → CardThemeData
     cardTheme: CardThemeData(
       color: Colors.white,
-      elevation: 4,
+      elevation: 2,
+      margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
       ),
@@ -94,6 +100,7 @@ class ThemeProvider extends ChangeNotifier {
       primary: primaryColor,
       secondary: secondaryColor,
       surface: Color(0xFF1E1E1E),
+      onSurface: Colors.white,
     ),
     appBarTheme: const AppBarTheme(
       elevation: 0,
@@ -105,6 +112,11 @@ class ThemeProvider extends ChangeNotifier {
         fontSize: 22,
         fontWeight: FontWeight.bold,
       ),
+    ),
+    textTheme: ThemeData.dark().textTheme.apply(
+      bodyColor: Colors.white,
+      displayColor: Colors.white,
+      fontFamily: 'Poppins',
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
@@ -123,10 +135,10 @@ class ThemeProvider extends ChangeNotifier {
         ),
       ),
     ),
-    // 🔹 CORRECTION : CardTheme → CardThemeData
     cardTheme: CardThemeData(
       color: const Color(0xFF1E1E1E),
-      elevation: 4,
+      elevation: 2,
+      margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
       ),

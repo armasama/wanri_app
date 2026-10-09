@@ -68,16 +68,16 @@ class _AboutPageState extends State<AboutPage> {
       appBar: _buildAppBar(isDarkMode),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
           children: [
             _buildHeader(isDarkMode),
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
             _buildInfoCards(isDarkMode),
             const SizedBox(height: 24),
             _buildSectionTitle("Contact & Support", isDarkMode),
             const SizedBox(height: 12),
             _buildActionTiles(context, isDarkMode),
-            const SizedBox(height: 30),
+            const SizedBox(height: 28),
             _buildFooter(isDarkMode),
           ],
         ),
@@ -130,73 +130,96 @@ class _AboutPageState extends State<AboutPage> {
 
   // ============================================================
   Widget _buildHeader(bool isDarkMode) {
-    return Column(
-      children: [
-        // 🔹 Logo
-        Container(
-          width: 120,
-          height: 120,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Colors.white,
-            boxShadow: [
-              BoxShadow(
-                color: primaryColor.withOpacity(0.2),
-                blurRadius: 20,
-                spreadRadius: 5,
-              ),
-            ],
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: isDarkMode ? const Color(0xFF171717) : Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: isDarkMode
+              ? Colors.grey.shade800.withOpacity(0.4)
+              : Colors.grey.shade200,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(isDarkMode ? 0.18 : 0.04),
+            blurRadius: 14,
+            offset: const Offset(0, 6),
           ),
-          child: ClipOval(
-            child: Image.asset(
-              'assets/logo.png',
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => Container(
-                color: primaryColor,
-                child: const Icon(
-                  Icons.restaurant_rounded,
-                  color: Colors.white,
-                  size: 50,
+        ],
+      ),
+      child: Column(
+        children: [
+          Container(
+            width: 108,
+            height: 108,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                colors: [primaryColor, secondaryColor],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: primaryColor.withOpacity(0.25),
+                  blurRadius: 18,
+                  spreadRadius: 2,
+                ),
+              ],
+            ),
+            child: ClipOval(
+              child: Image.asset(
+                'assets/logo.png',
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(
+                  color: primaryColor,
+                  child: const Icon(
+                    Icons.restaurant_rounded,
+                    color: Colors.white,
+                    size: 46,
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        const SizedBox(height: 16),
-        // 🔹 Titre
-        Text(
-          AboutPage.appName,
-          style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: isDarkMode ? Colors.white : primaryColor,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          "Recettes béninoises authentiques",
-          style: TextStyle(
-            fontSize: 15,
-            color: isDarkMode ? Colors.grey.shade400 : Colors.grey.shade700,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          decoration: BoxDecoration(
-            color: primaryColor.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Text(
-            "Version ${AboutPage.appVersion}",
+          const SizedBox(height: 18),
+          Text(
+            AboutPage.appName,
             style: TextStyle(
-              fontSize: 12,
-              color: primaryColor,
-              fontWeight: FontWeight.w500,
+              fontSize: 30,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.4,
+              color: isDarkMode ? Colors.white : primaryColor,
             ),
           ),
-        ),
-      ],
+          const SizedBox(height: 6),
+          Text(
+            "Recettes béninoises authentiques",
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 15,
+              color: isDarkMode ? Colors.grey.shade400 : Colors.grey.shade700,
+            ),
+          ),
+          const SizedBox(height: 14),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: primaryColor.withOpacity(0.12),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              "Version ${AboutPage.appVersion}",
+              style: TextStyle(
+                fontSize: 12,
+                color: primaryColor,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -208,23 +231,23 @@ class _AboutPageState extends State<AboutPage> {
           icon: Icons.restaurant_menu_rounded,
           title: "Notre mission",
           subtitle:
-              "WANRI est une application dédiée à la valorisation des recettes béninoises, pour les faire découvrir et partager à travers le monde.",
+              "WANRI met en lumière les saveurs du Bénin pour rendre la cuisine locale plus accessible, simple et inspirante au quotidien.",
           isDarkMode: isDarkMode,
         ),
         const SizedBox(height: 12),
         _InfoCard(
           icon: Icons.flag_rounded,
           title: "Origine",
-          subtitle: "Bénin",
+          subtitle: "Cuisine béninoise, préparée avec cœur et partage.",
           isDarkMode: isDarkMode,
         ),
         const SizedBox(height: 12),
-        // _InfoCard(
-        //   icon: Icons.code_rounded,
-        //   title: "Technologie",
-        //   subtitle: "Développée avec Flutter",
-        //   isDarkMode: isDarkMode,
-        // ),
+        _InfoCard(
+          icon: Icons.favorite_rounded,
+          title: "Pourquoi nous l’avons fait",
+          subtitle: "Pour faciliter la découverte des recettes, les rendre plus faciles à suivre et inspirer les foyers à cuisiner ensemble.",
+          isDarkMode: isDarkMode,
+        ),
       ],
     );
   }
@@ -264,7 +287,7 @@ class _AboutPageState extends State<AboutPage> {
         _ActionTile(
           icon: Icons.mail_outline_rounded,
           title: "Nous contacter",
-          subtitle: AboutPage.contactEmail,
+          subtitle: "Par mail : ${AboutPage.contactEmail}",
           isDarkMode: isDarkMode,
           onTap: () => _sendEmail(context),
         ),
@@ -272,7 +295,7 @@ class _AboutPageState extends State<AboutPage> {
         _ActionTile(
           icon: Icons.star_rate_rounded,
           title: "Donner un avis",
-          subtitle: "Votre avis compte beaucoup",
+          subtitle: "Aidez-nous à améliorer l’expérience",
           isDarkMode: isDarkMode,
           onTap: () => _rateApp(),
         ),
@@ -280,7 +303,7 @@ class _AboutPageState extends State<AboutPage> {
         _ActionTile(
           icon: Icons.privacy_tip_outlined,
           title: "Politique de confidentialité",
-          subtitle: "Lire nos conditions",
+          subtitle: "Lire nos conditions d’utilisation",
           isDarkMode: isDarkMode,
           onTap: () => _openPrivacyPolicy(context),
         ),

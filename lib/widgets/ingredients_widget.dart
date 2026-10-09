@@ -1,10 +1,8 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:wanriteyo/screens/constants.dart';
 
 
-// 🔹 VERSION WIDGET (recommandée)
-class IngredientsWidget extends StatelessWidget {
+class IngredientsWidget extends StatefulWidget {
   final bool isDarkMode;
   final List ingredients;
 
@@ -15,100 +13,140 @@ class IngredientsWidget extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    return ingredientsGridView(
-      isDarkMode: isDarkMode,
-      ingredients: ingredients,
-    );
-  }
+  State<IngredientsWidget> createState() => _IngredientsWidgetState();
 }
 
+class _IngredientsWidgetState extends State<IngredientsWidget> {
+  final Set<int> _checkedIngredients = {};
 
+  @override
+  void didUpdateWidget(covariant IngredientsWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.ingredients, widget.ingredients)) {
+      _checkedIngredients.clear();
+    }
+  }
 
+  bool get _allIngredientsChecked =>
+      widget.ingredients.isNotEmpty &&
+      _checkedIngredients.length == widget.ingredients.length;
 
-Widget ingredientsGridView({
-  required bool isDarkMode,
-  required List ingredients,
-}) {
-  return GridView.builder(
-    shrinkWrap: true,
-    physics: const NeverScrollableScrollPhysics(),
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-    itemCount: ingredients.length,
-    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-      crossAxisCount: 2,
-      crossAxisSpacing: 10,
-      mainAxisSpacing: 10,
-      childAspectRatio: 1.6, // 🔥 PLUS HAUT = moins d’overflow
-    ),
-    itemBuilder: (context, index) {
-      final ingredient = ingredients[index];
+  void _toggleIngredient(int index, bool? checked) {
+    setState(() {
+      if (checked ?? false) {
+        _checkedIngredients.add(index);
+      } else {
+        _checkedIngredients.remove(index);
+      }
+    });
+  }
 
-      return Card(
-        elevation: 4,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-        ),
-        color: isDarkMode ? const Color(0xFF1E1E1E) : Colors.white,
-        child: Padding(
-          padding: const EdgeInsets.all(8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // 🔢 Numéro
-              Container(
-                width: 26,
-                height: 26,
-                decoration: const BoxDecoration(
-                  color: primaryColor,
-                  shape: BoxShape.circle,
-                ),
-                child: Center(
-                  child: Text(
-                    "${index + 1}",
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 12,
-                    ),
-                  ),
-                ),
-              ),
+  void _toggleAllIngredients() {
+    setState(() {
+      if (_allIngredientsChecked) {
+        _checkedIngredients.clear();
+      } else {
+        _checkedIngredients.addAll(
+          List<int>.generate(widget.ingredients.length, (index) => index),
+        );
+      }
+    });
+  }
 
-              const SizedBox(height: 2),
-
-              // 🔹 Nom (contrôlé)
-              Expanded(
-                child: AutoSizeText(
-                  ingredient.nom,
-                  maxLines: 3, // 🔥 plus de lignes
-                  minFontSize: 8, // 🔥 taille minimale
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: isDarkMode ? Colors.white : Colors.black,
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 4),
-
-              // 🔹 Quantité (1 ligne max)
-              Text(
-                ingredient.quantite,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 12,
-                  color:
-                      isDarkMode ? Colors.grey.shade400 : Colors.grey.shade700,
-                ),
-              ),
-            ],
-          ),
+  @override
+  Widget build(BuildContext context) {
+    if (widget.ingredients.isEmpty) {
+      return Text(
+        'Aucun ingrédient renseigné.',
+        style: TextStyle(
+          color: widget.isDarkMode ? Colors.grey.shade400 : Colors.grey.shade700,
         ),
       );
-    },
-  );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                '${_checkedIngredients.length}/${widget.ingredients.length} cochés',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: widget.isDarkMode
+                      ? Colors.grey.shade400
+                      : Colors.grey.shade600,
+                ),
+              ),
+            ),
+            TextButton.icon(
+              onPressed: _toggleAllIngredients,
+              style: TextButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                minimumSize: Size.zero,
+              ),
+              icon: Icon(
+                _allIngredientsChecked ? Icons.refresh_rounded : Icons.checklist_rounded,
+                size: 16,
+                color: primaryColor,
+              ),
+              label: Text(
+                _allIngredientsChecked ? 'Tout réinitialiser' : 'Tout cocher',
+                style: const TextStyle(
+                  color: primaryColor,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+        ListView.separated(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: widget.ingredients.length,
+          separatorBuilder: (context, index) => Divider(
+            height: 1,
+            indent: 48,
+            color: widget.isDarkMode
+                ? Colors.grey.shade800
+                : Colors.grey.shade200,
+          ),
+          itemBuilder: (context, index) {
+            final ingredient = widget.ingredients[index];
+            final isChecked = _checkedIngredients.contains(index);
+
+            return CheckboxListTile(
+              value: isChecked,
+              onChanged: (checked) => _toggleIngredient(index, checked),
+              controlAffinity: ListTileControlAffinity.leading,
+              contentPadding: EdgeInsets.zero,
+              visualDensity: const VisualDensity(vertical: -2),
+              activeColor: primaryColor,
+              title: Text(
+                ingredient.nom,
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: isChecked
+                      ? (widget.isDarkMode
+                          ? Colors.grey.shade500
+                          : Colors.grey.shade600)
+                      : (widget.isDarkMode ? Colors.white : Colors.black87),
+                  decoration: isChecked ? TextDecoration.lineThrough : null,
+                ),
+              ),
+              subtitle: Text(
+                ingredient.quantite,
+                style: TextStyle(
+                  color: widget.isDarkMode
+                      ? Colors.grey.shade400
+                      : Colors.grey.shade600,
+                ),
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
 }

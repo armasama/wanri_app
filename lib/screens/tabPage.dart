@@ -44,28 +44,34 @@ class TabPages extends StatelessWidget {
               hideNavigationBarWhenKeyboardAppears: true,
               backgroundColor:
                   isDarkMode ? const Color(0xFF121212) : Colors.white,
-              margin: const EdgeInsets.fromLTRB(16, 80, 16, 16),
+              margin: const EdgeInsets.fromLTRB(14, 82, 14, 12),
+              navBarHeight: 74,
               decoration: NavBarDecoration(
-                borderRadius: BorderRadius.circular(26),
+                borderRadius: BorderRadius.circular(24),
                 colorBehindNavBar:
                     isDarkMode ? const Color(0xFF121212) : Colors.white,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.12),
+                    color: Colors.black.withOpacity(isDarkMode ? 0.2 : 0.08),
                     blurRadius: 18,
                     offset: const Offset(0, 8),
                   ),
                 ],
+                border: Border.all(
+                  color: isDarkMode
+                      ? Colors.white.withOpacity(0.05)
+                      : Colors.grey.shade200,
+                ),
               ),
               navBarStyle: NavBarStyle.style12,
               animationSettings: const NavBarAnimationSettings(
                 navBarItemAnimation: ItemAnimationSettings(
-                  duration: Duration(milliseconds: 250),
-                  curve: Curves.easeOut,
+                  duration: Duration(milliseconds: 220),
+                  curve: Curves.easeOutCubic,
                 ),
                 screenTransitionAnimation: ScreenTransitionAnimationSettings(
                   animateTabTransition: true,
-                  duration: Duration(milliseconds: 250),
+                  duration: Duration(milliseconds: 220),
                   curve: Curves.easeOutCubic,
                 ),
               ),
@@ -99,15 +105,17 @@ class TabPages extends StatelessWidget {
   /// 🔹 NAV BAR ITEMS
   List<PersistentBottomNavBarItem> _navItems(bool isDarkMode) {
     return [
-      /// 🏠 HOME
       PersistentBottomNavBarItem(
         icon: const Icon(CupertinoIcons.house_fill),
         title: "Accueil",
         activeColorPrimary: primaryColor,
         inactiveColorPrimary: isDarkMode ? Colors.grey.shade500 : Colors.grey,
+        iconSize: 24,
+        textStyle: const TextStyle(
+          fontWeight: FontWeight.w600,
+          fontSize: 12,
+        ),
       ),
-
-      /// ❤️ FAVORIS AVEC BADGE (CORRIGÉ)
       PersistentBottomNavBarItem(
         icon: _FavoriteBadge(
           favorites: homeController.myFavorites,
@@ -116,14 +124,22 @@ class TabPages extends StatelessWidget {
         title: "Favoris",
         activeColorPrimary: primaryColor,
         inactiveColorPrimary: isDarkMode ? Colors.grey.shade500 : Colors.grey,
+        iconSize: 24,
+        textStyle: const TextStyle(
+          fontWeight: FontWeight.w600,
+          fontSize: 12,
+        ),
       ),
-
-      /// ⚙️ SETTINGS
       PersistentBottomNavBarItem(
         icon: const Icon(Icons.settings_rounded),
         title: "Paramètres",
         activeColorPrimary: primaryColor,
         inactiveColorPrimary: isDarkMode ? Colors.grey.shade500 : Colors.grey,
+        iconSize: 24,
+        textStyle: const TextStyle(
+          fontWeight: FontWeight.w600,
+          fontSize: 12,
+        ),
       ),
     ];
   }
@@ -200,11 +216,11 @@ class _FloatingHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         color: isDarkMode
-            ? Colors.black.withOpacity(0.7)
-            : Colors.white.withOpacity(0.9),
+            ? Colors.black.withOpacity(0.72)
+            : Colors.white.withOpacity(0.92),
         borderRadius: BorderRadius.circular(22),
         border: Border.all(
           color: isDarkMode
@@ -213,30 +229,29 @@ class _FloatingHeader extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 20,
-            offset: const Offset(0, 4),
+            color: Colors.black.withOpacity(0.07),
+            blurRadius: 16,
+            offset: const Offset(0, 5),
           ),
         ],
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          /// 🏷️ LOGO / TITRE
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(6),
+                padding: const EdgeInsets.all(7),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [primaryColor, thirdColor],
+                    colors: [primaryColor, secondaryColor],
                   ),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
                   Icons.restaurant_menu_rounded,
                   color: Colors.white,
-                  size: 20,
+                  size: 18,
                 ),
               ),
               const SizedBox(width: 10),
@@ -244,32 +259,38 @@ class _FloatingHeader extends StatelessWidget {
                 'WANRI',
                 style: TextStyle(
                   fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.8,
                   color: isDarkMode ? Colors.white : primaryColor,
                 ),
               ),
             ],
           ),
-
-          /// 🌙 DARK MODE
-          Row(
-            children: [
-              Icon(
-                isDarkMode ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
-                color: isDarkMode ? Colors.amber.shade400 : Colors.orange.shade700,
-                size: 20,
-              ),
-              const SizedBox(width: 4),
-              Switch(
-                value: isDarkMode,
-                onChanged: (_) => onToggleTheme(),
-                activeColor: primaryColor,
-                inactiveThumbColor: Colors.grey.shade400,
-                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-               // visualDensity: VisualDensity.compact,
-              ),
-            ],
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: isDarkMode
+                  ? Colors.white.withOpacity(0.06)
+                  : Colors.grey.shade100,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  isDarkMode ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+                  color: isDarkMode ? Colors.amber.shade400 : Colors.orange.shade700,
+                  size: 18,
+                ),
+                const SizedBox(width: 2),
+                Switch(
+                  value: isDarkMode,
+                  onChanged: (_) => onToggleTheme(),
+                  activeColor: primaryColor,
+                  inactiveThumbColor: Colors.grey.shade400,
+                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+              ],
+            ),
           ),
         ],
       ),

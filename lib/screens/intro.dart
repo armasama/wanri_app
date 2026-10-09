@@ -1,3 +1,6 @@
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_navigation/src/routes/transitions_type.dart';
 import 'package:introduction_screen/introduction_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
@@ -5,7 +8,8 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wanriteyo/providers/theme_provider.dart';
 import 'package:wanriteyo/screens/constants.dart';
-import 'package:wanriteyo/screens/tabPage.dart';
+import 'package:wanriteyo/screens/loading.dart';
+
 
 class IntroView extends StatefulWidget {
   const IntroView({Key? key}) : super(key: key);
@@ -179,8 +183,14 @@ class _IntroViewState extends State<IntroView> {
 
     if (!mounted) return;
 
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) =>  TabPages()),
-    );
+    // Navigator.of(context).pushReplacement(
+    //   MaterialPageRoute(builder: (_) =>  TabPages()),
+    // );
+
+    Get.offAll(
+  () => const LoadingScreen(),
+  transition: Transition.fadeIn,
+  duration: const Duration(milliseconds: 600),
+);
   }
 }

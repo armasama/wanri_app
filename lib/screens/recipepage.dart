@@ -8,8 +8,15 @@ import 'package:wanriteyo/controllers/HomeController.dart';
 import 'package:wanriteyo/screens/constants.dart';
 import 'package:wanriteyo/widgets/ingredients_widget.dart';
 
-class RecipePage extends StatelessWidget {
+class RecipePage extends StatefulWidget {
   const RecipePage({super.key});
+
+  @override
+  State<RecipePage> createState() => _RecipePageState();
+}
+
+class _RecipePageState extends State<RecipePage> {
+  final Set<int> _completedSteps = {};
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +55,71 @@ class RecipePage extends StatelessWidget {
                 },
               ),
             ),
+            actions: [
+              Obx(() {
+                final isFavorite = homeController.isFavorite(recette);
+
+                return IconButton(
+                  tooltip: isFavorite
+                      ? 'Retirer des favoris'
+                      : 'Ajouter aux favoris',
+                  style: IconButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    shape: const CircleBorder(),
+                  ),
+                  icon: Icon(
+                    isFavorite
+                        ? Icons.favorite_rounded
+                        : Icons.favorite_border_rounded,
+                    color: isFavorite ? Colors.red.shade400 : Colors.black87,
+                  ),
+                  onPressed: () {
+                    homeController.toggleFavorite(recette);
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          isFavorite
+                              ? 'Retiré des favoris'
+                              : 'Ajouté aux favoris',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        duration: const Duration(seconds: 2),
+                        backgroundColor: isFavorite
+                            ? Colors.red.shade700
+                            : Colors.green.shade700,
+                        behavior: SnackBarBehavior.floating,
+                        margin: const EdgeInsets.all(16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    );
+                  },
+                );
+              }),
+              IconButton(
+                tooltip: 'Partager la recette',
+                style: IconButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: Colors.black87,
+                  shape: const CircleBorder(),
+                ),
+                icon: const Icon(Icons.share_rounded),
+                onPressed: () => _shareRecipe(context, recette),
+              ),
+              const SizedBox(width: 8),
+            ],
             flexibleSpace: FlexibleSpaceBar(
+              centerTitle: false,
+              titlePadding: const EdgeInsetsDirectional.only(
+                start: 72,
+                end: 112,
+                bottom: 16,
+              ),
               title: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
@@ -66,7 +137,6 @@ class RecipePage extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              centerTitle: true,
               background: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -97,91 +167,6 @@ class RecipePage extends StatelessWidget {
                     ),
                   ),
                   
-                  // 🔹 Bouton FAVORI
-                  Positioned(
-                    top: 50,
-                    right: 16,
-                    child: Obx(() {
-                      final isFavorite = homeController.isFavorite(recette);
-
-                      return Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.25),
-                              blurRadius: 10,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: IconButton(
-                          icon: Icon(
-                            isFavorite
-                                ? Icons.favorite_rounded
-                                : Icons.favorite_border_rounded,
-                            color: isFavorite ? Colors.red.shade400 : Colors.black87,
-                          ),
-                          iconSize: 28,
-                          onPressed: () {
-                            homeController.toggleFavorite(recette);
-                            
-                            // 🔹 Utiliser ScaffoldMessenger au lieu de Get.snackbar
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  isFavorite 
-                                      ? 'Retiré des favoris' 
-                                      : 'Ajouté aux favoris',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                                duration: const Duration(seconds: 2),
-                                backgroundColor: isFavorite
-                                    ? Colors.red.shade700
-                                    : Colors.green.shade700,
-                                behavior: SnackBarBehavior.floating,
-                                margin: const EdgeInsets.all(16),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      );
-                    }),
-                  ),
-                  
-                  // 🔹 Bouton PARTAGER
-                  Positioned(
-                    top: 110,
-                    right: 16,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.25),
-                            blurRadius: 10,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: IconButton(
-                        icon: const Icon(
-                          Icons.share_rounded,
-                          color: Colors.black87,
-                          size: 24,
-                        ),
-                        onPressed: () => _shareRecipe(context, recette),
-                      ),
-                    ),
-                  ),
                 ],
               ),
             ),
@@ -195,16 +180,6 @@ class RecipePage extends StatelessWidget {
             sliver: SliverList(
               delegate: SliverChildListDelegate(
                 [
-                  // 🔹 TITRE
-                  Text(
-                    recette.titre,
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: isDarkMode ? Colors.white : primaryColor,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
                   Text(
                     recette.categorie,
                     style: TextStyle(
@@ -244,16 +219,102 @@ class RecipePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
 
-                  ...recette.etapes.asMap().entries.map((entry) {
-                    final index = entry.key;
-                    final etape = entry.value;
+                  if (recette.etapes.isNotEmpty) ...[
+                    Row(
+                      children: [
+                        Text(
+                          'Progression',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: isDarkMode
+                                ? Colors.grey.shade300
+                                : Colors.grey.shade700,
+                          ),
+                        ),
+                        const Spacer(),
+                        Text(
+                          '${_completedSteps.length} sur ${recette.etapes.length} terminées',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: isDarkMode
+                                ? Colors.grey.shade400
+                                : Colors.grey.shade600,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: LinearProgressIndicator(
+                        value: _completedSteps.length / recette.etapes.length,
+                        minHeight: 6,
+                        backgroundColor: isDarkMode
+                            ? Colors.grey.shade800
+                            : Colors.grey.shade200,
+                        valueColor:
+                            const AlwaysStoppedAnimation<Color>(primaryColor),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton.icon(
+                        onPressed: () => setState(() => _completedSteps.clear()),
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          minimumSize: Size.zero,
+                        ),
+                        icon: Icon(
+                          Icons.restart_alt_rounded,
+                          color: primaryColor,
+                          size: 18,
+                        ),
+                        label: const Text(
+                          'Réinitialiser',
+                          style: TextStyle(
+                            color: primaryColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
 
-                    return _buildStepCard(
-                      index: index,
-                      etape: etape,
-                      isDarkMode: isDarkMode,
-                    );
-                  }),
+                  if (recette.etapes.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        'Les étapes ne sont pas encore disponibles.',
+                        style: TextStyle(
+                          color: isDarkMode
+                              ? Colors.grey.shade400
+                              : Colors.grey.shade700,
+                        ),
+                      ),
+                    )
+                  else
+                    ...recette.etapes.asMap().entries.map((entry) {
+                      final index = entry.key;
+                      final etape = entry.value;
+
+                      return _buildStepRow(
+                        index: index,
+                        etape: etape,
+                        isDarkMode: isDarkMode,
+                        isLast: index == recette.etapes.length - 1,
+                        isCompleted: _completedSteps.contains(index),
+                        onToggle: () {
+                          setState(() {
+                            if (!_completedSteps.add(index)) {
+                              _completedSteps.remove(index);
+                            }
+                          });
+                        },
+                      );
+                    }),
 
                   const SizedBox(height: 40),
 
@@ -277,27 +338,10 @@ class RecipePage extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          "N'hésitez pas à partager votre création",
+                          "À vous de jouer en cuisine !",
                           style: TextStyle(
                             fontSize: 14,
                             color: isDarkMode ? Colors.grey.shade400 : Colors.grey.shade600,
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        ElevatedButton.icon(
-                          onPressed: () => _shareRecipe(context, recette),
-                          icon: const Icon(Icons.share_rounded),
-                          label: const Text("Partager la recette"),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: primaryColor,
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 24,
-                              vertical: 12,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
                           ),
                         ),
                         const SizedBox(height: 20),
@@ -318,37 +362,26 @@ class RecipePage extends StatelessWidget {
   // ============================================================
 
   Widget _buildInfoTiles(Recette recette, bool isDarkMode) {
-    return SizedBox(
-      height: 100,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        children: [
-          _InfoTile(
+    return Row(
+      children: [
+        Expanded(
+          child: _InfoTile(
             icon: Icons.timer_rounded,
             label: "Préparation",
             value: recette.tempsPreparation,
             isDarkMode: isDarkMode,
           ),
-          _InfoTile(
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: _InfoTile(
             icon: Icons.local_fire_department_rounded,
             label: "Cuisson",
             value: recette.tempsCuisson,
             isDarkMode: isDarkMode,
           ),
-          _InfoTile(
-            icon: Icons.category_rounded,
-            label: "Catégorie",
-            value: recette.categorie,
-            isDarkMode: isDarkMode,
-          ),
-          _InfoTile(
-            icon: Icons.restaurant_rounded,
-            label: "Portions",
-            value: "4 pers.",
-            isDarkMode: isDarkMode,
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -385,61 +418,82 @@ class RecipePage extends StatelessWidget {
     );
   }
 
-  Widget _buildStepCard({
+  Widget _buildStepRow({
     required int index,
     required String etape,
     required bool isDarkMode,
+    required bool isLast,
+    required bool isCompleted,
+    required VoidCallback onToggle,
   }) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: isDarkMode ? const Color(0xFF1E1E1E) : const Color(0xFFF6F6F6),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: isDarkMode
-              ? Colors.grey.shade800.withOpacity(0.3)
-              : Colors.grey.shade200.withOpacity(0.5),
-          width: 1,
+    return Column(
+      children: [
+        Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onToggle,
+            borderRadius: BorderRadius.circular(8),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      color: isCompleted
+                          ? primaryColor
+                          : primaryColor.withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Center(
+                      child: isCompleted
+                          ? const Icon(
+                              Icons.check_rounded,
+                              color: Colors.white,
+                              size: 20,
+                            )
+                          : Text(
+                              '${index + 1}',
+                              style: const TextStyle(
+                                color: primaryColor,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                              ),
+                            ),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Text(
+                      etape,
+                      softWrap: true,
+                      style: TextStyle(
+                        fontSize: 15,
+                        height: 1.6,
+                        color: isCompleted
+                            ? (isDarkMode
+                                ? Colors.grey.shade500
+                                : Colors.grey.shade600)
+                            : (isDarkMode ? Colors.white : Colors.black87),
+                        decoration:
+                            isCompleted ? TextDecoration.lineThrough : null,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [secondaryColor, primaryColor],
-              ),
-              shape: BoxShape.circle,
-            ),
-            child: Center(
-              child: Text(
-                "${index + 1}",
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14,
-                ),
-              ),
-            ),
+        if (!isLast)
+          Divider(
+            height: 1,
+            indent: 48,
+            color: isDarkMode ? Colors.grey.shade800 : Colors.grey.shade200,
           ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Text(
-              etape,
-              softWrap: true,
-              style: TextStyle(
-                fontSize: 15,
-                height: 1.6,
-                color: isDarkMode ? Colors.white : Colors.black87,
-              ),
-            ),
-          ),
-        ],
-      ),
+      ],
     );
   }
 
@@ -477,10 +531,6 @@ $stepsList
     Share.share(message);
   }
 }
-
-// ============================================================
-// WIDGET INFO TILE
-// ============================================================
 class _InfoTile extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -497,8 +547,7 @@ class _InfoTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 100,
-      margin: const EdgeInsets.only(right: 12),
+      width: double.infinity,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: isDarkMode ? const Color(0xFF1E1E1E) : const Color(0xFFF5F5F5),

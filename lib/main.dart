@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart'; 
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -7,8 +7,10 @@ import 'package:provider/provider.dart';
 import 'package:wanriteyo/providers/theme_provider.dart';
 import 'package:wanriteyo/screens/about.dart';
 import 'package:wanriteyo/screens/allRecipes.dart';
+import 'package:wanriteyo/screens/constants.dart';
 import 'package:wanriteyo/screens/homepage.dart';
 import 'package:wanriteyo/screens/intro.dart';
+import 'package:wanriteyo/screens/loading.dart';
 import 'package:wanriteyo/screens/quickrecipes.dart';
 import 'package:wanriteyo/screens/recipepage.dart';
 import 'package:wanriteyo/screens/showCategories.dart';
@@ -16,9 +18,21 @@ import 'package:wanriteyo/screens/splashScreen.dart';
 import 'package:wanriteyo/screens/tabPage.dart';
 import 'package:wanriteyo/screens/type_menu.dart';
 import 'package:wanriteyo/services/bindings.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:wanriteyo/firebase_options.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+   await Firebase.initializeApp(
+
+    options: DefaultFirebaseOptions.currentPlatform,
+
+  );
+  final analytics = FirebaseAnalytics.instance;
+
+await analytics.logAppOpen();
   await GetStorage.init();
   await MobileAds.instance.initialize();
   runApp(
@@ -99,24 +113,82 @@ class MyApp extends StatelessWidget {
           name: "/about",
           page: () => AboutPage(),
         ),
+        GetPage(
+  name: '/loading',
+  page: () => const LoadingScreen(),
+),
       ],
     );
   }
 
   ThemeData lightTheme() {
     return ThemeData(
+      brightness: Brightness.light,
       scaffoldBackgroundColor: Colors.white,
+      primaryColor: primaryColor,
       colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.green, brightness: Brightness.light),
+        seedColor: primaryColor,
+        primary: primaryColor,
+        secondary: secondaryColor,
+        brightness: Brightness.light,
+      ),
+      appBarTheme: AppBarTheme(
+        backgroundColor: Colors.white,
+        foregroundColor: primaryColor,
+        elevation: 0,
+      ),
+      cardTheme: CardThemeData(
+        color: Colors.white,
+        elevation: 2,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: primaryColor,
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+      ),
       useMaterial3: true,
     );
   }
 
   ThemeData darkTheme() {
     return ThemeData(
+      brightness: Brightness.dark,
       scaffoldBackgroundColor: Colors.black,
+      primaryColor: primaryColor,
       colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.green, brightness: Brightness.dark),
+        seedColor: primaryColor,
+        primary: primaryColor,
+        secondary: secondaryColor,
+        brightness: Brightness.dark,
+      ),
+      appBarTheme: AppBarTheme(
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        elevation: 0,
+      ),
+      cardTheme: CardThemeData(
+        color: const Color(0xFF1E1E1E),
+        elevation: 2,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: primaryColor,
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+      ),
       useMaterial3: true,
     );
   }

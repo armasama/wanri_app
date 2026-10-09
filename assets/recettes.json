@@ -67,7 +67,7 @@
     ],
     "temps_preparation": "40 min",
     "temps_cuisson": "20 min",
-    "image": "assets/image/moyo.png"
+    "image": "assets/image/moyo.webp"
   },
   {
     "id": 2,
@@ -180,7 +180,7 @@
     ],
     "temps_preparation": "20 min",
     "temps_cuisson": "30 min",
-    "image": "assets/image/amiwo.png"
+    "image": "assets/image/amiwo.webp"
   },
   {
     "id": 4,
@@ -225,7 +225,7 @@
     ],
     "temps_preparation": "15 min",
     "temps_cuisson": "40 min",
-    "image": "assets/image/watche.png"
+    "image": "assets/image/watche.webp"
   },
   {
     "id": 5,
@@ -267,7 +267,7 @@
     ],
     "temps_preparation": "20 min",
     "temps_cuisson": "45 min",
-    "image": "assets/image/toubani.png"
+    "image": "assets/image/toubani.webp"
   },
   {
     "id": 6,
@@ -303,7 +303,7 @@
     ],
     "temps_preparation": "10 min",
     "temps_cuisson": "0 min",
-    "image": "assets/image/degue.png"
+    "image": "assets/image/degue.webp"
   },
   {
     "id": 7,
@@ -335,7 +335,7 @@
     ],
     "temps_preparation": "10 min",
     "temps_cuisson": "0 min",
-    "image": "assets/image/tapioca.jpg"
+    "image": "assets/image/tapio.webp"
   },
   {
     "id": 8,
@@ -409,7 +409,7 @@
     ],
     "temps_preparation": "15 min",
     "temps_cuisson": "25 min",
-    "image": "assets/image/wassa.png"
+    "image": "assets/image/wassa.webp"
   },
   {
     "id": 10,
@@ -460,7 +460,7 @@
     ],
     "temps_preparation": "15 min",
     "temps_cuisson": "15 min",
-    "image": "assets/image/yovo.png"
+    "image": "assets/image/yovo.webp"
   },
 
   {
@@ -502,7 +502,7 @@
     ],
     "temps_preparation": "8 min",
     "temps_cuisson": "5 min",
-    "image": "assets/image/ome.png"
+    "image": "assets/image/ome.webp"
   },
   {
     "id": 12,
@@ -539,7 +539,7 @@
     ],
     "temps_preparation": "5 min",
     "temps_cuisson": "0 min",
-    "image": "assets/image/gari.png"
+    "image": "assets/image/gari.webp"
   },
   {
     "id": 13,
@@ -562,7 +562,7 @@
     ],
     "temps_preparation": "5 min",
     "temps_cuisson": "10 min",
-    "image": "assets/image/piment.png"
+    "image": "assets/image/piment.webp"
   },
   {
     "id": 14,
@@ -592,7 +592,7 @@
     ],
     "temps_preparation": "10 min",
     "temps_cuisson": "15 min",
-    "image": "assets/image/akasa.png"
+    "image": "assets/image/akasa.webp"
   },
 
   {
@@ -698,7 +698,7 @@
     ],
     "temps_preparation": "45 min",
     "temps_cuisson": "20 min",
-    "image": "assets/image/ata.png"
+    "image": "assets/image/ata.webp"
   },
 
   {
@@ -746,7 +746,7 @@
     ],
     "temps_preparation": "20 min",
     "temps_cuisson": "20 min",
-    "image": "assets/image/massa.png"
+    "image": "assets/image/massa.webp"
   },
   {
     "id": 18,
@@ -804,7 +804,7 @@
     ],
     "temps_preparation": "20 min",
     "temps_cuisson": "2 h",
-    "image": "assets/image/dja.png"
+    "image": "assets/image/dja.webp"
   },
   {
     "id": 19,
@@ -905,7 +905,7 @@
     ],
     "temps_preparation": "25 min",
     "temps_cuisson": "40 min",
-    "image": "assets/image/dakouin.png"
+    "image": "assets/image/dakouin.webp"
   },
 
   {
@@ -972,7 +972,7 @@
     ],
     "temps_preparation": "20 min",
     "temps_cuisson": "35 min",
-    "image": "assets/image/rg.png"
+    "image": "assets/image/rg.webp"
   },
   {
     "id": 22,
@@ -1008,11 +1008,11 @@
     ],
     "temps_preparation": "15 min",
     "temps_cuisson": "15 min",
-    "image": "assets/image/fri.png"
+    "image": "assets/image/fri.webp"
   },
   {
     "id": 23,
-    "titre": "Igname pilée (Foutou)",
+    "titre": "Igname pilée",
     "categorie": "Plat principal",
     "ingredients": [
       {
@@ -1040,7 +1040,7 @@
     ],
     "temps_preparation": "15 min",
     "temps_cuisson": "30 min",
-    "image": "assets/image/ip.png"
+    "image": "assets/image/ip.webp"
   },
   {
     "id": 24,
@@ -1080,7 +1080,7 @@
     ],
     "temps_preparation": "5 min",
     "temps_cuisson": "10 min",
-    "image": "assets/image/bi.png"
+    "image": "assets/image/bi.webp"
   },
   {
     "id": 25,
@@ -1119,7 +1119,7 @@
     ],
     "temps_preparation": "15 min",
     "temps_cuisson": "0 min",
-    "image": "assets/image/gim.png"
+    "image": "assets/image/gim.webp"
   },
   
   {
@@ -1175,7 +1175,7 @@
     ],
     "temps_preparation": "25 min",
     "temps_cuisson": "45 min",
-    "image": "assets/image/alel.png"
+    "image": "assets/image/alel.webp"
   },
   {
     "id": 27,
@@ -1234,11 +1234,11 @@
       "Laissez mijoter à feu doux pendant 30 à 40 minutes en remuant régulièrement pour éviter que la sauce n'attache.",
       "Salez et rectifiez l'assaisonnement selon votre goût.",
       "La sauce doit être onctueuse et légèrement épaisse. Ajoutez un peu d'eau si elle est trop épaisse.",
-      "Servez la sauce d'arachide chaude, accompagnée de riz blanc, d'igname pilée, de pâte noire ou de foutou."
+      "Servez la sauce d'arachide chaude, accompagnée de riz blanc, d'igname pilée, de pâte noire."
     ],
     "temps_preparation": "20 min",
     "temps_cuisson": "45 min",
-    "image": "assets/image/sauce_arachide.png"
+    "image": "assets/image/sauce_arachide.webp"
   },
   {
   "id": 28,
@@ -1309,7 +1309,7 @@
   ],
   "temps_preparation": "20 min",
   "temps_cuisson": "10 min",
-  "image": "assets/image/degue.png"
+  "image": "assets/image/degue.webp"
 },
 {
   "id": 30,
@@ -1343,7 +1343,7 @@
   ],
   "temps_preparation": "10 min",
   "temps_cuisson": "30 min",
-  "image": "assets/image/pate_riz.png"
+  "image": "assets/image/pate_riz.webp"
 },
 {
   "id": 31,
@@ -1384,6 +1384,900 @@
   ],
   "temps_preparation": "10 min",
   "temps_cuisson": "10 min",
-  "image": "assets/image/adoyo.png"
+  "image": "assets/image/adoyo.webp"
+},
+
+
+
+
+{
+  "id": 32,
+  "titre": "Sauce Crincrin (Ninnouwi)",
+  "categorie": "Accompagnement",
+  "ingredients": [
+    {
+      "nom": "Feuilles de crincrin (corète potagère)",
+      "quantite": "500 g"
+    },
+    {
+      "nom": "Poisson fumé (maquereau ou chinchard)",
+      "quantite": "2 morceaux"
+    },
+    {
+      "nom": "Crabes",
+      "quantite": "2 ou 3"
+    },
+    {
+      "nom": "Crevettes séchées moulues",
+      "quantite": "2 cuillères à soupe"
+    },
+    {
+      "nom": "Kpanman (peau de bœuf)",
+      "quantite": "100 g (facultatif)"
+    },
+    {
+      "nom": "Afitin (moutarde africaine)",
+      "quantite": "1 cuillère à soupe"
+    },
+    {
+      "nom": "Piment",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Oignon",
+      "quantite": "1 gros"
+    },
+    {
+      "nom": "Bicarbonate de soude (ou potasse)",
+      "quantite": "1/2 cuillère à café"
+    },
+    {
+      "nom": "Huile rouge (huile de palme)",
+      "quantite": "3 cuillères à soupe"
+    },
+    {
+      "nom": "Sel",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Eau",
+      "quantite": "environ 1 litre"
+    }
+  ],
+  "etapes": [
+    "Triez les feuilles de crincrin pour enlever les mauvaises herbes et les tiges épaisses.",
+    "Lavez les feuilles à grande eau, puis rincez-les 2 à 3 fois à l'eau tiède. Égouttez.",
+    "Dans une marmite, mettez un peu d'eau au feu avec le bicarbonate de soude et le piment vert. Laissez bouillir.",
+    "Ajoutez les feuilles de crincrin, couvrez et laissez ramollir environ 5 minutes.",
+    "Battez légèrement les feuilles à l'aide d'une spatule ou d'un fouet pour accentuer la texture gluante.",
+    "Ajoutez ensuite le kpanman (peau de bœuf précuite), les crabes (précuits), le poisson fumé émietté, l'oignon émincé, les crevettes moulues et l'afitin.",
+    "Versez l'huile rouge et mélangez bien.",
+    "Laissez mijoter à feu doux pendant environ 10 minutes.",
+    "Vérifiez l'assaisonnement et rectifiez le sel si nécessaire.",
+    "Retirez du feu. La sauce doit être bien gluante et filante.",
+    "Servez la sauce crincrin chaude, accompagnée de pâte de maïs (tô), de telibɔ̌ wɔ̌ ou d'igname pilée."
+  ],
+  "temps_preparation": "20 min",
+  "temps_cuisson": "20 min",
+  "image": "assets/image/crincrin.jpg"
+},
+{
+  "id": 33,
+  "titre": "Sauce Gombo (Févi)",
+  "categorie": "Accompagnement",
+  "ingredients": [
+    {
+      "nom": "Gombos frais",
+      "quantite": "500 g"
+    },
+    {
+      "nom": "Poisson fumé (maquereau ou chinchard)",
+      "quantite": "2 morceaux"
+    },
+    {
+      "nom": "Crevettes séchées moulues",
+      "quantite": "2 cuillères à soupe"
+    },
+    {
+      "nom": "Afitin (moutarde africaine)",
+      "quantite": "1 cuillère à soupe"
+    },
+    {
+      "nom": "Kpanman (peau de bœuf)",
+      "quantite": "100 g (facultatif)"
+    },
+    {
+      "nom": "Crabes",
+      "quantite": "2 ou 3 (facultatif)"
+    },
+    {
+      "nom": "Oignon",
+      "quantite": "1 gros"
+    },
+    {
+      "nom": "Tomates fraîches",
+      "quantite": "2 moyennes"
+    },
+    {
+      "nom": "Piment",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Bicarbonate de soude (ou potasse)",
+      "quantite": "1/2 cuillère à café"
+    },
+    {
+      "nom": "Huile rouge (huile de palme)",
+      "quantite": "3 cuillères à soupe"
+    },
+    {
+      "nom": "Sel",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Eau",
+      "quantite": "environ 1 litre"
+    }
+  ],
+  "etapes": [
+    "Lavez soigneusement les gombos, retirez les extrémités et coupez-les en fines rondelles.",
+    "Mixez les tomates, l'oignon et le piment pour obtenir une base lisse.",
+    "Dans une marmite, faites chauffer l'huile rouge et faites revenir la base tomate-oignon pendant 10 minutes à feu moyen.",
+    "Ajoutez le poisson fumé émietté, les crevettes moulues, l'afitin et le kpanman (si vous en utilisez).",
+    "Versez l'eau et portez à ébullition.",
+    "Ajoutez les gombos coupés et le bicarbonate de soude. Mélangez bien.",
+    "Laissez cuire à feu moyen pendant 15 à 20 minutes. Remuez régulièrement pour activer la texture gluante.",
+    "Ajoutez les crabes (si vous en utilisez) et laissez mijoter encore 5 minutes.",
+    "Salez selon votre goût et rectifiez l'assaisonnement.",
+    "Retirez du feu. La sauce doit être épaisse et filante.",
+    "Servez la sauce gombo chaude, accompagnée de pâte de maïs (tô), d'akassa ou de riz blanc."
+  ],
+  "temps_preparation": "15 min",
+  "temps_cuisson": "30 min",
+  "image": "assets/image/gombo.webp"
+},
+{
+  "id": 34,
+  "titre": "Sauce Goussi",
+  "categorie": "Accompagnement",
+  "ingredients": [
+    {
+      "nom": "Farine de graines de courge (goussi)",
+      "quantite": "300 g"
+    },
+    {
+      "nom": "Viande de bœuf (ou poulet)",
+      "quantite": "500 g"
+    },
+    {
+      "nom": "Peau de bœuf cuite (kpanman)",
+      "quantite": "100 g (facultatif)"
+    },
+    {
+      "nom": "Tomates fraîches",
+      "quantite": "2 moyennes"
+    },
+    {
+      "nom": "Oignon",
+      "quantite": "1 gros"
+    },
+    {
+      "nom": "Ail",
+      "quantite": "2 gousses"
+    },
+    {
+      "nom": "Gingembre frais",
+      "quantite": "1 petit morceau"
+    },
+    {
+      "nom": "Piment vert",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Huile de palme (ou huile végétale)",
+      "quantite": "3 cuillères à soupe"
+    },
+    {
+      "nom": "Sel et poivre",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Eau",
+      "quantite": "environ 1 litre"
+    }
+  ],
+  "etapes": [
+    "Assaisonnez la viande avec du sel, du poivre, de l'ail et du gingembre écrasés. Faites-la cuire dans un peu d'eau jusqu'à ce qu'elle soit tendre. Réservez le bouillon.",
+    "Délayez la farine de goussi dans un bol avec un peu d'eau froide pour obtenir une pâte lisse sans grumeaux.",
+    "Dans une casserole, faites chauffer l'huile et faites revenir les tomates et l'oignon mixés pendant 10 minutes à feu moyen.",
+    "Ajoutez la pâte de goussi délayée et mélangez bien.",
+    "Versez progressivement le bouillon de viande réservé tout en remuant pour éviter les grumeaux.",
+    "Ajoutez les épices (piment, sel, poivre) et laissez mijoter 5 minutes.",
+    "Ajoutez la viande précuite et les morceaux de peau de bœuf (si vous en utilisez).",
+    "Laissez mijoter à feu doux pendant 10 à 15 minutes en remuant régulièrement jusqu'à ce que la sauce épaississe.",
+    "Ajoutez les piments verts entiers et rectifiez l'assaisonnement.",
+    "Retirez du feu et servez chaud, accompagné de pâte de maïs (tô), de riz blanc ou de pâte de gari (èba)."
+  ],
+  "temps_preparation": "20 min",
+  "temps_cuisson": "30 min",
+  "image": "assets/image/goussii.webp"
+},
+{
+  "id": 35,
+  "titre": "Pâte de maïs (Wɔ̌)",
+  "categorie": "Plat principal",
+  "ingredients": [
+    {
+      "nom": "Farine de maïs",
+      "quantite": "500 g"
+    },
+    {
+      "nom": "Eau",
+      "quantite": "1,5 litre"
+    },
+    {
+      "nom": "Sel",
+      "quantite": "1 pincée (facultatif)"
+    }
+  ],
+  "etapes": [
+    "Portez l'eau à ébullition dans une marmite à fond épais.",
+    "Délayez une petite quantité de farine de maïs dans un peu d'eau froide pour obtenir une bouillie lisse sans grumeaux.",
+    "Versez cette bouillie dans l'eau bouillante en remuant constamment avec une spatule en bois.",
+    "Laissez cuire quelques minutes jusqu'à ce que le mélange épaississe.",
+    "Ajoutez progressivement le reste de la farine de maïs en pluie tout en remuant vigoureusement.",
+    "Continuez à tourner sans arrêt pour éviter les grumeaux et que la pâte ne colle au fond.",
+    "La pâte est cuite lorsqu'elle devient épaisse, homogène et qu'elle se détache des parois de la marmite.",
+    "Retirez du feu et laissez reposer 2 à 3 minutes.",
+    "Moulez des portions à l'aide d'une cuillère ou de vos mains légèrement humides.",
+    "Servez chaud accompagné d'une sauce (sauce tomate, sauce d'arachide, sauce gombo, sauce crincrin ou sauce feuille)."
+  ],
+  "temps_preparation": "5 min",
+  "temps_cuisson": "15 min",
+  "image": "assets/image/pm.webp"
+},
+{
+  "id": 36,
+  "titre": "Èba (Pâte de gari)",
+  "categorie": "Plat principal",
+  "ingredients": [
+    {
+      "nom": "Gari (semoule de manioc)",
+      "quantite": "500 g"
+    },
+    {
+      "nom": "Eau",
+      "quantite": "1 litre"
+    },
+    {
+      "nom": "Sel",
+      "quantite": "1 pincée"
+    },
+    {
+      "nom": "Huile végétale",
+      "quantite": "1 cuillère à café (facultatif)"
+    }
+  ],
+  "etapes": [
+    "Portez l'eau à ébullition dans une casserole.",
+    "Ajoutez le sel et l'huile (si vous en utilisez).",
+    "Éteignez le feu. Versez le gari en pluie fine tout en remuant énergiquement avec une spatule en bois.",
+    "Continuez de mélanger jusqu'à obtenir une pâte homogène, souple et légèrement élastique, sans grumeaux.",
+    "Couvrez et laissez reposer 2 à 3 minutes pour que le gari absorbe bien l'eau.",
+    "Moulez la pâte en boules à l'aide d'une cuillère ou de vos mains légèrement humides.",
+    "Servez chaud, accompagné d'une sauce gombo, sauce goussi, sauce d'arachide ou sauce feuille."
+  ],
+  "temps_preparation": "5 min",
+  "temps_cuisson": "5 min", 
+  "image": "assets/image/eba.jpg"
+},
+{
+  "id": 37,
+  "titre": "Sauce Cobsa (Kobussa)",
+  "categorie": "Accompagnement",
+  "ingredients": [
+    {
+      "nom": "Feuilles fraîches de gombo",
+      "quantite": "600 g"
+    },
+    {
+      "nom": "Poisson séché",
+      "quantite": "4 morceaux"
+    },
+    {
+      "nom": "Kpanman (peau de bœuf)",
+      "quantite": "100 g"
+    },
+    {
+      "nom": "Fromage wagashi",
+      "quantite": "100 g"
+    },
+    {
+      "nom": "Afitin (moutarde africaine)",
+      "quantite": "1 louche"
+    },
+    {
+      "nom": "Crevettes fumées moulues",
+      "quantite": "1 cuillère à soupe"
+    },
+    {
+      "nom": "Oignon écrasé",
+      "quantite": "2 cuillères à soupe"
+    },
+    {
+      "nom": "Piment rouge écrasé",
+      "quantite": "1 cuillère à café (optionnel)"
+    },
+    {
+      "nom": "Beurre de karité (ou huile végétale)",
+      "quantite": "1 cuillère à soupe"
+    },
+    {
+      "nom": "Rondelles d'oignon",
+      "quantite": "quelques-unes"
+    },
+    {
+      "nom": "Noix de muscade",
+      "quantite": "1 fausse noix"
+    },
+    {
+      "nom": "Graines de girofle",
+      "quantite": "3"
+    },
+    {
+      "nom": "Grains de poivre africain",
+      "quantite": "2"
+    },
+    {
+      "nom": "Potasse (ou bicarbonate de soude)",
+      "quantite": "1/2 cuillère à café"
+    },
+    {
+      "nom": "Sel",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Eau",
+      "quantite": "1 litre"
+    }
+  ],
+  "etapes": [
+    "Choisissez de jeunes feuilles de gombo, lavez-les soigneusement et réservez.",
+    "Écrasez la potasse dans un peu d'eau. Laissez reposer pour que le sable se dépose au fond.",
+    "Portez 1 litre d'eau à ébullition dans une casserole.",
+    "Ajoutez délicatement 5 cuillères à soupe de l'eau de potasse en évitant le dépôt sableux.",
+    "Plongez les feuilles de gombo dans l'eau bouillante. Couvrez et laissez cuire 7 minutes.",
+    "Lorsque les feuilles sont ramollies, égouttez-les et mixez-les pour obtenir une purée épaisse et gluante. Réservez.",
+    "Dans un mortier, pilez ensemble les graines de girofle, le poivre africain et la muscade. Réservez.",
+    "Faites fondre le beurre de karité dans une casserole. Faites frire quelques rondelles d'oignon pour le parfumer, puis retirez-les.",
+    "Ajoutez l'oignon écrasé, le piment, les épices pilées et l'afitin. Mélangez et laissez mijoter 1 à 2 minutes.",
+    "Ajoutez les poissons séchés, le kpanman et les cubes de wagashi. Mélangez doucement et laissez mijoter 2 minutes.",
+    "Versez 25 cl d'eau (ou l'eau de trempage des poissons), ajoutez la poudre de crevette fumée et un peu de sel. Laissez cuire 5 minutes à couvert.",
+    "Incorporez la purée de feuilles de gombo. Mélangez bien.",
+    "Laissez cuire 2 minutes à feu très doux, sans couvrir. La sauce épaissit et devient brillante.",
+    "Retirez du feu et servez chaud, accompagné de pâte de maïs (tô), d'akassa, d'igname pilée ou de riz."
+  ],
+  "temps_preparation": "20 min",
+  "temps_cuisson": "15 min",
+  "image": "assets/image/kobsa.webp"
+},
+{
+  "id": 38,
+  "titre": "Sauce Kouka",
+  "categorie": "Accompagnement",
+  "ingredients": [
+    {
+      "nom": "Poudre de feuilles de baobab (Kouka)",
+      "quantite": "200 g"
+    },
+    {
+      "nom": "Poisson séché ou fumé",
+      "quantite": "3 morceaux"
+    },
+    {
+      "nom": "Tomates fraîches",
+      "quantite": "2 moyennes (facultatif)"
+    },
+    {
+      "nom": "Ail",
+      "quantite": "2 gousses"
+    },
+    {
+      "nom": "Gingembre frais",
+      "quantite": "1 petit morceau"
+    },
+    {
+      "nom": "Oignon",
+      "quantite": "1 gros"
+    },
+    {
+      "nom": "Piment rouge",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Moutarde africaine (Afitin)",
+      "quantite": "1 cuillère à soupe"
+    },
+    {
+      "nom": "Crevettes séchées moulues",
+      "quantite": "1 cuillère à soupe"
+    },
+    {
+      "nom": "Sel",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Eau",
+      "quantite": "environ 1 litre"
+    }
+  ],
+  "etapes": [
+    "Épluchez et nettoyez l'oignon, l'ail et le gingembre. Nettoyez les tomates et les piments.",
+    "Réduisez tous les condiments (oignon, ail, gingembre, tomates, piments) en purée lisse.",
+    "Nettoyez correctement les poissons séchés en retirant les arêtes.",
+    "Dans une casserole propre, mettez les condiments moulus, les poissons, la moutarde africaine, les crevettes moulues et ajoutez ½ litre d'eau. Remuez et couvrez.",
+    "Posez la casserole au feu et laissez bouillir pendant 10 minutes.",
+    "Dès que le mélange bout, réduisez le feu et ajoutez délicatement la poudre de kouka en remuant énergiquement avec un fouet pour éviter les grumeaux.",
+    "Salez selon votre convenance (attention, le poisson séché contient déjà du sel).",
+    "Laissez mijoter environ 5 minutes en remuant de temps en temps. La sauce doit être onctueuse.",
+    "Retirez du feu et servez chaud, accompagné de pâte de sorgho, de mil, de maïs ou d'igname pilée."
+  ],
+  "temps_preparation": "20 min",
+  "temps_cuisson": "15 min",
+  "image": "assets/image/koukaa.webp"
+},
+{
+  "id": 39,
+  "titre": "Sauce Asrokouin",
+  "categorie": "Accompagnement",
+  "ingredients": [
+    {
+      "nom": "Poudre de noix de pommes sauvages (asrokouin)",
+      "quantite": "5 cuillères à soupe"
+    },
+    {
+      "nom": "Huile rouge (zomi)",
+      "quantite": "1½ louche (environ 150 ml)"
+    },
+    {
+      "nom": "Crabes d'eau douce",
+      "quantite": "2 ou 3"
+    },
+    {
+      "nom": "Poisson fumé",
+      "quantite": "2 morceaux"
+    },
+    {
+      "nom": "Kpanman (peau de bœuf)",
+      "quantite": "200 g"
+    },
+    {
+      "nom": "Fromage wagashi",
+      "quantite": "200 g"
+    },
+    {
+      "nom": "Oignon",
+      "quantite": "1 gros"
+    },
+    {
+      "nom": "Ail",
+      "quantite": "5 gousses"
+    },
+    {
+      "nom": "Gingembre frais",
+      "quantite": "1 cuillère à soupe"
+    },
+    {
+      "nom": "Afitin (moutarde africaine)",
+      "quantite": "1 cuillère à soupe"
+    },
+    {
+      "nom": "Crevettes séchées moulues",
+      "quantite": "2 cuillères à soupe"
+    },
+    {
+      "nom": "Piment vert",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Sel et poivre",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Eau",
+      "quantite": "environ 75 cl"
+    }
+  ],
+  "etapes": [
+    "Moulez ensemble l'oignon et l'ail. Réservez.",
+    "Nettoyez et assaisonnez les crabes. Faites-les précuire quelques minutes à la vapeur. Réservez.",
+    "Coupez le fromage wagashi en morceaux et faites-le bouillir 3 minutes, puis faites-le frire légèrement. Réservez.",
+    "Faites bien cuire le kpanman (peau de bœuf) pendant environ 10 minutes, puis découpez-le en morceaux. Réservez.",
+    "Dans une casserole, faites chauffer l'huile rouge à feu doux. Dès qu'elle est chaude, versez la poudre d'asrokouin et laissez frire 3 à 4 minutes en remuant constamment.",
+    "Ajoutez l'afitin et mélangez.",
+    "Versez progressivement l'eau tout en remuant énergiquement pour éviter la formation de grumeaux.",
+    "Ajoutez l'oignon et l'ail moulus, le gingembre, les crevettes séchées moulues, le sel et le poivre. Rectifiez l'assaisonnement.",
+    "Ajoutez les crabes, le poisson fumé, le kpanman, le fromage frit et les piments verts entiers.",
+    "Laissez mijoter à feu doux pendant environ 10 minutes, sans trop remuer pour ne pas briser les morceaux de poisson.",
+    "Retirez du feu. La sauce doit être gluante et onctueuse.",
+    "Servez chaud, accompagné de pâte de maïs (tô), de pâte noire (télibo), d'èba ou de piron."
+  ],
+  "temps_preparation": "25 min",
+  "temps_cuisson": "25 min",
+  "image": "assets/image/asrok.webp"
+},
+{
+  "id": 40,
+  "titre": "Yinnou (Igname pilée séchée)",
+  "categorie": "Plat principal",
+  "ingredients": [
+    {
+      "nom": "Igname pilée séchée",
+      "quantite": "500 g"
+    },
+    {
+      "nom": "Huile d'arachide (ou beurre de karité)",
+      "quantite": "4 cuillères à soupe"
+    },
+    {
+      "nom": "Piment rouge séché",
+      "quantite": "1 cuillère à soupe"
+    },
+    {
+      "nom": "Piment vert",
+      "quantite": "1 (découpé)"
+    },
+    {
+      "nom": "Oignon",
+      "quantite": "1 gros (découpé en tranches)"
+    },
+    {
+      "nom": "Fromage de soja",
+      "quantite": "100 g (frit)"
+    },
+    {
+      "nom": "Petits poissons frits",
+      "quantite": "100 g"
+    },
+    {
+      "nom": "Légumes (au choix)",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Ail",
+      "quantite": "2 gousses (écrasées)"
+    },
+    {
+      "nom": "Gingembre frais",
+      "quantite": "1 petit morceau (écrasé)"
+    },
+    {
+      "nom": "Sel",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Eau",
+      "quantite": "quantité suffisante"
+    }
+  ],
+  "etapes": [
+    "Rincez l'igname pilée séchée à l'eau claire pour enlever les déchets et impuretés.",
+    "Faites-la tremper dans de l'eau claire pendant 1h à 1h30 pour la ramollir.",
+    "Après trempage, lavez et rincez à nouveau l'igname pilée, puis laissez-la sécher à l'air libre.",
+    "Dans une marmite, faites chauffer l'huile à feu doux.",
+    "Faites sauter le piment rouge séché dans l'huile, puis retirez-le et mettez-le de côté.",
+    "Ajoutez l'oignon et les épices (ail, gingembre) dans l'huile et remuez pendant 30 secondes.",
+    "Ajoutez l'igname pilée séchée essorée dans la marmite, remuez, ajoutez une pincée de sel.",
+    "Couvrez la marmite et laissez mijoter 5 à 10 minutes à feu doux.",
+    "Pendant ce temps, préparez le fromage de soja frit et les petits poissons frits.",
+    "Une fois l'igname cuite, ajoutez l'oignon et le piment préalablement frits.",
+    "Mélangez bien et servez chaud, accompagné de fromage de soja et de petits poissons frits."
+  ],
+  "temps_preparation": "1 h 30 (trempage inclus)",
+  "temps_cuisson": "15 min",
+  "image": "assets/image/yinn.webp"
+},
+{
+  "id": 41,
+  "titre": "Sauce Gboman",
+  "categorie": "Accompagnement",
+  "ingredients": [
+    {
+      "nom": "Feuilles de gboman (morelle noire)",
+      "quantite": "500 g"
+    },
+    {
+      "nom": "Pâte d'arachide",
+      "quantite": "3 cuillères à soupe"
+    },
+    {
+      "nom": "Poisson fumé",
+      "quantite": "2 morceaux"
+    },
+    {
+      "nom": "Crevettes séchées moulues",
+      "quantite": "1 cuillère à soupe"
+    },
+    {
+      "nom": "Afitin (moutarde africaine)",
+      "quantite": "1 cuillère à soupe"
+    },
+    {
+      "nom": "Oignon",
+      "quantite": "1 gros"
+    },
+    {
+      "nom": "Tomates fraîches",
+      "quantite": "2 moyennes"
+    },
+    {
+      "nom": "Ail",
+      "quantite": "2 gousses"
+    },
+    {
+      "nom": "Piment",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Huile rouge (ou huile végétale)",
+      "quantite": "3 cuillères à soupe"
+    },
+    {
+      "nom": "Potasse (ou bicarbonate de soude)",
+      "quantite": "1/2 cuillère à café"
+    },
+    {
+      "nom": "Sel",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Eau",
+      "quantite": "environ 1 litre"
+    }
+  ],
+  "etapes": [
+    "Triez et lavez soigneusement les feuilles de gboman. Égouttez-les.",
+    "Dans une marmite, portez un peu d'eau à ébullition avec la potasse ou le bicarbonate.",
+    "Plongez les feuilles de gboman dans l'eau bouillante et laissez cuire 10 minutes jusqu'à ce qu'elles soient tendres.",
+    "Égouttez les feuilles et mixez-les grossièrement. Réservez.",
+    "Dans une casserole, faites chauffer l'huile et faites revenir l'oignon émincé, les tomates mixées et l'ail écrasé pendant 10 minutes.",
+    "Ajoutez le poisson fumé émietté, les crevettes moulues et l'afitin. Mélangez.",
+    "Délayez la pâte d'arachide dans un peu d'eau tiède pour obtenir une sauce lisse sans grumeaux.",
+    "Versez la pâte d'arachide délayée dans la casserole avec le reste de l'eau.",
+    "Ajoutez les feuilles de gboman mixées et mélangez bien.",
+    "Laissez mijoter à feu doux pendant 15 à 20 minutes en remuant régulièrement.",
+    "Rectifiez l'assaisonnement avec le sel et le piment.",
+    "Retirez du feu et servez chaud, accompagné de pâte de maïs (tô), d'akassa ou de riz blanc."
+  ],
+  "temps_preparation": "15 min",
+  "temps_cuisson": "30 min",
+  "image": "assets/image/gbom.webp"
+},
+{
+  "id": 42,
+  "titre": "Télibo (Pâte noire)",
+  "categorie": "Plat principal",
+  "ingredients": [
+    {
+      "nom": "Farine de cossettes d'igname (farine de télibo)",
+      "quantite": "500 g"
+    },
+    {
+      "nom": "Eau",
+      "quantite": "2 litres"
+    },
+    {
+      "nom": "Sel",
+      "quantite": "1 pincée (facultatif)"
+    }
+  ],
+  "etapes": [
+    "Portez environ 1,5 litre d'eau à ébullition dans une marmite à fond épais.",
+    "Dans un bol, délayez la farine de télibo avec le reste d'eau froide (environ 500 ml) pour obtenir une pâte lisse sans grumeaux.",
+    "Versez progressivement le mélange délayé dans l'eau bouillante en remuant constamment avec une spatule en bois.",
+    "Continuez à tourner sans arrêt pour éviter les grumeaux et que la pâte ne colle au fond.",
+    "La pâte est cuite lorsqu'elle devient épaisse, homogène et qu'elle se détache des parois de la marmite (environ 5 minutes).",
+    "Retirez du feu et laissez reposer 2 à 3 minutes.",
+    "Moulez des portions à l'aide d'une cuillère ou de vos mains légèrement humides.",
+    "Servez chaud accompagné d'une sauce (sauce tomate, sauce gombo, sauce crincrin, sauce d'arachide ou sauce légume)."
+  ],
+  "temps_preparation": "5 min",
+  "temps_cuisson": "10 min",
+  "image": "assets/image/telibo.webp"
+},
+{
+  "id": 43,
+  "titre": "Wagashi (Fromage Peulh)",
+  "categorie": "Accompagnement",
+  "ingredients": [
+    {
+      "nom": "Lait de vache frais",
+      "quantite": "2 litres"
+    },
+    {
+      "nom": "Jus de citron (ou vinaigre blanc)",
+      "quantite": "30 ml (environ 2 citrons)"
+    },
+    {
+      "nom": "Sel",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Huile de friture",
+      "quantite": "pour la friture"
+    }
+  ],
+  "etapes": [
+    "Filtrez soigneusement le lait cru à l'aide d'un tamis fin pour retirer les impuretés.",
+    "Versez le lait filtré dans une marmite et chauffez à feu doux jusqu'à ce qu'il commence à frémir.",
+    "Pressez les citrons pour obtenir environ 30 ml de jus.",
+    "Lorsque le lait commence à bouillir, écumez la mousse qui se forme à la surface.",
+    "Versez le jus de citron dans le lait chaud et laissez sur feu doux. Le caillé se forme progressivement : des grumeaux blancs se détachent du liquide transparent (petit-lait).",
+    "Laissez cuire le caillé environ 5 minutes.",
+    "Récupérez le caillé à l'aide d'une écumoire et placez-le dans une passoire recouverte d'un tissu fin (étamine).",
+    "Pressez légèrement pour égoutter le petit-lait. Retournez le fromage après 2 minutes pour lisser la deuxième face.",
+    "Pour une conservation plus longue, faites bouillir le fromage frais dans de l'eau salée pendant 10 minutes.",
+    "Égouttez et coupez le fromage en morceaux ou en tranches.",
+    "Faites chauffer l'huile dans une poêle et faites frire les morceaux de wagashi jusqu'à ce qu'ils soient bien dorés sur toutes les faces.",
+    "Servez chaud, accompagné de piment frais écrasé, de sauce tomate ou en accompagnement d'un plat de résistance."
+  ],
+  "temps_preparation": "15 min",
+  "temps_cuisson": "25 min",
+  "image": "assets/image/fr.webp"
+},
+{
+  "id": 44,
+  "titre": "Atchomon (Beignets sucrés)",
+  "categorie": "Dessert",
+  "ingredients": [
+    {
+      "nom": "Farine de blé",
+      "quantite": "500 g"
+    },
+    {
+      "nom": "Sucre en poudre",
+      "quantite": "150 g"
+    },
+    {
+      "nom": "Œufs",
+      "quantite": "2"
+    },
+    {
+      "nom": "Beurre mou",
+      "quantite": "70 g"
+    },
+    {
+      "nom": "Levure chimique",
+      "quantite": "1 sachet"
+    },
+    {
+      "nom": "Noix de muscade râpée",
+      "quantite": "1 cuillère à café"
+    },
+    {
+      "nom": "Sel",
+      "quantite": "1/2 cuillère à café"
+    },
+    {
+      "nom": "Lait (ou eau)",
+      "quantite": "50 ml"
+    },
+    {
+      "nom": "Sucre vanillé",
+      "quantite": "1 sachet"
+    },
+    {
+      "nom": "Huile de friture",
+      "quantite": "1 litre"
+    }
+  ],
+  "etapes": [
+    "Dans un saladier, mélangez la farine, la levure chimique, le sel, la noix de muscade, le sucre blanc et le sucre vanillé.",
+    "Faites un puits au centre et ajoutez les œufs, le beurre mou et le lait.",
+    "Mélangez jusqu'à obtenir une pâte homogène qui ne colle plus aux doigts. Ajoutez un peu de farine si nécessaire.",
+    "Laissez reposer la pâte environ 10 à 15 minutes à température ambiante.",
+    "Sur un plan de travail fariné, étalez la pâte sur une épaisseur d'environ 0,5 cm.",
+    "Découpez la pâte en petits carrés ou en petites boules selon votre préférence.",
+    "Faites chauffer l'huile de friture dans une casserole profonde.",
+    "Plongez les morceaux de pâte dans l'huile chaude et faites frire jusqu'à ce qu'ils soient bien dorés sur toutes les faces.",
+    "Retirez les atchomon à l'aide d'une écumoire et déposez-les sur du papier absorbant pour enlever l'excédent d'huile.",
+    "Laissez refroidir complètement avant de servir. Ils seront bien croustillants.",
+    "Servez les atchomon en en-cas, au goûter, ou pour accompagner un apéritif."
+  ],
+  "temps_preparation": "20 min",
+  "temps_cuisson": "15 min",
+  "image": "assets/image/atchonmon.webp"
+},
+{
+  "id": 45,
+  "titre": "Dakuwa (Donkwa pimenté)",
+  "categorie": "Snacks",
+  "ingredients": [
+    {
+      "nom": "Arachides grillées et décortiquées",
+      "quantite": "250 g"
+    },
+    {
+      "nom": "Farine de maïs grillée (ou de mil)",
+      "quantite": "250 g"
+    },
+    {
+      "nom": "Sucre en poudre",
+      "quantite": "80 g"
+    },
+    {
+      "nom": "Piment sec en poudre",
+      "quantite": "1 à 2 cuillères à café (selon le goût)"
+    },
+    {
+      "nom": "Gingembre en poudre",
+      "quantite": "1 cuillère à soupe"
+    },
+    {
+      "nom": "Clous de girofle moulus (facultatif)",
+      "quantite": "1 pincée"
+    },
+    {
+      "nom": "Sel",
+      "quantite": "1 pincée"
+    },
+    {
+      "nom": "Eau tiède",
+      "quantite": "environ 100 ml"
+    },
+    {
+      "nom": "Huile d'arachide (ou végétale)",
+      "quantite": "2 cuillères à soupe"
+    }
+  ],
+  "etapes": [
+    "Mixez les arachides grillées jusqu'à obtenir une poudre fine et légèrement huileuse. Réservez.",
+    "Dans un grand bol, mélangez la farine de maïs grillée, la poudre d'arachide, le sucre, le piment, le gingembre, les clous de girofle et le sel.",
+    "Ajoutez l'huile et mélangez bien pour enrober la poudre.",
+    "Ajoutez l'eau tiède progressivement tout en pétrissant, jusqu'à obtenir une pâte homogène, compacte et malléable (la pâte ne doit pas être trop humide).",
+    "Prélevez de petites portions de pâte et roulez-les entre vos paumes pour former des boules de la taille d'une noix.",
+    "Laissez les boules reposer à température ambiante pendant 30 minutes pour qu'elles durcissent légèrement.",
+    "Servez le Dakuwa en snack, à température ambiante. Il se conserve plusieurs jours dans un récipient hermétique."
+  ],
+  "temps_preparation": "20 min",
+  "temps_cuisson": "0 min",
+  "image": "assets/image/da.webp"
+},
+{
+  "id": 46,
+  "titre": "Igname frite",
+  "categorie": "Snacks",
+  "ingredients": [
+    {
+      "nom": "Igname fraîche",
+      "quantite": "1 kg"
+    },
+    {
+      "nom": "Huile de friture",
+      "quantite": "1 litre"
+    },
+    {
+      "nom": "Sel",
+      "quantite": "selon le goût"
+    },
+    {
+      "nom": "Piment en poudre (facultatif)",
+      "quantite": "1/2 cuillère à café"
+    }
+  ],
+  "etapes": [
+    "Épluchez l'igname et coupez-la en tranches ou en bâtonnets réguliers.",
+    "Lavez soigneusement les morceaux d'igname à l'eau claire.",
+    "Séchez-les bien avec un torchon propre pour éviter les éclaboussures d'huile.",
+    "Faites chauffer l'huile de friture dans une casserole profonde à feu moyen.",
+    "Plongez les morceaux d'igname dans l'huile chaude et faites-les frire jusqu'à ce qu'ils soient bien dorés.",
+    "Retirez-les avec une écumoire et déposez-les sur du papier absorbant pour enlever l'excédent d'huile.",
+    "Salez immédiatement et saupoudrez de piment en poudre si vous le souhaitez.",
+    "Servez chaud, accompagné de sauce piment, de sauce tomate ou de purée d'arachide."
+  ],
+  "temps_preparation": "15 min",
+  "temps_cuisson": "20 min",
+  "image": "assets/image/ign.webp"
 }
+
 ]

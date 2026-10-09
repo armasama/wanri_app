@@ -128,6 +128,10 @@ class _SettingsPageState extends State<SettingsPage> {
     final themeProvider = context.watch<ThemeProvider>();
     final bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
     final HomeController controller = Get.find<HomeController>();
+    void toggleTheme() {
+      themeProvider.toggleTheme();
+      controller.toggleTheme(!isDarkMode);
+    }
 
     return Scaffold(
       backgroundColor: isDarkMode ? Colors.black : Colors.white,
@@ -146,14 +150,11 @@ class _SettingsPageState extends State<SettingsPage> {
 
             _SettingsTile(
               icon: isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-              title: isDarkMode ? "Passer en mode clair" : "Passer en mode sombre",
+              title: "Mode sombre",
               isDarkMode: isDarkMode,
-              onTap: () {
-                themeProvider.toggleTheme();
-                // Sauvegarder la préférence
-                controller.toggleTheme(!isDarkMode);
-              },
-              showTrailing: false,
+              onTap: toggleTheme,
+              switchValue: isDarkMode,
+              onChanged: (_) => toggleTheme(),
             ),
 
             const SizedBox(height: 20),
@@ -213,30 +214,20 @@ class _SettingsPageState extends State<SettingsPage> {
             Center(
               child: Column(
                 children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: primaryColor.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      "Version $_appVersion",
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: primaryColor,
-                        fontWeight: FontWeight.w500,
-                      ),
+                  Text(
+                    "WANRI",
+                    style: TextStyle(
+                      color: isDarkMode ? Colors.grey.shade400 : Colors.grey.shade700,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 4),
                   Text(
-                    "WANRI © 2025",
+                    "Version $_appVersion · © ${DateTime.now().year}",
                     style: TextStyle(
                       color: isDarkMode ? Colors.grey.shade600 : Colors.grey.shade500,
-                      fontSize: 12,
+                      fontSize: 11,
                     ),
                   ),
                 ],
@@ -352,45 +343,46 @@ class _SettingsTile extends StatelessWidget {
   final String title;
   final VoidCallback onTap;
   final bool isDarkMode;
-  final bool showTrailing;
+  final bool? switchValue;
+  final ValueChanged<bool>? onChanged;
 
   const _SettingsTile({
     required this.icon,
     required this.title,
     required this.onTap,
     required this.isDarkMode,
-    this.showTrailing = true,
+    this.switchValue,
+    this.onChanged,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
+      margin: EdgeInsets.zero,
       decoration: BoxDecoration(
-        color: isDarkMode ? const Color(0xFF1E1E1E) : Colors.grey.shade50,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
+        border: Border(
+          bottom: BorderSide(
           color: isDarkMode
-              ? Colors.grey.shade800.withOpacity(0.3)
-              : Colors.grey.shade200.withOpacity(0.5),
-          width: 1,
+                ? Colors.grey.shade800
+                : Colors.grey.shade200,
+          ),
         ),
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(8),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(8),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
             child: Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(7),
                   decoration: BoxDecoration(
                     color: primaryColor.withOpacity(0.12),
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   child: Icon(
                     icon,
@@ -409,7 +401,12 @@ class _SettingsTile extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (showTrailing)
+                if (onChanged != null)
+                  Switch(
+                    value: switchValue ?? false,
+                    onChanged: onChanged,
+                  )
+                else
                   Icon(
                     Icons.chevron_right_rounded,
                     color: isDarkMode ? Colors.grey.shade600 : Colors.grey.shade400,

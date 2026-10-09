@@ -26,7 +26,7 @@ class _AllCategoriesState extends State<AllCategories>
   // 🔹 Images des catégories
   final Map<String, String> _categoryImages = {
     'Plat principal': 'assets/image/prin.jpg',
-    'Accompagnement': 'assets/image/abloo.png',
+    'Accompagnement': 'assets/image/abloo.webp',
     'Sauce': 'assets/image/sau.jpg',
     'Dessert': 'assets/image/des.jpg',
     'Entrée': 'assets/image/entree.jpg',

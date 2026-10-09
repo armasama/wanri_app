@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "174217303390",
+    "project_id": "wanri-a820f",
+    "storage_bucket": "wanri-a820f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:174217303390:android:f4c57eb0f92a95d4b0ebcf",
+        "android_client_info": {
+          "package_name": "com.wanriapp.wanriteyo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD6Bh-31cDZl82CzixYvq49xOJxp8u7V80"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
